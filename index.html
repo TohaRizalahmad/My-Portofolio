@@ -4443,7 +4443,7 @@
 
     /* Contact: ikon aplikasi berwarna sesuai brand aslinya (card tetap netral) */
     .soc-card .soc-brand-icon {
-      border-color: transparent;
+      border-radius: 9px;
     }
 
     .soc-card .soc-brand-icon svg {
@@ -4465,12 +4465,10 @@
 
     .soc-card.c-threads .soc-brand-icon {
       background: #000;
-      border-color: rgba(255, 255, 255, 0.25);
     }
 
     .soc-card.c-tiktok .soc-brand-icon {
       background: #000;
-      border-color: rgba(255, 255, 255, 0.25);
     }
 
     .soc-card.c-tiktok .soc-brand-icon svg {
@@ -4487,7 +4485,6 @@
 
     .soc-card.c-github .soc-brand-icon {
       background: #24292f;
-      border-color: rgba(255, 255, 255, 0.25);
     }
 
     .soc-card.c-whatsapp .soc-brand-icon {
@@ -4496,6 +4493,62 @@
 
     .soc-card.c-discord .soc-brand-icon {
       background: #5865F2;
+    }
+
+    /* Riwayat prestasi akademik (SD) */
+    .ach-record {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-lit);
+    }
+
+    .ach-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 8px;
+      letter-spacing: .2px;
+    }
+
+    .ach-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .ach-badge {
+      white-space: nowrap;
+    }
+
+    .cbadge-gold {
+      color: #e3b341;
+      background: rgba(227, 179, 65, 0.10);
+      border: 1px solid rgba(227, 179, 65, 0.35);
+    }
+
+    :root[data-theme="light"] .cbadge-gold {
+      color: #9a6700;
+      background: rgba(154, 103, 0, 0.08);
+      border-color: rgba(154, 103, 0, 0.35);
+    }
+
+    /* Contact: garis tipis di pinggir ikon aplikasi */
+    .soc-card .soc-brand-icon {
+      border: 1px solid var(--border-glow) !important;
+    }
+
+    /* Footer: hanya hak cipta, rata tengah */
+    .pf-bottom {
+      justify-content: center;
+      text-align: center;
+    }
+
+    /* Riwayat tempat tinggal: badge "Current" di samping tahun */
+    .res-row.res-date {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
     }
   </style>
 </head>
@@ -4723,10 +4776,10 @@
                       <div class="career-info">
                         <div class="res-head">
                           <div class="career-job-title">Sriwijaya Mataram</div>
-                          <span class="career-badge cbadge-green">● <span data-i18n="res.cur">Current</span></span>
                         </div>
                         <div class="res-row res-loc"><span>Bandar Mataram, Lampung Tengah, Lampung</span></div>
-                        <div class="res-row res-date"><span>Oct 2026 – Sekarang</span></div>
+                        <div class="res-row res-date"><span>Oct 2026 – Sekarang</span><span
+                            class="career-badge cbadge-green">● <span data-i18n="res.cur">Current</span></span></div>
                       </div>
                     </div>
                   </div>
@@ -4910,7 +4963,7 @@
                     </div>
                     <div class="career-role">
                       <div class="career-role-top">
-                        <div class="career-job-title">Web Developer</div>
+                        <div class="career-job-title">Front-end &amp; Back-end Web Developer</div>
                         <div class="career-meta">
                           Sep 2025 – Oct 2026
                           <span class="career-badge cbadge-green">On-site</span>
@@ -4933,15 +4986,23 @@
                             <div class="pro-task"><span class="pro-task-dot"></span><span data-i18n="exp.b4">Designing,
                                 developing, and maintaining the website <a class="ext-link"
                                   href="https://www.alfalahrumbia.com" target="_blank"
-                                  rel="noopener noreferrer">www.alfalahrumbia.com</a> as the foundation's
-                                information and digital publication medium.
-                              </span></div>
-                            <div class="pro-task"><span class="pro-task-dot"></span><span data-i18n="exp.b5">Developing,
-                                updating, and optimizing the website's features and appearance.
-                              </span></div>
-                            <div class="pro-task"><span class="pro-task-dot"></span><span data-i18n="exp.b6">Managing
-                                publication, deployment, and maintenance of the website using GitHub and Cloudflare.
-                              </span></div>
+                                  rel="noopener noreferrer">www.alfalahrumbia.com</a> as the foundation’s official
+                                information and digital publication platform.</span></div>
+                            <div class="pro-task"><span class="pro-task-dot"></span><span data-i18n="exp.b5">Building a
+                                responsive interface with a consistent design system, including pages for administration
+                                fees, registration, contact directory, and legal policies.</span></div>
+                            <div class="pro-task"><span class="pro-task-dot"></span><span data-i18n="exp.b6">Developing
+                                back-end data flows by integrating registration forms and data management with Google
+                                Forms and Google Sheets.</span></div>
+                            <div class="pro-task"><span class="pro-task-dot"></span><span data-i18n="exp.af7">Managing
+                                deployment and hosting on GitHub and Cloudflare Pages, including migrating from Netlify
+                                and moving the domain to alfalahrumbia.com.</span></div>
+                            <div class="pro-task"><span class="pro-task-dot"></span><span data-i18n="exp.af8">Improving
+                                online visibility by setting up Google Search Console and Google Business Profile for
+                                the foundation.</span></div>
+                            <div class="pro-task"><span class="pro-task-dot"></span><span data-i18n="exp.af9">Updating
+                                content regularly, optimizing performance, and resolving technical issues to keep the
+                                website fast, secure, and up to date.</span></div>
                           </div>
                         </div>
                       </div>
@@ -5005,7 +5066,7 @@
                     </div>
                     <div class="career-role">
                       <div class="career-role-top">
-                        <div class="career-job-title">Web Developer</div>
+                        <div class="career-job-title">Front-end Web Developer</div>
                         <div class="career-meta">
                           Sep 2025 – Oct 2026
                           <span class="career-badge cbadge-blue">Freelance</span>
@@ -5025,14 +5086,21 @@
                         <div class="career-detail-inner">
                           <div class="pro-task-label" data-i18n="exp.resp">Responsibilities</div>
                           <div class="pro-task-list">
-                            <div class="pro-task"><span class="pro-task-dot"></span><span data-i18n="exp.b1">Building
-                                portfolio websites, company profiles, and landing pages for various clients.</span>
-                            </div>
+                            <div class="pro-task"><span class="pro-task-dot"></span><span data-i18n="exp.b1">Designing
+                                and building portfolio websites, company profiles, and landing pages tailored to each
+                                client’s needs and brand identity.</span></div>
                             <div class="pro-task"><span class="pro-task-dot"></span><span data-i18n="exp.b2">Developing
-                                responsive interfaces using HTML, CSS, and JavaScript.</span></div>
-                            <div class="pro-task"><span class="pro-task-dot"></span><span data-i18n="exp.b3">Deploying
-                                to
-                                GitHub and Cloudflare and configuring Niagahoster domains.</span></div>
+                                responsive, accessible, and user-friendly interfaces that display consistently across
+                                desktop and mobile devices.</span></div>
+                            <div class="pro-task"><span class="pro-task-dot"></span><span data-i18n="exp.b3">Managing
+                                website deployment through GitHub and Cloudflare, including custom domain and DNS
+                                configuration with Niagahoster.</span></div>
+                            <div class="pro-task"><span class="pro-task-dot"></span><span data-i18n="exp.fe4">Optimizing
+                                page performance, loading speed, and basic SEO so websites are fast and easy to find in
+                                search engines.</span></div>
+                            <div class="pro-task"><span class="pro-task-dot"></span><span
+                                data-i18n="exp.fe5">Communicating with clients to gather requirements, present progress,
+                                handle revisions, and provide maintenance after launch.</span></div>
                           </div>
                         </div>
                       </div>
@@ -5074,31 +5142,14 @@
                 </div>
 
                 <div class="career-item">
-                  <div class="career-item-top" style="align-items:center;">
-                    <div class="career-logo career-logo-edu">
-                      <img src="img/Yayasan Queen Al Falah.png" alt="Pondok Pesantren Al Falah Rumbia">
-                    </div>
-                    <div class="career-info">
-                      <div class="career-job-title">Pondok Pesantren Al Falah Rumbia</div>
-                      <div class="career-meta">
-                        Jun 2019 – Oct 2026
-                        <span>•</span>
-                        Lampung Tengah
-                        <span class="career-badge cbadge-done">● Graduated</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="career-item">
                   <div class="career-item-top">
                     <div class="career-logo career-logo-edu">
                       <img src="img/SMK Logo.jpg" alt="SMK AL-FALAH RUMBIA">
                     </div>
                     <div class="career-info">
                       <div class="career-job-title">SMK AL FALAH RUMBIA</div>
-                      <div class="career-company career-company-edu" data-i18n="edu.major">Office Management and
-                        Business Services</div>
+                      <div class="career-company career-company-edu" data-i18n="edu.major">Vocational High School ·
+                        Office Management and Business Services</div>
                       <div class="career-meta">
                         Jul 2022 – Jun 2025
                         <span>•</span>
@@ -5117,10 +5168,32 @@
                     </div>
                     <div class="career-info">
                       <div class="career-job-title">SMP AL FALAH RUMBIA</div>
+                      <div class="career-company career-company-edu" data-i18n="edu.smp">Junior High School</div>
                       <div class="career-meta">
                         Jul 2019 – Jun 2022
                         <span>•</span>
                         Lampung Tengah
+                        <span class="career-badge cbadge-done">● Graduated</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="career-item">
+                  <div class="career-item-top" style="align-items:center;">
+                    <div class="career-logo career-logo-edu">
+                      <img src="img/Yayasan Queen Al Falah.png" alt="Pondok Pesantren Al Falah Rumbia">
+                    </div>
+                    <div class="career-info">
+                      <div class="career-job-title">Pondok Pesantren Al Falah Rumbia</div>
+                      <div class="career-company career-company-edu" data-i18n="edu.pondok">Islamic Boarding School
+                      </div>
+                      <div class="career-meta">
+                        Jun 2019 – Oct 2026
+                        <span>•</span>
+                        Lampung Tengah
+                        <span class="career-badge cbadge-blue">● <span data-i18n="edu.alumni">Certified
+                            Alumni</span></span>
                         <span class="career-badge cbadge-done">● Graduated</span>
                       </div>
                     </div>
@@ -5140,11 +5213,51 @@
                         <div class="career-item-top" style="align-items:center;">
                           <div class="career-info">
                             <div class="career-job-title">SD NEGERI 1 SRIWIJAYA MATARAM</div>
+                            <div class="career-company career-company-edu" data-i18n="edu.sd">Elementary School</div>
                             <div class="career-meta">
                               Jul 2013 – Jun 2019
                               <span>•</span>
                               Lampung Tengah
                               <span class="career-badge cbadge-blue">● Best Graduate</span>
+                              <span class="career-badge cbadge-done">● Graduated</span>
+                            </div>
+                            <div class="ach-record">
+                              <div class="ach-title"><span data-i18n="ach.title">Academic Achievement Record</span> 🏅
+                              </div>
+                              <div class="ach-list">
+                                <span class="career-badge cbadge-gold ach-badge" data-i18n="ach.sd1">1st Place – Grade
+                                  1, First Semester</span>
+                                <span class="career-badge cbadge-gold ach-badge" data-i18n="ach.sd2">4th Place – Grade
+                                  1, Second Semester</span>
+                                <span class="career-badge cbadge-gold ach-badge" data-i18n="ach.sd3">3rd Place – Grade
+                                  2, First Semester</span>
+                                <span class="career-badge cbadge-gold ach-badge" data-i18n="ach.sd4">2nd Place – Grade
+                                  2, Second Semester</span>
+                                <span class="career-badge cbadge-gold ach-badge" data-i18n="ach.sd5">2nd Place – Grade
+                                  3, First Semester</span>
+                                <span class="career-badge cbadge-gold ach-badge" data-i18n="ach.sd6">2nd Place – Grade
+                                  3, Second Semester</span>
+                                <span class="career-badge cbadge-gold ach-badge" data-i18n="ach.sd7">4th Place – Grade
+                                  4, First Semester</span>
+                                <span class="career-badge cbadge-gold ach-badge" data-i18n="ach.sd8">4th Place – Grade
+                                  4, Second Semester</span>
+                                <span class="career-badge cbadge-gold ach-badge" data-i18n="ach.sd9">4th Place – Grade
+                                  5, First Semester</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="career-item">
+                        <div class="career-item-top" style="align-items:center;">
+                          <div class="career-info">
+                            <div class="career-job-title">TPQ AL MUBAROK <span class="career-sep">—</span> MPRTQ PP
+                              Darul &#39;Ulum</div>
+                            <div class="career-company career-company-edu" data-i18n="edu.tpq">Qur&#39;anic Education
+                            </div>
+                            <div class="career-meta">
+                              Jul 2013 – Apr 2019
                               <span class="career-badge cbadge-done">● Graduated</span>
                             </div>
                           </div>
@@ -5155,12 +5268,23 @@
                         <div class="career-item-top" style="align-items:center;">
                           <div class="career-info">
                             <div class="career-job-title">TK TUNAS BANGSA SRIWIJAYA</div>
+                            <div class="career-company career-company-edu" data-i18n="edu.tk">Kindergarten</div>
                             <div class="career-meta">
                               Jul 2012 – Jun 2013
                               <span>•</span>
                               Lampung Tengah
                               <span class="career-badge cbadge-blue">● Best Graduate</span>
                               <span class="career-badge cbadge-done">● Graduated</span>
+                            </div>
+                            <div class="ach-record">
+                              <div class="ach-title"><span data-i18n="ach.title">Academic Achievement Record</span> 🏅
+                              </div>
+                              <div class="ach-list">
+                                <span class="career-badge cbadge-gold ach-badge" data-i18n="ach.tk1">1st Place – First
+                                  Semester</span>
+                                <span class="career-badge cbadge-gold ach-badge" data-i18n="ach.tk2">3rd Place – Second
+                                  Semester</span>
+                              </div>
                             </div>
                           </div>
                         </div>
@@ -5191,7 +5315,7 @@
                       <div class="career-job-title">IPNU <span class="career-sep">—</span> PK IPNU SMK AL FALAH Rumbia
                       </div>
                       <div class="career-company career-company-edu">Departemen Pers dan Penerbitan</div>
-                      <div class="career-meta">2023 – 2025</div>
+                      <div class="career-meta">Oct 2023 – Jan 2025</div>
                     </div>
                   </div>
                 </div>
@@ -5238,7 +5362,7 @@
                     <div class="cert-title">Microsoft Word</div>
                     <div class="cert-footer">
                       <span class="cert-year">Course</span>
-                      <span class="cert-cred">Credential ID: MS-20261114-ss82y6CuLnhYWBMLGAPo</span>
+                      <span class="cert-cred">MS-20261114-ss82y6CuLnhYWBMLGAPo</span>
                       <span class="cert-type">ISSUED ON NOVEMBER 2026</span>
                     </div>
                   </div>
@@ -5262,7 +5386,7 @@
                     <div class="cert-title">Microsoft PowerPoint</div>
                     <div class="cert-footer">
                       <span class="cert-year">Course</span>
-                      <span class="cert-cred">Credential ID: MS-20261118-B0yfTfXyiDTYh68qvsbD</span>
+                      <span class="cert-cred">MS-20261118-B0yfTfXyiDTYh68qvsbD</span>
                       <span class="cert-type">ISSUED ON NOVEMBER 2026</span>
                     </div>
                   </div>
@@ -5295,7 +5419,7 @@
                         <div class="cert-title">Creating and Managing Documents in Microsoft</div>
                         <div class="cert-footer">
                           <span class="cert-year">Course</span>
-                          <span class="cert-cred">Credential ID: MS-20261114-QyuNLHYUfFHEqueLGV5E</span>
+                          <span class="cert-cred">MS-20261114-QyuNLHYUfFHEqueLGV5E</span>
                           <span class="cert-type">ISSUED ON NOVEMBER 2026</span>
                         </div>
                       </div>
@@ -5316,7 +5440,7 @@
                         <div class="cert-title">Insert Text, Paragraph, and Tables in Microsoft</div>
                         <div class="cert-footer">
                           <span class="cert-year">Course</span>
-                          <span class="cert-cred">Credential ID: MS-20261114-t6oA60V4FMxv5nV1Pjwg</span>
+                          <span class="cert-cred">MS-20261114-t6oA60V4FMxv5nV1Pjwg</span>
                           <span class="cert-type">ISSUED ON NOVEMBER 2026</span>
                         </div>
                       </div>
@@ -5337,7 +5461,7 @@
                         <div class="cert-title">Create and Manage References in Microsoft Word</div>
                         <div class="cert-footer">
                           <span class="cert-year">Course</span>
-                          <span class="cert-cred">Credential ID: MS-20261114-DAzetquJDTbYkWmmKInH</span>
+                          <span class="cert-cred">MS-20261114-DAzetquJDTbYkWmmKInH</span>
                           <span class="cert-type">ISSUED ON NOVEMBER 2026</span>
                         </div>
                       </div>
@@ -5357,7 +5481,7 @@
                         <div class="cert-title">Create Custom Word Elements</div>
                         <div class="cert-footer">
                           <span class="cert-year">Course</span>
-                          <span class="cert-cred">Credential ID: MS-20261114-eiG9bbdCmgT4TSCbuNuM</span>
+                          <span class="cert-cred">MS-20261114-eiG9bbdCmgT4TSCbuNuM</span>
                           <span class="cert-type">ISSUED ON NOVEMBER 2026</span>
                         </div>
                       </div>
@@ -5378,7 +5502,7 @@
                         <div class="cert-title">Create Custom Document Elements and Advanced</div>
                         <div class="cert-footer">
                           <span class="cert-year">Course</span>
-                          <span class="cert-cred">Credential ID: MS-20261114-vMhgmPQXKy8mQc7BoXgW</span>
+                          <span class="cert-cred">MS-20261114-vMhgmPQXKy8mQc7BoXgW</span>
                           <span class="cert-type">ISSUED ON NOVEMBER 2026</span>
                         </div>
                       </div>
@@ -5414,7 +5538,7 @@
                         <div class="cert-title">Introduction to Microsoft PowerPoint</div>
                         <div class="cert-footer">
                           <span class="cert-year">Course</span>
-                          <span class="cert-cred">Credential ID: MS-20261118-xNnhzDZLclXOq2ebSnUw</span>
+                          <span class="cert-cred">MS-20261118-xNnhzDZLclXOq2ebSnUw</span>
                           <span class="cert-type">ISSUED ON NOVEMBER 2026</span>
                         </div>
                       </div>
@@ -5434,7 +5558,7 @@
                         <div class="cert-title">Managing Presentation</div>
                         <div class="cert-footer">
                           <span class="cert-year">Course</span>
-                          <span class="cert-cred">Credential ID: MS-20261118-vXQqTF1mQLZ4lgEDoXMI</span>
+                          <span class="cert-cred">MS-20261118-vXQqTF1mQLZ4lgEDoXMI</span>
                           <span class="cert-type">ISSUED ON NOVEMBER 2026</span>
                         </div>
                       </div>
@@ -5454,7 +5578,7 @@
                         <div class="cert-title">Managing Slides</div>
                         <div class="cert-footer">
                           <span class="cert-year">Course</span>
-                          <span class="cert-cred">Credential ID: MS-20261118-PplGfysgtU9b81sTH90a</span>
+                          <span class="cert-cred">MS-20261118-PplGfysgtU9b81sTH90a</span>
                           <span class="cert-type">ISSUED ON NOVEMBER 2026</span>
                         </div>
                       </div>
@@ -5475,7 +5599,7 @@
                         <div class="cert-title">Insert and Format Text, Shape, Media</div>
                         <div class="cert-footer">
                           <span class="cert-year">Course</span>
-                          <span class="cert-cred">Credential ID: MS-20261118-1jLYkobqJLDU5KMUTJUk</span>
+                          <span class="cert-cred">MS-20261118-1jLYkobqJLDU5KMUTJUk</span>
                           <span class="cert-type">ISSUED ON NOVEMBER 2026</span>
                         </div>
                       </div>
@@ -5496,7 +5620,7 @@
                         <div class="cert-title">Insert Table, Chart, SmartArt, 3D Model</div>
                         <div class="cert-footer">
                           <span class="cert-year">Course</span>
-                          <span class="cert-cred">Credential ID: MS-20261118-yzAGwpDZLocL4oraJNob</span>
+                          <span class="cert-cred">MS-20261118-yzAGwpDZLocL4oraJNob</span>
                           <span class="cert-type">ISSUED ON NOVEMBER 2026</span>
                         </div>
                       </div>
@@ -5532,7 +5656,7 @@
                     <div class="cert-title">Website Development Fundamental</div>
                     <div class="cert-footer">
                       <span class="cert-year">Course</span>
-                      <span class="cert-cred">Credential ID: MS-20261114-x4mssjE8NB1qoFaUGSsv</span>
+                      <span class="cert-cred">MS-20261114-x4mssjE8NB1qoFaUGSsv</span>
                       <span class="cert-type">ISSUED ON NOVEMBER 2026</span>
                     </div>
                   </div>
@@ -5564,7 +5688,7 @@
                         <div class="cert-title">Internet Introduction</div>
                         <div class="cert-footer">
                           <span class="cert-year">Course</span>
-                          <span class="cert-cred">Credential ID: MS-20261107-vPP6hdyqWGXMofynRvuk</span>
+                          <span class="cert-cred">MS-20261107-vPP6hdyqWGXMofynRvuk</span>
                           <span class="cert-type">ISSUED ON NOVEMBER 2026</span>
                         </div>
                       </div>
@@ -5585,7 +5709,7 @@
                         <div class="cert-title">Front-End Development Introduction</div>
                         <div class="cert-footer">
                           <span class="cert-year">Course</span>
-                          <span class="cert-cred">Credential ID: MS-20261108-JElC9eFF8rvSSPTj5q0m</span>
+                          <span class="cert-cred">MS-20261108-JElC9eFF8rvSSPTj5q0m</span>
                           <span class="cert-type">ISSUED ON NOVEMBER 2026</span>
                         </div>
                       </div>
@@ -5606,7 +5730,7 @@
                         <div class="cert-title">Back-End Development Introduction</div>
                         <div class="cert-footer">
                           <span class="cert-year">Course</span>
-                          <span class="cert-cred">Credential ID: MS-20261109-trC4fNJ3QqS1dEXnTlsu</span>
+                          <span class="cert-cred">MS-20261109-trC4fNJ3QqS1dEXnTlsu</span>
                           <span class="cert-type">ISSUED ON NOVEMBER 2026</span>
                         </div>
                       </div>
@@ -5626,7 +5750,7 @@
                         <div class="cert-title">API Introduction</div>
                         <div class="cert-footer">
                           <span class="cert-year">Course</span>
-                          <span class="cert-cred">Credential ID: MS-20261111-7fizzXzKW19s5iNeteKM</span>
+                          <span class="cert-cred">MS-20261111-7fizzXzKW19s5iNeteKM</span>
                           <span class="cert-type">ISSUED ON NOVEMBER 2026</span>
                         </div>
                       </div>
@@ -5646,7 +5770,7 @@
                         <div class="cert-title">How Website Development Works</div>
                         <div class="cert-footer">
                           <span class="cert-year">Course</span>
-                          <span class="cert-cred">Credential ID: MS-20261113-NjM3A8RvkS4QvUYC2TcM</span>
+                          <span class="cert-cred">MS-20261113-NjM3A8RvkS4QvUYC2TcM</span>
                           <span class="cert-type">ISSUED ON NOVEMBER 2026</span>
                         </div>
                       </div>
@@ -5666,7 +5790,7 @@
                         <div class="cert-title">Introduction to Cloud</div>
                         <div class="cert-footer">
                           <span class="cert-year">Course</span>
-                          <span class="cert-cred">Credential ID: MS-20261114-Rb1IwvBMmZxVtlm0EfFs</span>
+                          <span class="cert-cred">MS-20261114-Rb1IwvBMmZxVtlm0EfFs</span>
                           <span class="cert-type">ISSUED ON NOVEMBER 2026</span>
                         </div>
                       </div>
@@ -5687,7 +5811,7 @@
                         <div class="cert-title">Integrated Development Environment and Text Editor</div>
                         <div class="cert-footer">
                           <span class="cert-year">Course</span>
-                          <span class="cert-cred">Credential ID: MS-20261114-8jEgFKBPSiatg261yora</span>
+                          <span class="cert-cred">MS-20261114-8jEgFKBPSiatg261yora</span>
                           <span class="cert-type">ISSUED ON NOVEMBER 2026</span>
                         </div>
                       </div>
@@ -5707,7 +5831,7 @@
                         <div class="cert-title">Responsive Website Design</div>
                         <div class="cert-footer">
                           <span class="cert-year">Course</span>
-                          <span class="cert-cred">Credential ID: MS-20261114-Nkrwxwq6KC945tgpLlg7</span>
+                          <span class="cert-cred">MS-20261114-Nkrwxwq6KC945tgpLlg7</span>
                           <span class="cert-type">ISSUED ON NOVEMBER 2026</span>
                         </div>
                       </div>
@@ -5727,7 +5851,7 @@
                         <div class="cert-title">Career in Website Development</div>
                         <div class="cert-footer">
                           <span class="cert-year">Course</span>
-                          <span class="cert-cred">Credential ID: MS-20261114-h1QewypeQGoURVi1UJrl</span>
+                          <span class="cert-cred">MS-20261114-h1QewypeQGoURVi1UJrl</span>
                           <span class="cert-type">ISSUED ON NOVEMBER 2026</span>
                         </div>
                       </div>
@@ -5764,7 +5888,7 @@
                     <div class="cert-title">Graphic Design Fundamental</div>
                     <div class="cert-footer">
                       <span class="cert-year">Course</span>
-                      <span class="cert-cred">Credential ID: MS-20261115-KiUgyz86IPwKW1tbIMAl</span>
+                      <span class="cert-cred">MS-20261115-KiUgyz86IPwKW1tbIMAl</span>
                       <span class="cert-type">ISSUED ON NOVEMBER 2026</span>
                     </div>
                   </div>
@@ -5787,7 +5911,7 @@
                     <div class="cert-title">Canva for Design</div>
                     <div class="cert-footer">
                       <span class="cert-year">Course</span>
-                      <span class="cert-cred">Credential ID: MS-20261123-4kQo2rE9cbNoy5zNDNIU</span>
+                      <span class="cert-cred">MS-20261123-4kQo2rE9cbNoy5zNDNIU</span>
                       <span class="cert-type">ISSUED ON NOVEMBER 2026</span>
                     </div>
                   </div>
@@ -5810,7 +5934,7 @@
                     <div class="cert-title">Perkenalan Aplikasi Visual Canva</div>
                     <div class="cert-footer">
                       <span class="cert-year">Course</span>
-                      <span class="cert-cred">Credential ID: 572618</span>
+                      <span class="cert-cred">572618</span>
                       <span class="cert-type">ISSUED ON NOVEMBER 2026</span>
                     </div>
                   </div>
@@ -5833,7 +5957,7 @@
                     <div class="cert-title">Pengetahuan Dasar Guru</div>
                     <div class="cert-footer">
                       <span class="cert-year">Course</span>
-                      <span class="cert-cred">Credential ID: 245f25</span>
+                      <span class="cert-cred">245f25</span>
                       <span class="cert-type">ISSUED ON NOVEMBER 2026</span>
                     </div>
                   </div>
@@ -5856,7 +5980,7 @@
                     <div class="cert-title">Dasar-Dasar AI 2026</div>
                     <div class="cert-footer">
                       <span class="cert-year">Course</span>
-                      <span class="cert-cred">Credential ID: 5eea56</span>
+                      <span class="cert-cred">5eea56</span>
                       <span class="cert-type">ISSUED ON NOVEMBER 2026</span>
                     </div>
                   </div>
@@ -5879,7 +6003,7 @@
                     <div class="cert-title">Kampanye Kreatif Skala Besar</div>
                     <div class="cert-footer">
                       <span class="cert-year">Course</span>
-                      <span class="cert-cred">Credential ID: 4480b4</span>
+                      <span class="cert-cred">4480b4</span>
                       <span class="cert-type">ISSUED ON NOVEMBER 2026</span>
                     </div>
                   </div>
@@ -5902,7 +6026,7 @@
                     <div class="cert-title">Buat Konten Memikat</div>
                     <div class="cert-footer">
                       <span class="cert-year">Course</span>
-                      <span class="cert-cred">Credential ID: 17b52b</span>
+                      <span class="cert-cred">17b52b</span>
                       <span class="cert-type">ISSUED ON NOVEMBER 2026</span>
                     </div>
                   </div>
@@ -5933,7 +6057,7 @@
                         <div class="cert-title">Design Principles</div>
                         <div class="cert-footer">
                           <span class="cert-year">Course</span>
-                          <span class="cert-cred">Credential ID: MS-20261115-OowGMuNdort3xS81UugJ</span>
+                          <span class="cert-cred">MS-20261115-OowGMuNdort3xS81UugJ</span>
                           <span class="cert-type">ISSUED ON NOVEMBER 2026</span>
                         </div>
                       </div>
@@ -5953,7 +6077,7 @@
                         <div class="cert-title">Design Element</div>
                         <div class="cert-footer">
                           <span class="cert-year">Course</span>
-                          <span class="cert-cred">Credential ID: MS-20261115-CakhLdAYBXK7t2kzSJJ8</span>
+                          <span class="cert-cred">MS-20261115-CakhLdAYBXK7t2kzSJJ8</span>
                           <span class="cert-type">ISSUED ON NOVEMBER 2026</span>
                         </div>
                       </div>
@@ -5973,7 +6097,7 @@
                         <div class="cert-title">Design Terminology</div>
                         <div class="cert-footer">
                           <span class="cert-year">Course</span>
-                          <span class="cert-cred">Credential ID: MS-20261115-4Xb5p0CoOcL01p7bZRDH</span>
+                          <span class="cert-cred">MS-20261115-4Xb5p0CoOcL01p7bZRDH</span>
                           <span class="cert-type">ISSUED ON NOVEMBER 2026</span>
                         </div>
                       </div>
@@ -5993,7 +6117,7 @@
                         <div class="cert-title">Line, Shape, and Form</div>
                         <div class="cert-footer">
                           <span class="cert-year">Course</span>
-                          <span class="cert-cred">Credential ID: MS-20261115-wW88grdHnvk3sfGuP95r</span>
+                          <span class="cert-cred">MS-20261115-wW88grdHnvk3sfGuP95r</span>
                           <span class="cert-type">ISSUED ON NOVEMBER 2026</span>
                         </div>
                       </div>
@@ -6013,7 +6137,7 @@
                         <div class="cert-title">Colours</div>
                         <div class="cert-footer">
                           <span class="cert-year">Course</span>
-                          <span class="cert-cred">Credential ID: MS-20261115-ySkIHSHy83bkZFgEmZep</span>
+                          <span class="cert-cred">MS-20261115-ySkIHSHy83bkZFgEmZep</span>
                           <span class="cert-type">ISSUED ON NOVEMBER 2026</span>
                         </div>
                       </div>
@@ -6033,7 +6157,7 @@
                         <div class="cert-title">Typography</div>
                         <div class="cert-footer">
                           <span class="cert-year">Course</span>
-                          <span class="cert-cred">Credential ID: MS-20261115-jxTnuW1oRzQBxoRPOwWY</span>
+                          <span class="cert-cred">MS-20261115-jxTnuW1oRzQBxoRPOwWY</span>
                           <span class="cert-type">ISSUED ON NOVEMBER 2026</span>
                         </div>
                       </div>
@@ -6053,7 +6177,7 @@
                         <div class="cert-title">Hierarchy and Composition</div>
                         <div class="cert-footer">
                           <span class="cert-year">Course</span>
-                          <span class="cert-cred">Credential ID: MS-20261115-qc3eZ3Nvay9A4xFii9RL</span>
+                          <span class="cert-cred">MS-20261115-qc3eZ3Nvay9A4xFii9RL</span>
                           <span class="cert-type">ISSUED ON NOVEMBER 2026</span>
                         </div>
                       </div>
@@ -6073,7 +6197,7 @@
                         <div class="cert-title">Logo Design</div>
                         <div class="cert-footer">
                           <span class="cert-year">Course</span>
-                          <span class="cert-cred">Credential ID: MS-20261115-A5IW3HjhG77HAsHklmtZ</span>
+                          <span class="cert-cred">MS-20261115-A5IW3HjhG77HAsHklmtZ</span>
                           <span class="cert-type">ISSUED ON NOVEMBER 2026</span>
                         </div>
                       </div>
@@ -6093,7 +6217,7 @@
                         <div class="cert-title">Brand Identity Design</div>
                         <div class="cert-footer">
                           <span class="cert-year">Course</span>
-                          <span class="cert-cred">Credential ID: MS-20261115-BqaQzMMwSVRpTsiYuYN7</span>
+                          <span class="cert-cred">MS-20261115-BqaQzMMwSVRpTsiYuYN7</span>
                           <span class="cert-type">ISSUED ON NOVEMBER 2026</span>
                         </div>
                       </div>
@@ -6113,7 +6237,7 @@
                         <div class="cert-title">Designing Brand Identity</div>
                         <div class="cert-footer">
                           <span class="cert-year">Course</span>
-                          <span class="cert-cred">Credential ID: MS-20261115-fknBFDIwE3LAEvOQUpBQ</span>
+                          <span class="cert-cred">MS-20261115-fknBFDIwE3LAEvOQUpBQ</span>
                           <span class="cert-type">ISSUED ON NOVEMBER 2026</span>
                         </div>
                       </div>
@@ -6133,7 +6257,7 @@
                         <div class="cert-title">Brand Guideline Design</div>
                         <div class="cert-footer">
                           <span class="cert-year">Course</span>
-                          <span class="cert-cred">Credential ID: MS-20261115-MngAp7gXw6mI3k8gXGUq</span>
+                          <span class="cert-cred">MS-20261115-MngAp7gXw6mI3k8gXGUq</span>
                           <span class="cert-type">ISSUED ON NOVEMBER 2026</span>
                         </div>
                       </div>
@@ -6153,7 +6277,7 @@
                         <div class="cert-title">Design Styles</div>
                         <div class="cert-footer">
                           <span class="cert-year">Course</span>
-                          <span class="cert-cred">Credential ID: MS-20261115-UBeeF88dV1xSdNEvdYAz</span>
+                          <span class="cert-cred">MS-20261115-UBeeF88dV1xSdNEvdYAz</span>
                           <span class="cert-type">ISSUED ON NOVEMBER 2026</span>
                         </div>
                       </div>
@@ -6173,7 +6297,7 @@
                         <div class="cert-title">Creative Brief</div>
                         <div class="cert-footer">
                           <span class="cert-year">Course</span>
-                          <span class="cert-cred">Credential ID: MS-20261115-wV4C5256GI7p8fs3Sbvb</span>
+                          <span class="cert-cred">MS-20261115-wV4C5256GI7p8fs3Sbvb</span>
                           <span class="cert-type">ISSUED ON NOVEMBER 2026</span>
                         </div>
                       </div>
@@ -6193,7 +6317,7 @@
                         <div class="cert-title">Graphic Design Resources</div>
                         <div class="cert-footer">
                           <span class="cert-year">Course</span>
-                          <span class="cert-cred">Credential ID: MS-20261115-kgiJUZV9iUYvWuUUV0P5</span>
+                          <span class="cert-cred">MS-20261115-kgiJUZV9iUYvWuUUV0P5</span>
                           <span class="cert-type">ISSUED ON NOVEMBER 2026</span>
                         </div>
                       </div>
@@ -6214,7 +6338,7 @@
                         <div class="cert-title">Intellectual Property, Copyright &amp; License</div>
                         <div class="cert-footer">
                           <span class="cert-year">Course</span>
-                          <span class="cert-cred">Credential ID: MS-20261115-hFbeF8gzpWu13eVsl8MH</span>
+                          <span class="cert-cred">MS-20261115-hFbeF8gzpWu13eVsl8MH</span>
                           <span class="cert-type">ISSUED ON NOVEMBER 2026</span>
                         </div>
                       </div>
@@ -6234,7 +6358,7 @@
                         <div class="cert-title">Creativity and Creative Block</div>
                         <div class="cert-footer">
                           <span class="cert-year">Course</span>
-                          <span class="cert-cred">Credential ID: MS-20261115-caH32MAP4Id2KwmgqBlH</span>
+                          <span class="cert-cred">MS-20261115-caH32MAP4Id2KwmgqBlH</span>
                           <span class="cert-type">ISSUED ON NOVEMBER 2026</span>
                         </div>
                       </div>
@@ -6255,7 +6379,7 @@
                         <div class="cert-title">Graphic Design Career Opportunity</div>
                         <div class="cert-footer">
                           <span class="cert-year">Course</span>
-                          <span class="cert-cred">Credential ID: MS-20261115-kW8wEIHMPPctev9HEnnB</span>
+                          <span class="cert-cred">MS-20261115-kW8wEIHMPPctev9HEnnB</span>
                           <span class="cert-type">ISSUED ON NOVEMBER 2026</span>
                         </div>
                       </div>
@@ -6289,7 +6413,7 @@
                         <div class="cert-title">Creating Logo and Merch in Canva</div>
                         <div class="cert-footer">
                           <span class="cert-year">Course</span>
-                          <span class="cert-cred">Credential ID: MS-20261123-EUrv2exCY0VQFyRfwX8u</span>
+                          <span class="cert-cred">MS-20261123-EUrv2exCY0VQFyRfwX8u</span>
                           <span class="cert-type">ISSUED ON NOVEMBER 2026</span>
                         </div>
                       </div>
@@ -6310,7 +6434,7 @@
                         <div class="cert-title">Creating Design for Feeds and Carousels in Canva</div>
                         <div class="cert-footer">
                           <span class="cert-year">Course</span>
-                          <span class="cert-cred">Credential ID: MS-20261123-ndRSRBKrEJBdAaDPGGrb</span>
+                          <span class="cert-cred">MS-20261123-ndRSRBKrEJBdAaDPGGrb</span>
                           <span class="cert-type">ISSUED ON NOVEMBER 2026</span>
                         </div>
                       </div>
@@ -6330,7 +6454,7 @@
                         <div class="cert-title">Designing Video Using Canva</div>
                         <div class="cert-footer">
                           <span class="cert-year">Course</span>
-                          <span class="cert-cred">Credential ID: MS-20261123-TD5uJwzkLfAOZR8642Sx</span>
+                          <span class="cert-cred">MS-20261123-TD5uJwzkLfAOZR8642Sx</span>
                           <span class="cert-type">ISSUED ON NOVEMBER 2026</span>
                         </div>
                       </div>
@@ -6350,7 +6474,7 @@
                         <div class="cert-title">Creating Branding Using Canva</div>
                         <div class="cert-footer">
                           <span class="cert-year">Course</span>
-                          <span class="cert-cred">Credential ID: MS-20261123-2Njdr7jX17lYWRELbg1Y</span>
+                          <span class="cert-cred">MS-20261123-2Njdr7jX17lYWRELbg1Y</span>
                           <span class="cert-type">ISSUED ON NOVEMBER 2026</span>
                         </div>
                       </div>
@@ -6371,7 +6495,7 @@
                         <div class="cert-title">Creating Presentation Using Canva</div>
                         <div class="cert-footer">
                           <span class="cert-year">Course</span>
-                          <span class="cert-cred">Credential ID: MS-20261123-uh9KQqXSTaGXNB2FCWGC</span>
+                          <span class="cert-cred">MS-20261123-uh9KQqXSTaGXNB2FCWGC</span>
                           <span class="cert-type">ISSUED ON NOVEMBER 2026</span>
                         </div>
                       </div>
@@ -6391,7 +6515,7 @@
                         <div class="cert-title">Creating Website Landing Page</div>
                         <div class="cert-footer">
                           <span class="cert-year">Course</span>
-                          <span class="cert-cred">Credential ID: MS-20261123-nRi0XCl5C7H1J0AEwuFL</span>
+                          <span class="cert-cred">MS-20261123-nRi0XCl5C7H1J0AEwuFL</span>
                           <span class="cert-type">ISSUED ON NOVEMBER 2026</span>
                         </div>
                       </div>
@@ -6411,7 +6535,7 @@
                         <div class="cert-title">Canva as Collaboration Tools</div>
                         <div class="cert-footer">
                           <span class="cert-year">Course</span>
-                          <span class="cert-cred">Credential ID: MS-20261123-sAG98LNFqdqjz4ywjsEp</span>
+                          <span class="cert-cred">MS-20261123-sAG98LNFqdqjz4ywjsEp</span>
                           <span class="cert-type">ISSUED ON NOVEMBER 2026</span>
                         </div>
                       </div>
@@ -6431,7 +6555,7 @@
                         <div class="cert-title">Canva Documents</div>
                         <div class="cert-footer">
                           <span class="cert-year">Course</span>
-                          <span class="cert-cred">Credential ID: MS-20261123-c1K69A6fUIoLNojQ8sGw</span>
+                          <span class="cert-cred">MS-20261123-c1K69A6fUIoLNojQ8sGw</span>
                           <span class="cert-type">ISSUED ON NOVEMBER 2026</span>
                         </div>
                       </div>
@@ -6451,7 +6575,7 @@
                         <div class="cert-title">Canva Whiteboards</div>
                         <div class="cert-footer">
                           <span class="cert-year">Course</span>
-                          <span class="cert-cred">Credential ID: MS-20261123-HgNZCBDZRFQa1FnroM8o</span>
+                          <span class="cert-cred">MS-20261123-HgNZCBDZRFQa1FnroM8o</span>
                           <span class="cert-type">ISSUED ON NOVEMBER 2026</span>
                         </div>
                       </div>
@@ -6471,7 +6595,7 @@
                         <div class="cert-title">Canva Tips</div>
                         <div class="cert-footer">
                           <span class="cert-year">Course</span>
-                          <span class="cert-cred">Credential ID: MS-20261123-46deJahZp7kzArE2D4Gz</span>
+                          <span class="cert-cred">MS-20261123-46deJahZp7kzArE2D4Gz</span>
                           <span class="cert-type">ISSUED ON NOVEMBER 2026</span>
                         </div>
                       </div>
@@ -7130,7 +7254,6 @@
         <footer class="port-footer">
           <div class="pf-bottom">
             <span class="pf-copy">© <span id="pf-year">2026</span> Toha Rizal Ahmad. All rights reserved.</span>
-            <span class="pf-made">Crafted with passion &amp; code.</span>
           </div>
         </footer>
       </section>
@@ -7149,12 +7272,17 @@
         'res.cur': 'Saat Ini',
         'exp.title': 'Pengalaman Kerja',
         'exp.resp': 'Tanggung Jawab',
-        'exp.b1': 'Membangun website portofolio, company profile, dan landing page untuk berbagai klien.',
-        'exp.b2': 'Mengembangkan antarmuka responsif menggunakan HTML, CSS, dan JavaScript.',
-        'exp.b3': 'Melakukan deployment ke GitHub dan Cloudflare serta konfigurasi domain Niagahoster.',
-        'exp.b4': 'Merancang, mengembangkan, dan memelihara website <a class="ext-link" href="https://www.alfalahrumbia.com" target="_blank" rel="noopener noreferrer">www.alfalahrumbia.com</a> sebagai media informasi dan publikasi digital yayasan.',
-        'exp.b5': 'Mengembangkan, memperbarui, dan mengoptimalkan fitur serta tampilan website.',
-        'exp.b6': 'Mengelola publikasi, deployment, dan pemeliharaan website menggunakan GitHub dan Cloudflare.',
+        'exp.b1': 'Merancang dan membangun website portofolio, company profile, dan landing page yang disesuaikan dengan kebutuhan serta identitas brand setiap klien.',
+        'exp.b2': 'Mengembangkan antarmuka yang responsif, aksesibel, dan mudah digunakan, serta tampil konsisten di perangkat desktop maupun seluler.',
+        'exp.b3': 'Mengelola deployment website melalui GitHub dan Cloudflare, termasuk konfigurasi domain kustom dan DNS di Niagahoster.',
+        'exp.fe4': 'Mengoptimalkan performa halaman, kecepatan muat, dan SEO dasar agar website cepat diakses dan mudah ditemukan di mesin pencari.',
+        'exp.fe5': 'Berkomunikasi dengan klien untuk menggali kebutuhan, menyampaikan progres, menangani revisi, serta memberikan pemeliharaan setelah website diluncurkan.',
+        'exp.b4': 'Merancang, mengembangkan, dan memelihara website <a class="ext-link" href="https://www.alfalahrumbia.com" target="_blank" rel="noopener noreferrer">www.alfalahrumbia.com</a> sebagai platform informasi dan publikasi digital resmi yayasan.',
+        'exp.b5': 'Membangun antarmuka responsif dengan sistem desain yang konsisten, termasuk halaman biaya administrasi, pendaftaran, direktori kontak, dan kebijakan legal.',
+        'exp.b6': 'Mengembangkan alur data sisi back-end dengan mengintegrasikan formulir pendaftaran dan pengelolaan data menggunakan Google Forms dan Google Sheets.',
+        'exp.af7': 'Mengelola deployment dan hosting melalui GitHub dan Cloudflare Pages, termasuk migrasi dari Netlify serta pemindahan domain ke alfalahrumbia.com.',
+        'exp.af8': 'Meningkatkan visibilitas online dengan mengatur Google Search Console dan Google Business Profile untuk yayasan.',
+        'exp.af9': 'Memperbarui konten secara berkala, mengoptimalkan performa, dan menangani kendala teknis agar website tetap cepat, aman, dan terkini.',
         'exp.b7': 'Menjalin dan mengoordinasikan kerja sama operasional dengan <a class="ext-link" href="https://teknologikartu.com/" target="_blank" rel="noopener noreferrer">PT Teknologi Kartu Indonesia</a>.',
         'exp.b8': 'Mengelola, memperbarui, dan memvalidasi data pengguna (user) pada Platform Sekolah Pintar.',
         'exp.b9': 'Memberikan dukungan teknis kepada pengguna dalam pengoperasian sistem dan aplikasi digital.',
@@ -7174,7 +7302,25 @@
         'exp.cs4': 'Melakukan tindak lanjut (follow-up) terhadap setiap pesanan untuk memantau perkembangan pekerjaan dan memastikan penyelesaian sesuai tenggat waktu.',
         'edu.title': 'Riwayat Pendidikan',
         'edu.degree': 'Sarjana · Sistem Informasi',
-        'edu.major': 'Manajemen Perkantoran dan Layanan Bisnis',
+        'edu.major': 'Sekolah Menengah Kejuruan · Manajemen Perkantoran dan Layanan Bisnis',
+        'edu.pondok': 'Pendidikan Pesantren',
+        'edu.alumni': 'Alumni Bersertifikat',
+        'edu.smp': 'Sekolah Menengah Pertama',
+        'edu.sd': 'Sekolah Dasar',
+        'edu.tk': 'Taman Kanak-kanak',
+        'edu.tpq': 'Taman Pendidikan Al-Qur\'an',
+        'ach.title': 'Riwayat Prestasi Akademik',
+        'ach.sd1': 'Peringkat 1 – Kelas 1, Semester Ganjil',
+        'ach.sd2': 'Peringkat 4 – Kelas 1, Semester Genap',
+        'ach.sd3': 'Peringkat 3 – Kelas 2, Semester Ganjil',
+        'ach.sd4': 'Peringkat 2 – Kelas 2, Semester Genap',
+        'ach.sd5': 'Peringkat 2 – Kelas 3, Semester Ganjil',
+        'ach.sd6': 'Peringkat 2 – Kelas 3, Semester Genap',
+        'ach.sd7': 'Peringkat 4 – Kelas 4, Semester Ganjil',
+        'ach.sd8': 'Peringkat 4 – Kelas 4, Semester Genap',
+        'ach.sd9': 'Peringkat 4 – Kelas 5, Semester Ganjil',
+        'ach.tk1': 'Peringkat 1 – Semester Ganjil',
+        'ach.tk2': 'Peringkat 3 – Semester Genap',
         'cert.modules': 'Modul Kursus',
         'cert.group.web': 'Pengembangan Website &amp; Aplikasi',
         'org.title': 'Pengalaman Organisasi',
