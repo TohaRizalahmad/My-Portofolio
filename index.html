@@ -29,7 +29,7 @@
     content="Portfolio of Toha Rizal Ahmad, a front-end web developer and designer from Lampung, Indonesia. Websites, digital administration, and visual design.">
   <meta name="twitter:image" content="https://toharizalahmad.github.io/My-Portofolio/img/Profile.jpeg">
   <link
-    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@300;400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@300;400;500&display=swap"
     rel="stylesheet">
   <style>
     :root {
@@ -63,7 +63,7 @@
 
       --success: #10B981;
 
-      --font-b: "Plus Jakarta Sans", sans-serif;
+      --font-b: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
       --font-m: "JetBrains Mono", monospace;
 
       --shadow-card: 0 10px 40px -10px rgba(0, 0, 0, 0.6);
@@ -4550,6 +4550,139 @@
       flex-wrap: wrap;
       gap: 8px;
     }
+
+    /* Badge prestasi tidak melebihi lebar card di layar kecil */
+    .ach-list {
+      min-width: 0;
+    }
+
+    .ach-badge {
+      max-width: 100%;
+    }
+
+    @media (max-width: 600px) {
+      .ach-badge {
+        white-space: normal;
+      }
+    }
+
+    /* Ruang kecil agar garis tepi & bayangan card terakhir tidak terpotong */
+    .edu-more-inner {
+      padding-bottom: 4px;
+    }
+
+    /* Semua badge: sudut tidak terlalu melengkung */
+    .career-badge,
+    .proj-tag {
+      border-radius: 4px !important;
+    }
+
+    /* Credential ID: ukuran mengikuti lebar tiap kartu sertifikat, tidak pernah terpotong */
+    .cert-card .cert-cred,
+    .cert-feature-row .cert-card .cert-cred {
+      font-size: var(--cred-fs, 9px);
+      white-space: nowrap;
+      overflow: visible;
+    }
+
+    .cert-card .cert-cred.cred-split {
+      white-space: normal;
+      overflow-wrap: anywhere;
+      word-break: normal;
+    }
+
+    /* Sidebar: label menu tetap 1 baris dengan font Inter */
+    .sb-a .sb-text {
+      font-size: 12.5px;
+      letter-spacing: -0.2px;
+    }
+
+    /* Header HP tetap terlihat saat di-scroll:
+       overflow-x:hidden pada .shell mematikan position:sticky, jadi diganti "clip" */
+    html,
+    body,
+    .shell {
+      overflow-x: clip !important;
+    }
+
+    /* ===== Animasi scroll (dua arah, lebih terlihat) =====
+       Scroll ke bawah: kartu naik dari bawah. Scroll ke atas: kartu turun dari atas. */
+    @keyframes sr-up {
+      from {
+        opacity: 0;
+        translate: 0 56px;
+        scale: .94;
+      }
+    }
+
+    @keyframes sr-down {
+      from {
+        opacity: 0;
+        translate: 0 -56px;
+        scale: .94;
+      }
+    }
+
+    .js .reveal:not(.in) {
+      opacity: 0;
+    }
+
+    .reveal.in {
+      animation: sr-up .75s cubic-bezier(.22, 1, .36, 1) backwards;
+    }
+
+    .reveal.in.from-top {
+      animation-name: sr-down;
+    }
+
+    /* HP/tablet: kartu tidak pernah benar-benar hilang (cegah kedip saat scroll cepat) */
+    @keyframes sr-up-m {
+      from {
+        opacity: .12;
+        translate: 0 44px;
+        scale: .95;
+      }
+    }
+
+    @keyframes sr-down-m {
+      from {
+        opacity: .12;
+        translate: 0 -44px;
+        scale: .95;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .js .reveal:not(.in) {
+        opacity: .12;
+        translate: 0 44px;
+        scale: .95;
+      }
+
+      .js .reveal.from-top:not(.in) {
+        translate: 0 -44px;
+      }
+
+      .reveal.in {
+        animation: sr-up-m .7s cubic-bezier(.22, 1, .36, 1) backwards;
+      }
+
+      .reveal.in.from-top {
+        animation-name: sr-down-m;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .js .reveal:not(.in) {
+        opacity: 1;
+        translate: none;
+        scale: none;
+      }
+
+      .reveal.in {
+        animation: none;
+      }
+    }
   </style>
 </head>
 
@@ -4847,7 +4980,7 @@
                         </div>
                       </div>
                       <button class="career-toggle" onclick="careerToggle(this)">
-                        <span>Show Details</span>
+                        <span>View Job Details</span>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                           <path d="m6 9 6 6 6-6" />
                         </svg>
@@ -4889,7 +5022,7 @@
                         </div>
                       </div>
                       <button class="career-toggle" onclick="careerToggle(this)">
-                        <span>Show Details</span>
+                        <span>View Job Details</span>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                           <path d="m6 9 6 6 6-6" />
                         </svg>
@@ -4933,7 +5066,7 @@
                         </div>
                       </div>
                       <button class="career-toggle" onclick="careerToggle(this)">
-                        <span>Show Details</span>
+                        <span>View Job Details</span>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                           <path d="m6 9 6 6 6-6" />
                         </svg>
@@ -4963,7 +5096,7 @@
                     </div>
                     <div class="career-role">
                       <div class="career-role-top">
-                        <div class="career-job-title">Front-end &amp; Back-end Web Developer</div>
+                        <div class="career-job-title">Front-End &amp; Back-End Web Developer</div>
                         <div class="career-meta">
                           Sep 2025 – Oct 2026
                           <span class="career-badge cbadge-green">On-site</span>
@@ -4974,7 +5107,7 @@
                         </div>
                       </div>
                       <button class="career-toggle" onclick="careerToggle(this)">
-                        <span>Show Details</span>
+                        <span>View Job Details</span>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                           <path d="m6 9 6 6 6-6" />
                         </svg>
@@ -5034,7 +5167,7 @@
                         </div>
                       </div>
                       <button class="career-toggle" onclick="careerToggle(this)">
-                        <span>Show Details</span>
+                        <span>View Job Details</span>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                           <path d="m6 9 6 6 6-6" />
                         </svg>
@@ -5066,7 +5199,7 @@
                     </div>
                     <div class="career-role">
                       <div class="career-role-top">
-                        <div class="career-job-title">Front-end Web Developer</div>
+                        <div class="career-job-title">Front-End Web Developer</div>
                         <div class="career-meta">
                           Sep 2025 – Oct 2026
                           <span class="career-badge cbadge-blue">Freelance</span>
@@ -5077,7 +5210,7 @@
                         </div>
                       </div>
                       <button class="career-toggle" onclick="careerToggle(this)">
-                        <span>Show Details</span>
+                        <span>View Job Details</span>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                           <path d="m6 9 6 6 6-6" />
                         </svg>
@@ -5258,6 +5391,8 @@
                             </div>
                             <div class="career-meta">
                               Jul 2013 – Apr 2019
+                              <span>•</span>
+                              Lampung Tengah
                               <span class="career-badge cbadge-done">● Graduated</span>
                             </div>
                           </div>
@@ -5315,7 +5450,7 @@
                       <div class="career-job-title">IPNU <span class="career-sep">—</span> PK IPNU SMK AL FALAH Rumbia
                       </div>
                       <div class="career-company career-company-edu">Departemen Pers dan Penerbitan</div>
-                      <div class="career-meta">Oct 2023 – Jan 2025</div>
+                      <div class="career-meta">Oct 2023 – Jan 2025 <span>•</span> Lampung Tengah</div>
                     </div>
                   </div>
                 </div>
@@ -7336,8 +7471,8 @@
       }
     };
     var UI = {
-      en: { careerShow: 'Show Details', careerHide: 'Hide Details', eduShow: 'View Previous Education', eduHide: 'Hide', certShow: 'Show Certificates', certHide: 'Hide Certificates' },
-      id: { careerShow: 'Lihat Detail Pekerjaan', careerHide: 'Sembunyikan Detail', eduShow: 'Lihat Pendidikan Sebelumnya', eduHide: 'Sembunyikan', certShow: 'Tampilkan Sertifikat', certHide: 'Sembunyikan Sertifikat' }
+      en: { careerShow: 'View Job Details', careerHide: 'Hide Job Details', eduShow: 'View Previous Education', eduHide: 'Hide', certShow: 'Show Certificates', certHide: 'Hide Certificates' },
+      id: { careerShow: 'Lihat Detail Pekerjaan', careerHide: 'Sembunyikan Detail Pekerjaan', eduShow: 'Lihat Pendidikan Sebelumnya', eduHide: 'Sembunyikan', certShow: 'Tampilkan Sertifikat', certHide: 'Sembunyikan Sertifikat' }
     };
     var LANG = 'en';
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
@@ -7471,12 +7606,15 @@
       } else {
         var io = new IntersectionObserver(function (entries) {
           entries.forEach(function (e) {
+            var el = e.target;
             if (e.isIntersecting) {
-              e.target.classList.add('in');
-              io.unobserve(e.target);
-            } else if (e.boundingClientRect.bottom <= 0) {
-              e.target.classList.add('in', 'no-anim');
-              io.unobserve(e.target);
+              el.classList.add('in');
+            } else {
+              // keluar layar: siapkan lagi agar animasi diputar ulang saat kembali terlihat.
+              // from-top = elemen ada di atas layar, jadi nanti muncul dengan turun dari atas
+              var above = e.boundingClientRect.bottom <= (e.rootBounds ? e.rootBounds.top : 0);
+              el.classList.remove('in', 'no-anim');
+              el.classList.toggle('from-top', above);
             }
           });
         }, { threshold: 0, rootMargin: '0px' });
@@ -7536,8 +7674,30 @@
       const detail = btn.nextElementSibling;
       if (!detail) return;
       const isOpen = detail.classList.contains('open');
-      detail.classList.toggle('open');
-      btn.classList.toggle('open');
+      if (isOpen) {
+        // tutup: mulai dari tinggi sebenarnya lalu ke 0 agar animasi tetap halus
+        detail.style.overflow = '';
+        detail.style.maxHeight = detail.scrollHeight + 'px';
+        void detail.offsetHeight;
+        detail.style.maxHeight = '';
+        detail.classList.remove('open');
+        btn.classList.remove('open');
+      } else {
+        detail.classList.add('open');
+        btn.classList.add('open');
+        detail.style.maxHeight = detail.scrollHeight + 'px';
+        // setelah animasi selesai, lepas batas tinggi sepenuhnya supaya tidak ada yang terpotong
+        const done = function (e) {
+          if (e.target !== detail || e.propertyName !== 'max-height') return;
+          detail.removeEventListener('transitionend', done);
+          if (detail.classList.contains('open')) { detail.style.maxHeight = 'none'; detail.style.overflow = 'visible'; }
+        };
+        detail.addEventListener('transitionend', done);
+        // cadangan: bila animasi dimatikan (reduced motion) transitionend tidak terpicu
+        setTimeout(function () {
+          if (detail.classList.contains('open')) { detail.style.maxHeight = 'none'; detail.style.overflow = 'visible'; }
+        }, 450);
+      }
       const label = btn.querySelector('span');
       if (label) label.textContent = isOpen ? T('eduShow') : T('eduHide');
     }
@@ -8099,6 +8259,48 @@
     }
     initCarousel('dz', DESIGN_DRIVE_IDS, 'Design');
     initCarousel('dz2', BANNER_DRIVE_IDS, 'Banner');
+  </script>
+  <script>
+    /* Credential ID: satu ukuran huruf yang sama untuk semua sertifikat;
+       tidak pernah terpotong (kartu sempit turun ke baris kedua) */
+    (function () {
+      function fitCred() {
+        var creds = [].slice.call(document.querySelectorAll('.cert-cred')).filter(function (e) { return e.offsetParent; });
+        // kelompokkan per grid sertifikat: dalam satu grid semua ID memakai ukuran yang sama
+        var groups = new Map();
+        creds.forEach(function (e) {
+          var card = e.closest('.cert-card'); var g = card ? card.parentElement : e.parentElement;
+          if (!groups.has(g)) groups.set(g, []);
+          groups.get(g).push(e);
+        });
+        groups.forEach(function (list) {
+          var minW = Infinity, maxLen = 0, maxTail = 0;
+          list.forEach(function (e) {
+            var cs = getComputedStyle(e);
+            var w = e.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+            if (w > 0 && w < minW) minW = w;
+            var t = e.textContent.trim();
+            maxLen = Math.max(maxLen, t.length);
+            maxTail = Math.max(maxTail, t.slice(t.lastIndexOf('-') + 1).length, t.lastIndexOf('-') + 1);
+          });
+          if (!isFinite(minW) || !maxLen) return;
+          var one = minW / (maxLen * 0.62);          // ukuran bila 1 baris
+          var two = minW / (maxTail * 0.62);         // ukuran bila dipecah 2 baris di tanda "-"
+          var split = one < 7.5;                     // kartu sempit: pakai 2 baris agar tetap terbaca
+          var fs = Math.max(6, Math.min(split ? 9 : 11, split ? two : one));
+          list.forEach(function (e) {
+            e.style.setProperty('--cred-fs', fs.toFixed(2) + 'px');
+            e.classList.toggle('cred-split', split);
+          });
+        });
+      }
+      var t; function later() { clearTimeout(t); t = setTimeout(fitCred, 80); }
+      window.addEventListener('resize', later);
+      window.addEventListener('load', fitCred);
+      document.addEventListener('click', function () { setTimeout(fitCred, 450); });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitCred);
+      fitCred();
+    })();
   </script>
 </body>
 
