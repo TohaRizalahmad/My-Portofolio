@@ -1405,6 +1405,129 @@
       animation: spin 0.8s linear infinite;
     }
 
+    /* ======= Dashboard GitHub: tambahan ======= */
+    .gh-stats-7 {
+      grid-template-columns: repeat(4, 1fr) !important;
+    }
+
+    .gh-stats-7 .gh-stat-card:last-child {
+      grid-column: span 2;
+    }
+
+    .gh-stat-sub {
+      font-size: 10px;
+      color: var(--muted2);
+      font-family: var(--font-m);
+      min-height: 13px;
+    }
+
+    .gh-stat-val.gh-loading {
+      color: var(--muted2);
+      animation: ghPulse 1.2s ease-in-out infinite;
+    }
+
+    @keyframes ghPulse {
+      50% {
+        opacity: .35;
+      }
+    }
+
+    .gh-status {
+      margin-top: 12px;
+      min-height: 14px;
+      font-size: 11px;
+      font-family: var(--font-m);
+      color: var(--muted2);
+    }
+
+    .gh-status.is-error {
+      color: #f85149;
+    }
+
+    [data-theme="light"] .gh-status.is-error {
+      color: #cf222e;
+    }
+
+    a.gh-subtitle-user {
+      text-decoration: none;
+    }
+
+    a.gh-subtitle-user:hover {
+      text-decoration: underline;
+    }
+
+    #gh-graph {
+      cursor: pointer;
+    }
+
+    #gh-graph-pill.is-hint {
+      opacity: .6;
+    }
+
+    .gh-duo {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 1000px) {
+      .gh-duo {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .gh-repo-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .gh-repo {
+      display: block;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: inherit;
+      text-decoration: none;
+      transition: border-color .2s, background .2s;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .gh-repo:hover {
+        border-color: var(--border-lit);
+        background: var(--blue-glow);
+      }
+    }
+
+    .gh-repo-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .gh-repo-desc {
+      margin-top: 2px;
+      font-size: 12px;
+      color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .gh-repo-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+      font-size: 11px;
+      font-family: var(--font-m);
+      color: var(--muted2);
+    }
+
+    .gh-repo-meta .gh-repo-time {
+      margin-left: auto;
+    }
+
     #gh-graph {
       display: block;
       border-radius: 4px;
@@ -6934,7 +7057,7 @@
           <div class="card" style="padding:24px; margin-bottom:12px;">
             <div class="gh-header-wrap">
               <div class="gh-title-row">
-                <svg class="gh-title-icon" viewBox="0 0 24 24" fill="currentColor">
+                <svg class="gh-title-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path
                     d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.92 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
                 </svg>
@@ -6944,37 +7067,44 @@
               <div class="gh-subtitle-row" style="margin-bottom:12px;">
                 <span class="gh-subtitle-text" data-i18n="gh.sub" style="font-size:12px;">Summary of repository activity
                   and public contributions.</span>
-                <span class="gh-subtitle-user">@TohaRizalahmad</span>
+                <a class="gh-subtitle-user" href="https://github.com/TohaRizalahmad" target="_blank"
+                  rel="noopener noreferrer">@TohaRizalahmad ↗</a>
               </div>
             </div>
-            <div class="gh-stats-grid secondary" style="grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));">
+            <div class="gh-stats-grid secondary gh-stats-7" id="gh-stats" aria-busy="true">
               <div class="gh-stat-card"><span class="gh-stat-lbl" data-i18n="gh.repos">Repositories</span><span
-                  class="gh-stat-val" id="gh-vals-repos" style="font-size:20px;">0</span></div>
+                  class="gh-stat-val gh-loading" id="gh-vals-repos">—</span></div>
               <div class="gh-stat-card"><span class="gh-stat-lbl" data-i18n="gh.total">Contributions</span><span
-                  class="gh-stat-val" id="gh-vals-total" style="font-size:20px;">0</span></div>
-              <div class="gh-stat-card"><span class="gh-stat-lbl" data-i18n="gh.week">This Week</span><span
-                  class="gh-stat-val" id="gh-vals-week" style="font-size:20px;">0</span></div>
+                  class="gh-stat-val gh-loading" id="gh-vals-total">—</span><span class="gh-stat-sub"
+                  data-i18n="gh.totalSub">last 12 months</span></div>
+              <div class="gh-stat-card"><span class="gh-stat-lbl" data-i18n="gh.week">Last 7 Days</span><span
+                  class="gh-stat-val gh-loading" id="gh-vals-week">—</span></div>
               <div class="gh-stat-card"><span class="gh-stat-lbl" data-i18n="gh.best">Best Day</span><span
-                  class="gh-stat-val" id="gh-vals-best" style="font-size:20px;">0</span></div>
+                  class="gh-stat-val gh-loading" id="gh-vals-best">—</span><span class="gh-stat-sub"
+                  id="gh-sub-best">&nbsp;</span></div>
+              <div class="gh-stat-card"><span class="gh-stat-lbl" data-i18n="gh.streak">Current Streak</span><span
+                  class="gh-stat-val gh-loading" id="gh-vals-streak">—</span></div>
+              <div class="gh-stat-card"><span class="gh-stat-lbl" data-i18n="gh.longest">Longest Streak</span><span
+                  class="gh-stat-val gh-loading" id="gh-vals-longest">—</span></div>
               <div class="gh-stat-card"><span class="gh-stat-lbl" data-i18n="gh.avg">Average</span><span
-                  class="gh-stat-val" id="gh-vals-avg" style="font-size:20px;">0<span
-                    data-i18n="gh.perday">/day</span></span></div>
+                  class="gh-stat-val gh-loading" id="gh-vals-avg">—</span></div>
             </div>
+            <div class="gh-status" id="gh-status" role="status" aria-live="polite"></div>
           </div>
 
           <div class="card" style="padding:24px; margin-bottom:12px;">
-            <div class="c-label" style="margin-bottom:15px;">Contribution Graph</div>
+            <div class="c-label" style="margin-bottom:15px;" data-i18n="gh.graph">Contribution Graph</div>
             <div class="gh-graph-box" style="border:none; background:none; padding:0;">
               <div style="display:flex;align-items:flex-start;gap:0;">
                 <div id="gh-day-labels" style="min-width:32px;"></div>
                 <div style="flex:1;overflow-x:auto;padding-bottom:12px;" id="gh-canvas-wrap">
                   <div id="gh-months"></div>
-                  <canvas id="gh-graph"></canvas>
+                  <canvas id="gh-graph" role="img" aria-label="GitHub contribution graph"></canvas>
                 </div>
               </div>
               <div class="gh-graph-footer" style="justify-content: space-between;">
                 <div class="gh-legend-row" style="display:flex; align-items:center; gap:10px;">
-                  <span>Less</span>
+                  <span data-i18n="gh.less">Less</span>
                   <div class="gh-footer-legend">
                     <div class="gh-leg-dot" style="background:var(--gh0);border:1px solid var(--gh0-b);"></div>
                     <div class="gh-leg-dot" style="background:var(--gh1);"></div>
@@ -6982,24 +7112,24 @@
                     <div class="gh-leg-dot" style="background:var(--gh3);"></div>
                     <div class="gh-leg-dot" style="background:var(--gh4);"></div>
                   </div>
-                  <span>More</span>
+                  <span data-i18n="gh.more">More</span>
                 </div>
-                <div id="gh-graph-pill"
-                  style="opacity:0; transition:opacity .2s; background: rgba(48, 54, 61, .9); padding: 4px 10px; border-radius: 6px; font-size: 11px; color: #fff; font-family: var(--font-m); border: 1px solid rgba(255,255,255,.1);">
-                  0 contributions on —
+                <div id="gh-graph-pill" class="is-hint" aria-live="polite"
+                  style="transition:opacity .2s; background: rgba(48, 54, 61, .9); padding: 4px 10px; border-radius: 6px; font-size: 11px; color: #fff; font-family: var(--font-m); border: 1px solid rgba(255,255,255,.1);">
+                  &nbsp;
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Bagian bahasa disembunyikan (kode tetap ada). Hapus style="display:none" untuk menampilkan lagi. -->
-          <div class="card" style="padding:24px; display:none;">
-            <div class="c-label" style="margin-bottom:15px;">Most Used Languages</div>
-            <div id="lang-content">
-              <div class="lang-loading">
-                <div class="lang-spinner"></div>
-                <span>Loading language data...</span>
-              </div>
+          <div class="gh-duo">
+            <div class="card" style="padding:24px;">
+              <div class="c-label" style="margin-bottom:15px;" data-i18n="gh.langs">Most Used Languages</div>
+              <div id="lang-content"></div>
+            </div>
+            <div class="card" style="padding:24px;">
+              <div class="c-label" style="margin-bottom:15px;" data-i18n="gh.recent">Recently Updated Repositories</div>
+              <div id="gh-recent"></div>
             </div>
           </div>
         </div>
@@ -7464,15 +7594,36 @@
         'gh.sub': 'Ringkasan aktivitas repositori dan kontribusi publik.',
         'gh.repos': 'Repositori',
         'gh.total': 'Kontribusi',
-        'gh.week': 'Minggu Ini',
+        'gh.week': '7 Hari Terakhir',
         'gh.best': 'Hari Terbaik',
         'gh.avg': 'Rata-rata',
-        'gh.perday': '/hr'
+        'gh.totalSub': '12 bulan terakhir',
+        'gh.streak': 'Streak Saat Ini',
+        'gh.longest': 'Streak Terpanjang',
+        'gh.graph': 'Grafik Kontribusi',
+        'gh.less': 'Sedikit',
+        'gh.more': 'Banyak',
+        'gh.langs': 'Bahasa Paling Sering Digunakan',
+        'gh.recent': 'Repositori Terakhir Diperbarui'
       }
     };
     var UI = {
-      en: { careerShow: 'View Job Details', careerHide: 'Hide Job Details', eduShow: 'View Previous Education', eduHide: 'Hide', certShow: 'Show Certificates', certHide: 'Hide Certificates' },
-      id: { careerShow: 'Lihat Detail Pekerjaan', careerHide: 'Sembunyikan Detail Pekerjaan', eduShow: 'Lihat Pendidikan Sebelumnya', eduHide: 'Sembunyikan', certShow: 'Tampilkan Sertifikat', certHide: 'Sembunyikan Sertifikat' }
+      en: { careerShow: 'View Job Details', careerHide: 'Hide Job Details', eduShow: 'View Previous Education', eduHide: 'Hide', certShow: 'Show Certificates', certHide: 'Hide Certificates',
+        'gh.perday': '/day', 'gh.day': 'day', 'gh.days': 'days',
+        'gh.tip0': 'No contributions on {d}', 'gh.tip1': '1 contribution on {d}', 'gh.tipN': '{n} contributions on {d}',
+        'gh.hint': 'Hover or tap a square to see details',
+        'gh.updated': 'Data updated at {t} · refreshes every 25 minutes',
+        'gh.err': 'Couldn’t load GitHub data. Please check your connection and try again later.',
+        'gh.loading': 'Loading data...', 'gh.errShort': 'Couldn’t load data.',
+        'gh.noDesc': 'No description', 'gh.pushed': 'Updated {t}', 'gh.graphAria': 'GitHub contribution graph, {n} contributions in the last 12 months' },
+      id: { careerShow: 'Lihat Detail Pekerjaan', careerHide: 'Sembunyikan Detail Pekerjaan', eduShow: 'Lihat Pendidikan Sebelumnya', eduHide: 'Sembunyikan', certShow: 'Tampilkan Sertifikat', certHide: 'Sembunyikan Sertifikat',
+        'gh.perday': '/hari', 'gh.day': 'hari', 'gh.days': 'hari',
+        'gh.tip0': 'Tidak ada kontribusi pada {d}', 'gh.tip1': '1 kontribusi pada {d}', 'gh.tipN': '{n} kontribusi pada {d}',
+        'gh.hint': 'Arahkan kursor atau ketuk kotak untuk melihat detail',
+        'gh.updated': 'Data diperbarui pukul {t} · disegarkan setiap 25 menit',
+        'gh.err': 'Gagal memuat data GitHub. Periksa koneksi Anda dan coba lagi nanti.',
+        'gh.loading': 'Memuat data...', 'gh.errShort': 'Gagal memuat data.',
+        'gh.noDesc': 'Tanpa deskripsi', 'gh.pushed': 'Diperbarui {t}', 'gh.graphAria': 'Grafik kontribusi GitHub, {n} kontribusi dalam 12 bulan terakhir' }
     };
     var LANG = 'en';
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
@@ -7500,6 +7651,7 @@
         b.setAttribute('aria-pressed', on);
       });
       try { localStorage.setItem('lang', lang); } catch (e) { }
+      if (window.__ghRedraw) window.__ghRedraw();
     }
     document.querySelectorAll('.seg-btn[data-lang]').forEach(function (b) {
       b.addEventListener('click', function () { setLang(b.dataset.lang); });
@@ -7882,10 +8034,6 @@
       }
     });
 
-    function downloadCV() {
-      alert('⬇ Download CV\n\nError() link PDF CV Error.');
-    }
-
     window.addEventListener('load', () => {
       setTimeout(animCounters, 400);
       document.querySelectorAll('.t-fill').forEach(b => {
@@ -7898,24 +8046,29 @@
       if (badge && certCount > 0) badge.textContent = certCount;
     });
 
+    var CJ_TIME = {};
     function cachedJSON(url) {
       var key = 'cj:' + url, now = Date.now(), cached = null;
       try { cached = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { }
-      if (cached && now - cached.t < 1500000) return Promise.resolve(cached.d);
+      if (cached && now - cached.t < 1500000) { CJ_TIME[url] = cached.t; return Promise.resolve(cached.d); }
       return fetch(url).then(function (r) {
         if (!r.ok) throw new Error('HTTP ' + r.status);
         return r.json();
       }).then(function (d) {
         try { localStorage.setItem(key, JSON.stringify({ t: now, d: d })); } catch (e) { }
+        CJ_TIME[url] = now;
         return d;
       }).catch(function (err) {
-        if (cached) return cached.d;
+        if (cached) { CJ_TIME[url] = cached.t; return cached.d; }
         throw err;
       });
     }
 
     (function () {
       const USERNAME = 'TohaRizalahmad';
+      const URL_USER = 'https://api.github.com/users/' + USERNAME;
+      const URL_REPOS = 'https://api.github.com/users/' + USERNAME + '/repos?per_page=100&type=owner&sort=pushed';
+      const URL_CONTRIB = 'https://github-contributions-api.jogruber.de/v4/' + USERNAME + '?y=last';
       const LANG_COLORS = {
         'HTML': '#e34c26', 'CSS': '#563d7c', 'JavaScript': '#f1e05a',
         'TypeScript': '#3178c6', 'Python': '#3572A5', 'Java': '#b07219',
@@ -7925,65 +8078,146 @@
         'Shell': '#89e051', 'Dockerfile': '#384d54', 'SCSS': '#c6538c',
         'default': '#8b949e'
       };
-      var langEl = document.getElementById("lang-content");
-      if (!langEl || langEl.closest('.card').style.display === 'none') return;
-      cachedJSON("https://api.github.com/users/" + USERNAME + "/repos?per_page=100&type=public")
-        .then(function (r) { return r.json(); })
-        .then(function (repos) {
-          if (!Array.isArray(repos)) throw new Error("invalid");
-          var langFetches = repos.filter(function (r) { return !r.fork; }).map(function (r) { return cachedJSON(r.languages_url).catch(function () { return {}; }); });
-          return Promise.all(langFetches);
-        })
-        .then(function (results) {
-          var totals = {};
-          results.forEach(function (langs) { Object.entries(langs).forEach(function (e) { totals[e[0]] = (totals[e[0]] || 0) + e[1]; }); });
-          var grand = Object.values(totals).reduce(function (a, b) { return a + b; }, 0);
-          if (!grand) throw new Error("no data");
-          var sorted = Object.entries(totals).sort(function (a, b) { return b[1] - a[1]; }).slice(0, 6).map(function (e) { return { name: e[0], pct: +((e[1] / grand) * 100).toFixed(2), color: LANG_COLORS[e[0]] || LANG_COLORS["default"] }; });
-          var el = document.getElementById("lang-content");
-          if (!el) return;
-          var segs = sorted.map(function (l) { return '<div class="lang-bar-seg" data-w="' + l.pct + '%" style="background:' + l.color + ';width:0%;flex:' + l.pct + '"></div>'; }).join("");
-          var items = sorted.map(function (l) { return '<div class="lang-item"><span class="lang-dot" style="background:' + l.color + '"></span><span class="lang-name">' + l.name + '</span><span class="lang-pct">' + l.pct + '%</span></div>'; }).join("");
-          el.innerHTML = '<div class="lang-bar-wrap"><div class="lang-bar-track">' + segs + '</div></div><div class="lang-list">' + items + '</div>';
-          requestAnimationFrame(function () { el.querySelectorAll(".lang-bar-seg").forEach(function (seg, i) { setTimeout(function () { seg.style.width = seg.dataset.w; }, i * 80); }); });
-        })
-        .catch(function () {
-          var el = document.getElementById("lang-content");
-          if (el) el.innerHTML = '<div class="lang-loading" style="flex-direction:column;gap:12px;"><span style="font-size:22px">⚠️</span><span style="color:var(--muted2);font-size:12px;text-align:center;">Unable to load data.<br>Check your connection or the GitHub API.</span></div>';
-        });
-    })();
-    (function () {
-      const USERNAME = 'TohaRizalahmad';
-      function ghColors() { var cs = getComputedStyle(document.documentElement); return [0, 1, 2, 3, 4].map(function (i) { return cs.getPropertyValue('--gh' + i).trim(); }); }
       const WEEKS = 53, ROWS = 7;
-      const isMobile = window.innerWidth <= 768;
-      let CELL = isMobile ? 10 : 13, GAP = isMobile ? 3 : 4, STEP = CELL + GAP;
-      let lastWeeks = null;
+      const $ = function (id) { return document.getElementById(id); };
+      const canvas = $('gh-graph');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
 
-      function calcSizes() {
-        const wrap = document.getElementById('gh-canvas-wrap');
-        GAP = isMobile ? 3 : 4;
-        if (!isMobile && wrap && wrap.clientWidth > 0) {
-          STEP = Math.max(17, (wrap.clientWidth + GAP) / WEEKS);
-        } else {
-          STEP = (isMobile ? 10 : 13) + GAP;
+      // Semua data dashboard; dirender ulang saat bahasa / tema berubah.
+      const S = {
+        user: null, userErr: false,
+        stats: null, contribErr: false, weeks: null,
+        repos: null, reposErr: false,
+        langs: null, langsErr: false, langsAnimated: false,
+        sel: null
+      };
+
+      // ---------- helper ----------
+      function locale() { return LANG === 'id' ? 'id-ID' : 'en-US'; }
+      function fill(str, vars) { return str.replace(/\{(\w+)\}/g, function (m, k) { return vars[k] !== undefined ? vars[k] : m; }); }
+      function fmtNum(n) { return Number(n).toLocaleString(locale()); }
+      function fmtDate(key, opts) {
+        return new Date(key + 'T00:00:00').toLocaleDateString(locale(), opts || { day: 'numeric', month: 'short', year: 'numeric' });
+      }
+      function localDateKey(d) {
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      }
+      function unit(key) { return '<span data-i18n="' + key + '">' + T(key) + '</span>'; }
+      function setVal(id, html) {
+        const el = $(id);
+        if (!el) return;
+        el.classList.remove('gh-loading');
+        el.innerHTML = html;
+      }
+      function relTime(iso) {
+        const diff = (new Date(iso).getTime() - Date.now()) / 1000;
+        const steps = [['year', 31536000], ['month', 2592000], ['week', 604800], ['day', 86400], ['hour', 3600], ['minute', 60]];
+        const rtf = new Intl.RelativeTimeFormat(locale(), { numeric: 'auto' });
+        for (let i = 0; i < steps.length; i++) {
+          if (Math.abs(diff) >= steps[i][1]) return rtf.format(Math.round(diff / steps[i][1]), steps[i][0]);
         }
+        return rtf.format(0, 'minute');
+      }
+
+      // ---------- statistik ----------
+      function computeStats(contributions) {
+        const today = localDateKey(new Date());
+        const days = contributions.filter(function (d) { return d.date <= today; })
+          .sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+        const weekAgo = new Date();
+        weekAgo.setDate(weekAgo.getDate() - 6);
+        const weekStart = localDateKey(weekAgo);
+
+        let total = 0, week = 0, best = null, longest = 0, run = 0;
+        days.forEach(function (d) {
+          total += d.count;
+          if (d.date >= weekStart) week += d.count;
+          if (!best || d.count > best.count) best = d;
+          run = d.count > 0 ? run + 1 : 0;
+          if (run > longest) longest = run;
+        });
+
+        // Streak saat ini: hari ini yang belum ada kontribusi tidak memutus streak.
+        let i = days.length - 1, current = 0;
+        if (i >= 0 && days[i].date === today && days[i].count === 0) i--;
+        while (i >= 0 && days[i].count > 0) { current++; i--; }
+
+        return {
+          total: total, week: week, current: current, longest: longest,
+          best: best && best.count > 0 ? best : null,
+          avg: days.length ? total / days.length : 0
+        };
+      }
+
+      function streakHtml(n) { return fmtNum(n) + unit(n === 1 ? 'gh.day' : 'gh.days'); }
+
+      function renderStats() {
+        if (S.user) setVal('gh-vals-repos', fmtNum(S.user.public_repos));
+        else if (S.userErr) setVal('gh-vals-repos', '—');
+
+        const st = S.stats;
+        if (st) {
+          setVal('gh-vals-total', fmtNum(st.total));
+          setVal('gh-vals-week', fmtNum(st.week));
+          setVal('gh-vals-best', st.best ? fmtNum(st.best.count) : '0');
+          $('gh-sub-best').textContent = st.best ? fmtDate(st.best.date) : ' ';
+          setVal('gh-vals-streak', streakHtml(st.current));
+          setVal('gh-vals-longest', streakHtml(st.longest));
+          setVal('gh-vals-avg', st.avg.toLocaleString(locale(), { maximumFractionDigits: 1 }) + unit('gh.perday'));
+          canvas.setAttribute('aria-label', fill(T('gh.graphAria'), { n: fmtNum(st.total) }));
+        } else if (S.contribErr) {
+          ['gh-vals-total', 'gh-vals-week', 'gh-vals-best', 'gh-vals-streak', 'gh-vals-longest', 'gh-vals-avg']
+            .forEach(function (id) { setVal(id, '—'); });
+        }
+
+        const done = (S.user || S.userErr) && (S.stats || S.contribErr);
+        if (done) $('gh-stats').setAttribute('aria-busy', 'false');
+
+        const status = $('gh-status');
+        if (S.userErr || S.contribErr) {
+          status.textContent = T('gh.err');
+          status.classList.add('is-error');
+        } else if (done) {
+          const t = CJ_TIME[URL_CONTRIB] || Date.now();
+          status.textContent = fill(T('gh.updated'), {
+            t: new Date(t).toLocaleTimeString(locale(), { hour: '2-digit', minute: '2-digit' })
+          });
+          status.classList.remove('is-error');
+        }
+      }
+
+      // ---------- grafik kontribusi ----------
+      let CELL = 13, GAP = 4, STEP = 17;
+      function isMobile() { return window.innerWidth <= 768; }
+      function calcSizes() {
+        const mobile = isMobile();
+        const wrap = $('gh-canvas-wrap');
+        GAP = mobile ? 3 : 4;
+        if (!mobile && wrap && wrap.clientWidth > 0) STEP = Math.max(14, (wrap.clientWidth + GAP) / WEEKS);
+        else STEP = (mobile ? 10 : 13) + GAP;
         CELL = STEP - GAP;
       }
 
-      let resizeT;
-      window.__ghRedraw = function () { if (lastWeeks) draw(lastWeeks); };
-      window.addEventListener('resize', () => {
-        clearTimeout(resizeT);
-        resizeT = setTimeout(() => { if (lastWeeks && !isMobile) draw(lastWeeks); }, 150);
-      });
-
-      const canvas = document.getElementById('gh-graph');
-      const monthsEl = document.getElementById('gh-months');
-      const dayEl = document.getElementById('gh-day-labels');
-      const countEl = document.getElementById('gh-count');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
+      function buildWeeks(contributions) {
+        const byDate = {};
+        contributions.forEach(function (d) { byDate[d.date] = d; });
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const cur = new Date(today);
+        cur.setDate(today.getDate() - today.getDay() - (WEEKS - 1) * 7);
+        const weeks = [];
+        for (let w = 0; w < WEEKS; w++) {
+          const week = [];
+          for (let d = 0; d < 7; d++) {
+            const key = localDateKey(cur);
+            week.push(byDate[key] || { date: key, count: 0 });
+            cur.setDate(cur.getDate() + 1);
+          }
+          weeks.push(week);
+        }
+        return weeks;
+      }
 
       function level(c) {
         if (c === 0) return 0;
@@ -8006,9 +8240,11 @@
         ctx.closePath();
       }
 
-      function draw(weeks) {
-        lastWeeks = weeks;
+      let lastWrapWidth = -1;
+      function drawGraph(scrollToEnd) {
+        const weeks = S.weeks || buildWeeks([]);
         calcSizes();
+        const mobile = isMobile();
         const W = WEEKS * STEP - GAP, H = ROWS * STEP - GAP;
         const dpr = window.devicePixelRatio || 1;
         canvas.width = W * dpr; canvas.height = H * dpr;
@@ -8016,163 +8252,273 @@
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         ctx.clearRect(0, 0, W, H);
 
+        const cs = getComputedStyle(document.documentElement);
+        const colors = [0, 1, 2, 3, 4].map(function (i) { return cs.getPropertyValue('--gh' + i).trim(); });
+        const selColor = cs.getPropertyValue('--text').trim() || '#fff';
         const todayStr = localDateKey(new Date());
-        weeks.forEach((week, wi) => {
-          week.forEach((day, di) => {
+        weeks.forEach(function (week, wi) {
+          week.forEach(function (day, di) {
             if (day.date > todayStr) return;
-            ctx.fillStyle = ghColors()[level(day ? day.count : 0)];
+            ctx.fillStyle = colors[level(day.count)];
             rr(wi * STEP, di * STEP, CELL, CELL, 2);
             ctx.fill();
+            if (S.sel === day.date) {
+              ctx.lineWidth = 1.5;
+              ctx.strokeStyle = selColor;
+              ctx.stroke();
+            }
           });
         });
 
+        // Label hari (Sen/Rab/Jum atau Mon/Wed/Fri) — 1 Jan 2024 adalah hari Senin.
+        const dayEl = $('gh-day-labels');
         if (dayEl) {
           dayEl.innerHTML = '';
-          dayEl.style.cssText = `position:relative;height:${H}px;min-width:32px;flex-shrink:0;`;
-          [['Mon', 1], ['Wed', 3], ['Fri', 5]].forEach(([lbl, row]) => {
+          dayEl.style.cssText = 'position:relative;height:' + H + 'px;min-width:32px;flex-shrink:0;margin-top:20px;';
+          [1, 3, 5].forEach(function (row) {
             const s = document.createElement('span');
-            s.textContent = lbl;
-            s.style.cssText = `position:absolute;top:${row * STEP + Math.floor(CELL / 2) - 5}px;right:6px;font-size:${isMobile ? '8px' : '10px'};color:var(--muted2);font-family:'JetBrains Mono',monospace;line-height:1;`;
+            s.textContent = new Date(2024, 0, row).toLocaleDateString(locale(), { weekday: 'short' }).replace('.', '');
+            s.style.cssText = 'position:absolute;top:' + (row * STEP + Math.floor(CELL / 2) - 5) + 'px;right:6px;font-size:' + (mobile ? '8px' : '10px') + ';color:var(--muted2);font-family:\'JetBrains Mono\',monospace;line-height:1;';
             dayEl.appendChild(s);
           });
         }
 
+        // Label bulan; label yang terlalu rapat dengan label berikutnya dilewati.
+        const monthsEl = $('gh-months');
         if (monthsEl) {
           monthsEl.innerHTML = '';
           monthsEl.style.cssText = 'position:relative;height:20px;';
-          const M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+          const labels = [];
           let last = -1;
-          weeks.forEach((week, wi) => {
-            if (!week[0]?.date) return;
+          weeks.forEach(function (week, wi) {
             const m = new Date(week[0].date + 'T00:00:00').getMonth();
-            if (m !== last) {
-              last = m;
-              const s = document.createElement('span');
-              s.textContent = M[m];
-              s.style.cssText = `position:absolute;left:${wi * STEP}px;font-size:${isMobile ? '9px' : '11px'};color:var(--muted2);font-family:'JetBrains Mono',monospace;white-space:nowrap;`;
-              monthsEl.appendChild(s);
-            }
+            if (m !== last) { last = m; labels.push({ wi: wi, m: m }); }
+          });
+          labels.forEach(function (l, i) {
+            if (labels[i + 1] && labels[i + 1].wi - l.wi < 3) return;
+            const s = document.createElement('span');
+            s.textContent = new Date(2024, l.m, 1).toLocaleDateString(locale(), { month: 'short' }).replace('.', '');
+            s.style.cssText = 'position:absolute;left:' + (l.wi * STEP) + 'px;font-size:' + (mobile ? '9px' : '11px') + ';color:var(--muted2);font-family:\'JetBrains Mono\',monospace;white-space:nowrap;';
+            monthsEl.appendChild(s);
           });
         }
 
-        const wrap = document.getElementById('gh-canvas-wrap');
+        const wrap = $('gh-canvas-wrap');
         if (wrap) {
-          requestAnimationFrame(() => {
-            wrap.scrollLeft = wrap.scrollWidth;
-          });
+          lastWrapWidth = wrap.clientWidth;
+          if (scrollToEnd) requestAnimationFrame(function () { wrap.scrollLeft = wrap.scrollWidth; });
         }
       }
 
-      function localDateKey(d) {
-        const y = d.getFullYear();
-        const m = String(d.getMonth() + 1).padStart(2, '0');
-        const day = String(d.getDate()).padStart(2, '0');
-        return y + '-' + m + '-' + day;
-      }
-
-      function buildWeeks(contributions) {
-        if (!contributions.length) return null;
-        const byDate = {};
-        contributions.forEach(d => { byDate[d.date] = d; });
-
-        const today = new Date();
-        today.setHours(0, 0, 0, 0);
-        const startSunday = new Date(today);
-        startSunday.setDate(today.getDate() - today.getDay() - (WEEKS - 1) * 7);
-
-        const cur = new Date(startSunday);
-        const weeks = [];
-        for (let w = 0; w < WEEKS; w++) {
-          const week = [];
-          for (let d = 0; d < 7; d++) {
-            const key = localDateKey(cur);
-            week.push(byDate[key] || { date: key, count: 0 });
-            cur.setDate(cur.getDate() + 1);
-          }
-          weeks.push(week);
+      function renderPill() {
+        const pill = $('gh-graph-pill');
+        if (!pill) return;
+        let day = null;
+        if (S.sel && S.weeks) {
+          S.weeks.some(function (w) { return w.some(function (d) { if (d.date === S.sel) { day = d; return true; } return false; }); });
         }
-        return weeks;
-      }
-
-      function fallback() {
-        const today = new Date();
-        today.setHours(0, 0, 0, 0);
-        const startSunday = new Date(today);
-        startSunday.setDate(today.getDate() - today.getDay() - (WEEKS - 1) * 7);
-        const cur = new Date(startSunday);
-        const weeks = [];
-        for (let w = 0; w < WEEKS; w++) {
-          const week = [];
-          for (let d = 0; d < 7; d++) {
-            const key = localDateKey(cur);
-            week.push({ count: 0, date: key });
-            cur.setDate(cur.getDate() + 1);
-          }
-          weeks.push(week);
+        if (!day) {
+          pill.classList.add('is-hint');
+          pill.textContent = T('gh.hint');
+          return;
         }
-        draw(weeks);
-      }
-
-      cachedJSON(`https://api.github.com/users/${USERNAME}`)
-        .then(data => {
-          if (data.public_repos !== undefined) document.getElementById('gh-vals-repos').textContent = data.public_repos;
-        }).catch(err => console.error(err));
-
-      cachedJSON(`https://github-contributions-api.jogruber.de/v4/${USERNAME}?y=last`)
-        .then(data => {
-          const contributions = data.contributions || [];
-          const total = contributions.reduce((s, d) => s + d.count, 0);
-
-          let best = 0;
-          contributions.forEach(d => { if (d.count > best) best = d.count; });
-
-          let weekSum = 0;
-          const oneWeekAgo = new Date();
-          oneWeekAgo.setDate(oneWeekAgo.getDate() - 7);
-          contributions.forEach(d => {
-            const dt = new Date(d.date);
-            if (dt >= oneWeekAgo) weekSum += d.count;
-          });
-
-          const avg = (total / 365).toFixed(1);
-
-          if (document.getElementById('gh-vals-total')) document.getElementById('gh-vals-total').textContent = total.toLocaleString();
-          if (document.getElementById('gh-vals-week')) document.getElementById('gh-vals-week').textContent = weekSum;
-          if (document.getElementById('gh-vals-best')) document.getElementById('gh-vals-best').textContent = best;
-          if (document.getElementById('gh-vals-avg')) document.getElementById('gh-vals-avg').innerHTML = `${avg}<span data-i18n="gh.perday">${T('gh.perday')}</span>`;
-
-          const weeks = buildWeeks(contributions);
-          if (weeks) {
-            draw(weeks);
-
-            const pill = document.getElementById('gh-graph-pill');
-            const canvas = document.getElementById('gh-graph');
-            if (canvas && pill) {
-              canvas.addEventListener('mousemove', (e) => {
-                const rect = canvas.getBoundingClientRect();
-                const x = e.clientX - rect.left;
-                const y = e.clientY - rect.top;
-
-                const wi = Math.floor(x / STEP);
-                const di = Math.floor(y / STEP);
-
-                if (weeks[wi] && weeks[wi][di]) {
-                  const day = weeks[wi][di];
-                  pill.style.opacity = '1';
-                  pill.textContent = `${day.count} contribution${day.count === 1 ? '' : 's'} on ${day.date}`;
-                } else {
-                  pill.style.opacity = '0';
-                }
-              });
-              canvas.addEventListener('mouseleave', () => {
-                pill.style.opacity = '0';
-              });
-            }
-          } else fallback();
-        })
-        .catch(() => {
-          fallback();
+        const key = day.count === 0 ? 'gh.tip0' : day.count === 1 ? 'gh.tip1' : 'gh.tipN';
+        pill.classList.remove('is-hint');
+        pill.textContent = fill(T(key), {
+          n: fmtNum(day.count),
+          d: fmtDate(day.date, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })
         });
+      }
+
+      function cellAt(e) {
+        if (!S.weeks) return null;
+        const rect = canvas.getBoundingClientRect();
+        const x = e.clientX - rect.left, y = e.clientY - rect.top;
+        const wi = Math.floor(x / STEP), di = Math.floor(y / STEP);
+        if (x - wi * STEP > CELL || y - di * STEP > CELL) return null; // jatuh di celah antar kotak
+        const day = S.weeks[wi] && S.weeks[wi][di];
+        if (!day || day.date > localDateKey(new Date())) return null;
+        return day.date;
+      }
+
+      function select(date) {
+        if (date === S.sel) return;
+        S.sel = date;
+        drawGraph(false);
+        renderPill();
+      }
+
+      canvas.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') select(cellAt(e)); });
+      canvas.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') select(null); });
+      canvas.addEventListener('click', function (e) { select(cellAt(e)); }); // ketuk di layar sentuh
+
+      // Gambar ulang saat lebar area grafik berubah (resize, rotasi layar, atau saat bagian ini mulai terlihat).
+      const wrapEl = $('gh-canvas-wrap');
+      if (window.ResizeObserver && wrapEl) {
+        new ResizeObserver(function () {
+          if (wrapEl.clientWidth !== lastWrapWidth) drawGraph(true);
+        }).observe(wrapEl);
+      } else {
+        let resizeT;
+        window.addEventListener('resize', function () {
+          clearTimeout(resizeT);
+          resizeT = setTimeout(function () { drawGraph(true); }, 150);
+        });
+      }
+
+      // ---------- bahasa pemrograman ----------
+      function renderLangs() {
+        const el = $('lang-content');
+        if (!el) return;
+        if (S.langsErr || (!S.langs && S.reposErr)) {
+          el.innerHTML = '<div class="lang-loading" style="flex-direction:column;gap:12px;"><span style="font-size:22px">⚠️</span><span style="color:var(--muted2);font-size:12px;text-align:center;"></span></div>';
+          el.querySelector('span:last-child').textContent = T('gh.errShort');
+          return;
+        }
+        if (!S.langs) {
+          el.innerHTML = '<div class="lang-loading"><div class="lang-spinner"></div><span></span></div>';
+          el.querySelector('span').textContent = T('gh.loading');
+          return;
+        }
+        const animate = !S.langsAnimated;
+        S.langsAnimated = true;
+        el.innerHTML = '';
+        const wrap = document.createElement('div'); wrap.className = 'lang-bar-wrap';
+        const track = document.createElement('div'); track.className = 'lang-bar-track';
+        const list = document.createElement('div'); list.className = 'lang-list';
+        S.langs.forEach(function (l) {
+          const seg = document.createElement('div');
+          seg.className = 'lang-bar-seg';
+          seg.style.background = l.color;
+          seg.style.flex = String(l.pct);
+          seg.style.width = animate ? '0%' : l.pct + '%';
+          seg.dataset.w = l.pct + '%';
+          track.appendChild(seg);
+
+          const item = document.createElement('div'); item.className = 'lang-item';
+          const dot = document.createElement('span'); dot.className = 'lang-dot'; dot.style.background = l.color;
+          const name = document.createElement('span'); name.className = 'lang-name'; name.textContent = l.name;
+          const pct = document.createElement('span'); pct.className = 'lang-pct';
+          pct.textContent = l.pct.toLocaleString(locale(), { maximumFractionDigits: 1 }) + '%';
+          item.append(dot, name, pct);
+          list.appendChild(item);
+        });
+        wrap.appendChild(track);
+        el.append(wrap, list);
+        if (animate) {
+          requestAnimationFrame(function () {
+            track.querySelectorAll('.lang-bar-seg').forEach(function (seg, i) {
+              setTimeout(function () { seg.style.width = seg.dataset.w; }, i * 80);
+            });
+          });
+        }
+      }
+
+      // ---------- repositori terbaru ----------
+      function renderRecent() {
+        const el = $('gh-recent');
+        if (!el) return;
+        if (S.reposErr) {
+          el.innerHTML = '<div class="lang-loading" style="flex-direction:column;gap:12px;"><span style="font-size:22px">⚠️</span><span style="color:var(--muted2);font-size:12px;text-align:center;"></span></div>';
+          el.querySelector('span:last-child').textContent = T('gh.errShort');
+          return;
+        }
+        if (!S.repos) {
+          el.innerHTML = '<div class="lang-loading"><div class="lang-spinner"></div><span></span></div>';
+          el.querySelector('span').textContent = T('gh.loading');
+          return;
+        }
+        const list = document.createElement('div');
+        list.className = 'gh-repo-list';
+        S.repos.filter(function (r) { return !r.fork; })
+          .sort(function (a, b) { return new Date(b.pushed_at) - new Date(a.pushed_at); })
+          .slice(0, 5)
+          .forEach(function (r) {
+            const a = document.createElement('a');
+            a.className = 'gh-repo';
+            a.href = r.html_url;
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+            const name = document.createElement('div'); name.className = 'gh-repo-name'; name.textContent = r.name;
+            const desc = document.createElement('div'); desc.className = 'gh-repo-desc'; desc.textContent = r.description || T('gh.noDesc');
+            const meta = document.createElement('div'); meta.className = 'gh-repo-meta';
+            if (r.language) {
+              const dot = document.createElement('span'); dot.className = 'lang-dot';
+              dot.style.background = LANG_COLORS[r.language] || LANG_COLORS['default'];
+              const lang = document.createElement('span'); lang.textContent = r.language;
+              meta.append(dot, lang);
+            }
+            const time = document.createElement('span'); time.className = 'gh-repo-time';
+            time.textContent = fill(T('gh.pushed'), { t: relTime(r.pushed_at) });
+            time.title = new Date(r.pushed_at).toLocaleString(locale());
+            meta.appendChild(time);
+            a.append(name, desc, meta);
+            list.appendChild(a);
+          });
+        el.innerHTML = '';
+        el.appendChild(list);
+      }
+
+      // ---------- render semua (dipanggil juga saat bahasa / tema berubah) ----------
+      function renderAll() {
+        renderStats();
+        drawGraph(false);
+        renderPill();
+        renderLangs();
+        renderRecent();
+      }
+      window.__ghRedraw = renderAll;
+
+      renderLangs();
+      renderRecent();
+      renderPill();
+      drawGraph(true);
+
+      // ---------- ambil data ----------
+      cachedJSON(URL_USER)
+        .then(function (data) { S.user = data; })
+        .catch(function (err) { S.userErr = true; console.error(err); })
+        .then(renderStats);
+
+      cachedJSON(URL_CONTRIB)
+        .then(function (data) {
+          const contributions = (data && data.contributions) || [];
+          if (!contributions.length) throw new Error('no contribution data');
+          S.stats = computeStats(contributions);
+          S.weeks = buildWeeks(contributions);
+        })
+        .catch(function (err) { S.contribErr = true; console.error(err); })
+        .then(function () { renderStats(); drawGraph(true); renderPill(); });
+
+      cachedJSON(URL_REPOS)
+        .then(function (repos) {
+          if (!Array.isArray(repos)) throw new Error('invalid repo data');
+          S.repos = repos;
+          renderRecent();
+          return Promise.all(repos.filter(function (r) { return !r.fork; }).map(function (r) {
+            return cachedJSON(r.languages_url).catch(function () { return {}; });
+          }));
+        })
+        .then(function (results) {
+          const totals = {};
+          results.forEach(function (langs) {
+            Object.keys(langs).forEach(function (k) { totals[k] = (totals[k] || 0) + langs[k]; });
+          });
+          const grand = Object.keys(totals).reduce(function (s, k) { return s + totals[k]; }, 0);
+          if (!grand) throw new Error('no language data');
+          S.langs = Object.keys(totals)
+            .sort(function (a, b) { return totals[b] - totals[a]; })
+            .slice(0, 6)
+            .map(function (k) {
+              return { name: k, pct: Math.round(totals[k] / grand * 1000) / 10, color: LANG_COLORS[k] || LANG_COLORS['default'] };
+            });
+        })
+        .catch(function (err) {
+          if (!S.repos) S.reposErr = true;
+          S.langsErr = true;
+          console.error(err);
+        })
+        .then(function () { renderLangs(); renderRecent(); });
     })();
   </script>
 
