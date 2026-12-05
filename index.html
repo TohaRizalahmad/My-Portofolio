@@ -1432,6 +1432,70 @@
       }
     }
 
+    .gh-diff {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 8px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      font-family: var(--font-m);
+      color: var(--muted2);
+      min-height: 18px;
+    }
+
+    .gh-diff-add {
+      color: #3fb950;
+      font-weight: 600;
+    }
+
+    .gh-diff-del {
+      color: #f85149;
+      font-weight: 600;
+    }
+
+    [data-theme="light"] .gh-diff-add {
+      color: #1a7f37;
+    }
+
+    [data-theme="light"] .gh-diff-del {
+      color: #cf222e;
+    }
+
+    .gh-diff-bar {
+      display: inline-flex;
+      gap: 1px;
+    }
+
+    .gh-diff-bar i {
+      width: 8px;
+      height: 8px;
+      border-radius: 1px;
+      background: var(--gh0-b);
+    }
+
+    .gh-diff-bar i.add {
+      background: #3fb950;
+    }
+
+    .gh-diff-bar i.del {
+      background: #f85149;
+    }
+
+    [data-theme="light"] .gh-diff-bar i.add {
+      background: #1a7f37;
+    }
+
+    [data-theme="light"] .gh-diff-bar i.del {
+      background: #cf222e;
+    }
+
+    .gh-diff-lbl {
+      color: var(--text);
+    }
+
     .gh-status {
       margin-top: 12px;
       min-height: 14px;
@@ -7089,6 +7153,7 @@
               <div class="gh-stat-card"><span class="gh-stat-lbl" data-i18n="gh.avg">Average</span><span
                   class="gh-stat-val gh-loading" id="gh-vals-avg">—</span></div>
             </div>
+            <div class="gh-diff" id="gh-diff" aria-live="polite"></div>
             <div class="gh-status" id="gh-status" role="status" aria-live="polite"></div>
           </div>
 
@@ -7615,7 +7680,10 @@
         'gh.updated': 'Data updated at {t} · refreshes every 25 minutes',
         'gh.err': 'Couldn’t load GitHub data. Please check your connection and try again later.',
         'gh.loading': 'Loading data...', 'gh.errShort': 'Couldn’t load data.',
-        'gh.noDesc': 'No description', 'gh.pushed': 'Updated {t}', 'gh.graphAria': 'GitHub contribution graph, {n} contributions in the last 12 months' },
+        'gh.noDesc': 'No description', 'gh.pushed': 'Updated {t}', 'gh.graphAria': 'GitHub contribution graph, {n} contributions in the last 12 months',
+        'gh.diffLbl': 'lines changed', 'gh.commit1': '1 commit', 'gh.commitN': '{n} commits', 'gh.diffPeriod': 'last 12 months',
+        'gh.diffLoading': 'Counting lines of code...', 'gh.diffErr': 'Line statistics aren’t available yet. Please try again later.',
+        'gh.diffTip': '{a} lines added, {d} lines deleted' },
       id: { careerShow: 'Lihat Detail Pekerjaan', careerHide: 'Sembunyikan Detail Pekerjaan', eduShow: 'Lihat Pendidikan Sebelumnya', eduHide: 'Sembunyikan', certShow: 'Tampilkan Sertifikat', certHide: 'Sembunyikan Sertifikat',
         'gh.perday': '/hari', 'gh.day': 'hari', 'gh.days': 'hari',
         'gh.tip0': 'Tidak ada kontribusi pada {d}', 'gh.tip1': '1 kontribusi pada {d}', 'gh.tipN': '{n} kontribusi pada {d}',
@@ -7623,7 +7691,10 @@
         'gh.updated': 'Data diperbarui pukul {t} · disegarkan setiap 25 menit',
         'gh.err': 'Gagal memuat data GitHub. Periksa koneksi Anda dan coba lagi nanti.',
         'gh.loading': 'Memuat data...', 'gh.errShort': 'Gagal memuat data.',
-        'gh.noDesc': 'Tanpa deskripsi', 'gh.pushed': 'Diperbarui {t}', 'gh.graphAria': 'Grafik kontribusi GitHub, {n} kontribusi dalam 12 bulan terakhir' }
+        'gh.noDesc': 'Tanpa deskripsi', 'gh.pushed': 'Diperbarui {t}', 'gh.graphAria': 'Grafik kontribusi GitHub, {n} kontribusi dalam 12 bulan terakhir',
+        'gh.diffLbl': 'baris diubah', 'gh.commit1': '1 commit', 'gh.commitN': '{n} commit', 'gh.diffPeriod': '12 bulan terakhir',
+        'gh.diffLoading': 'Menghitung baris kode...', 'gh.diffErr': 'Statistik baris kode belum tersedia. Coba lagi nanti.',
+        'gh.diffTip': '{a} baris ditambahkan, {d} baris dihapus' }
     };
     var LANG = 'en';
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
@@ -8090,6 +8161,7 @@
         stats: null, contribErr: false, weeks: null,
         repos: null, reposErr: false,
         langs: null, langsErr: false, langsAnimated: false,
+        diff: null, diffErr: false,
         sel: null
       };
 
@@ -8459,6 +8531,88 @@
         el.appendChild(list);
       }
 
+      // ---------- baris kode ditambah / dihapus ----------
+      // Endpoint /stats/* GitHub membalas 202 selama statistik masih dihitung,
+      // jadi dicoba ulang beberapa kali dan balasan 202 tidak disimpan ke cache.
+      function statsJSON(url, tries) {
+        const key = 'cj:' + url, now = Date.now();
+        let cached = null;
+        try { cached = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { }
+        if (cached && now - cached.t < 1500000) return Promise.resolve(cached.d);
+        if (tries === undefined) tries = 4;
+        return fetch(url).then(function (r) {
+          if (r.status === 202) {
+            if (tries <= 0) throw new Error('stats pending');
+            return new Promise(function (res) { setTimeout(res, 2500); }).then(function () { return statsJSON(url, tries - 1); });
+          }
+          if (r.status === 204) return [];
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json().then(function (d) {
+            try { localStorage.setItem(key, JSON.stringify({ t: now, d: d })); } catch (e) { }
+            return d;
+          });
+        }).catch(function (err) {
+          if (cached) return cached.d;
+          throw err;
+        });
+      }
+
+      function loadDiff(repos) {
+        const since = Date.now() / 1000 - 365 * 86400;
+        return Promise.all(repos.filter(function (r) { return !r.fork; }).map(function (r) {
+          return statsJSON(r.url + '/stats/contributors').catch(function () { return null; });
+        })).then(function (results) {
+          let a = 0, d = 0, c = 0, ok = 0;
+          results.forEach(function (list) {
+            if (!Array.isArray(list)) return;
+            ok++;
+            list.forEach(function (au) {
+              if (!au.author || String(au.author.login).toLowerCase() !== USERNAME.toLowerCase()) return;
+              (au.weeks || []).forEach(function (w) {
+                if (w.w >= since) { a += w.a; d += w.d; c += w.c; }
+              });
+            });
+          });
+          if (!ok) throw new Error('no line stats');
+          S.diff = { a: a, d: d, c: c };
+        });
+      }
+
+      function renderDiff() {
+        const el = $('gh-diff');
+        if (!el) return;
+        el.innerHTML = '';
+        if (S.diffErr || (!S.diff && S.reposErr)) { el.textContent = T('gh.diffErr'); return; }
+        if (!S.diff) { el.textContent = T('gh.diffLoading'); return; }
+
+        const a = S.diff.a, d = S.diff.d, sum = a + d;
+        const add = document.createElement('span'); add.className = 'gh-diff-add'; add.textContent = '+' + fmtNum(a);
+        const del = document.createElement('span'); del.className = 'gh-diff-del'; del.textContent = '−' + fmtNum(d);
+
+        // 5 kotak seperti diffstat GitHub: hijau = porsi baris ditambah, merah = porsi baris dihapus.
+        const bar = document.createElement('span'); bar.className = 'gh-diff-bar';
+        const tip = fill(T('gh.diffTip'), { a: fmtNum(a), d: fmtNum(d) });
+        bar.title = tip;
+        bar.setAttribute('role', 'img');
+        bar.setAttribute('aria-label', tip);
+        let green = sum ? Math.round(5 * a / sum) : 0;
+        let red = sum ? 5 - green : 0;
+        if (a > 0 && green === 0) { green = 1; red--; }
+        if (d > 0 && red === 0) { red = 1; green--; }
+        for (let i = 0; i < 5; i++) {
+          const b = document.createElement('i');
+          if (i < green) b.className = 'add';
+          else if (i < green + red) b.className = 'del';
+          bar.appendChild(b);
+        }
+
+        const lbl = document.createElement('span'); lbl.className = 'gh-diff-lbl'; lbl.textContent = T('gh.diffLbl');
+        const meta = document.createElement('span');
+        meta.textContent = '• ' + fill(T(S.diff.c === 1 ? 'gh.commit1' : 'gh.commitN'), { n: fmtNum(S.diff.c) }) +
+          ' • ' + T('gh.diffPeriod');
+        el.append(add, del, bar, lbl, meta);
+      }
+
       // ---------- render semua (dipanggil juga saat bahasa / tema berubah) ----------
       function renderAll() {
         renderStats();
@@ -8466,11 +8620,13 @@
         renderPill();
         renderLangs();
         renderRecent();
+        renderDiff();
       }
       window.__ghRedraw = renderAll;
 
       renderLangs();
       renderRecent();
+      renderDiff();
       renderPill();
       drawGraph(true);
 
@@ -8495,6 +8651,9 @@
           if (!Array.isArray(repos)) throw new Error('invalid repo data');
           S.repos = repos;
           renderRecent();
+          loadDiff(repos)
+            .catch(function (err) { S.diffErr = true; console.error(err); })
+            .then(renderDiff);
           return Promise.all(repos.filter(function (r) { return !r.fork; }).map(function (r) {
             return cachedJSON(r.languages_url).catch(function () { return {}; });
           }));
@@ -8518,7 +8677,7 @@
           S.langsErr = true;
           console.error(err);
         })
-        .then(function () { renderLangs(); renderRecent(); });
+        .then(function () { renderLangs(); renderRecent(); if (S.reposErr) renderDiff(); });
     })();
   </script>
 
