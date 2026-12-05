@@ -1592,6 +1592,61 @@
       margin-left: auto;
     }
 
+    .gh-repo-meta {
+      flex-wrap: wrap;
+      row-gap: 4px;
+    }
+
+    .gh-repo-list.is-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 1000px) {
+      .gh-repo-list.is-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .gh-repo-owner {
+      font-weight: 400;
+      color: var(--muted2);
+    }
+
+    .gh-repo-bar {
+      display: flex;
+      gap: 2px;
+      height: 4px;
+      margin-top: 8px;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .gh-repo-bar span {
+      height: 100%;
+      min-width: 2px;
+    }
+
+    .gh-repo-langs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+      margin-top: 6px;
+      font-size: 11px;
+      font-family: var(--font-m);
+      color: var(--muted);
+    }
+
+    .gh-repo-lang {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .gh-repo-pct {
+      color: var(--muted2);
+    }
+
     #gh-graph {
       display: block;
       border-radius: 4px;
@@ -7197,6 +7252,11 @@
               <div id="gh-recent"></div>
             </div>
           </div>
+
+          <div class="card" style="padding:24px; margin-top:12px;">
+            <div class="c-label" style="margin-bottom:15px;" data-i18n="gh.collab">Collaboration Repositories</div>
+            <div id="gh-collab"></div>
+          </div>
         </div>
       </section>
 
@@ -7669,7 +7729,8 @@
         'gh.less': 'Sedikit',
         'gh.more': 'Banyak',
         'gh.langs': 'Bahasa Paling Sering Digunakan',
-        'gh.recent': 'Repositori Terakhir Diperbarui'
+        'gh.recent': 'Repositori Terakhir Diperbarui',
+        'gh.collab': 'Repositori Kolaborasi'
       }
     };
     var UI = {
@@ -7683,7 +7744,8 @@
         'gh.noDesc': 'No description', 'gh.pushed': 'Updated {t}', 'gh.graphAria': 'GitHub contribution graph, {n} contributions in the last 12 months',
         'gh.diffLbl': 'lines changed', 'gh.commit1': '1 commit', 'gh.commitN': '{n} commits', 'gh.diffPeriod': 'last 12 months',
         'gh.diffLoading': 'Counting lines of code...', 'gh.diffErr': 'Line statistics aren’t available yet. Please try again later.',
-        'gh.diffTip': '{a} lines added, {d} lines deleted' },
+        'gh.diffTip': '{a} lines added, {d} lines deleted',
+        'gh.collabEmpty': 'No public collaboration repositories yet.' },
       id: { careerShow: 'Lihat Detail Pekerjaan', careerHide: 'Sembunyikan Detail Pekerjaan', eduShow: 'Lihat Pendidikan Sebelumnya', eduHide: 'Sembunyikan', certShow: 'Tampilkan Sertifikat', certHide: 'Sembunyikan Sertifikat',
         'gh.perday': '/hari', 'gh.day': 'hari', 'gh.days': 'hari',
         'gh.tip0': 'Tidak ada kontribusi pada {d}', 'gh.tip1': '1 kontribusi pada {d}', 'gh.tipN': '{n} kontribusi pada {d}',
@@ -7694,7 +7756,8 @@
         'gh.noDesc': 'Tanpa deskripsi', 'gh.pushed': 'Diperbarui {t}', 'gh.graphAria': 'Grafik kontribusi GitHub, {n} kontribusi dalam 12 bulan terakhir',
         'gh.diffLbl': 'baris diubah', 'gh.commit1': '1 commit', 'gh.commitN': '{n} commit', 'gh.diffPeriod': '12 bulan terakhir',
         'gh.diffLoading': 'Menghitung baris kode...', 'gh.diffErr': 'Statistik baris kode belum tersedia. Coba lagi nanti.',
-        'gh.diffTip': '{a} baris ditambahkan, {d} baris dihapus' }
+        'gh.diffTip': '{a} baris ditambahkan, {d} baris dihapus',
+        'gh.collabEmpty': 'Belum ada repositori kolaborasi publik.' }
     };
     var LANG = 'en';
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
@@ -8118,10 +8181,10 @@
     });
 
     var CJ_TIME = {};
-    function cachedJSON(url) {
+    function cachedJSON(url, ttl) {
       var key = 'cj:' + url, now = Date.now(), cached = null;
       try { cached = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { }
-      if (cached && now - cached.t < 1500000) { CJ_TIME[url] = cached.t; return Promise.resolve(cached.d); }
+      if (cached && now - cached.t < (ttl || 1500000)) { CJ_TIME[url] = cached.t; return Promise.resolve(cached.d); }
       return fetch(url).then(function (r) {
         if (!r.ok) throw new Error('HTTP ' + r.status);
         return r.json();
@@ -8150,6 +8213,7 @@
         'default': '#8b949e'
       };
       const WEEKS = 53, ROWS = 7;
+      const LONG_TTL = 6 * 3600000;
       const $ = function (id) { return document.getElementById(id); };
       const canvas = $('gh-graph');
       if (!canvas) return;
@@ -8161,7 +8225,8 @@
         stats: null, contribErr: false, weeks: null,
         repos: null, reposErr: false,
         langs: null, langsErr: false, langsAnimated: false,
-        diff: null, diffErr: false,
+        diff: null, diffErr: false, repoDiff: {}, repoLangs: {},
+        collab: null, collabErr: false,
         sel: null
       };
 
@@ -8487,6 +8552,77 @@
       }
 
       // ---------- repositori terbaru ----------
+      function repoCard(r, showOwner) {
+        const a = document.createElement('a');
+        a.className = 'gh-repo';
+        a.href = r.html_url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        const name = document.createElement('div'); name.className = 'gh-repo-name';
+        if (showOwner) {
+          const ow = document.createElement('span'); ow.className = 'gh-repo-owner'; ow.textContent = r.owner.login + ' / ';
+          name.appendChild(ow);
+        }
+        name.appendChild(document.createTextNode(r.name));
+        const desc = document.createElement('div'); desc.className = 'gh-repo-desc'; desc.textContent = r.description || T('gh.noDesc');
+        a.append(name, desc);
+
+        // Semua bahasa di repo (dari languages_url); sebelum datanya ada, pakai bahasa utama saja.
+        const langMap = S.repoLangs[r.full_name];
+        let langs = [];
+        if (langMap) {
+          const total = Object.keys(langMap).reduce(function (s, k) { return s + langMap[k]; }, 0);
+          langs = Object.keys(langMap)
+            .sort(function (x, y) { return langMap[y] - langMap[x]; })
+            .map(function (k) { return { name: k, pct: total ? langMap[k] / total * 100 : 0 }; });
+        } else if (r.language) {
+          langs = [{ name: r.language, pct: null }];
+        }
+        if (langs.length > 1) {
+          const bar = document.createElement('div'); bar.className = 'gh-repo-bar';
+          langs.forEach(function (l) {
+            const seg = document.createElement('span');
+            seg.style.flex = String(Math.max(l.pct, 0.5));
+            seg.style.background = LANG_COLORS[l.name] || LANG_COLORS['default'];
+            seg.title = l.name;
+            bar.appendChild(seg);
+          });
+          a.appendChild(bar);
+        }
+        if (langs.length) {
+          const lw = document.createElement('div'); lw.className = 'gh-repo-langs';
+          langs.forEach(function (l) {
+            const item = document.createElement('span'); item.className = 'gh-repo-lang';
+            const dot = document.createElement('span'); dot.className = 'lang-dot';
+            dot.style.background = LANG_COLORS[l.name] || LANG_COLORS['default'];
+            const nm = document.createElement('span'); nm.textContent = l.name;
+            item.append(dot, nm);
+            if (l.pct !== null) {
+              const pc = document.createElement('span'); pc.className = 'gh-repo-pct';
+              pc.textContent = l.pct.toLocaleString(locale(), { maximumFractionDigits: 1 }) + '%';
+              item.appendChild(pc);
+            }
+            lw.appendChild(item);
+          });
+          a.appendChild(lw);
+        }
+
+        const meta = document.createElement('div'); meta.className = 'gh-repo-meta';
+        const rd = S.repoDiff[r.full_name];
+        if (rd) {
+          diffNodes(rd.a, rd.d).forEach(function (n) { meta.appendChild(n); });
+          const cm = document.createElement('span');
+          cm.textContent = '• ' + fill(T(rd.c === 1 ? 'gh.commit1' : 'gh.commitN'), { n: fmtNum(rd.c) });
+          meta.appendChild(cm);
+        }
+        const time = document.createElement('span'); time.className = 'gh-repo-time';
+        time.textContent = fill(T('gh.pushed'), { t: relTime(r.pushed_at) });
+        time.title = new Date(r.pushed_at).toLocaleString(locale());
+        meta.appendChild(time);
+        a.appendChild(meta);
+        return a;
+      }
+
       function renderRecent() {
         const el = $('gh-recent');
         if (!el) return;
@@ -8505,30 +8641,99 @@
         S.repos.filter(function (r) { return !r.fork; })
           .sort(function (a, b) { return new Date(b.pushed_at) - new Date(a.pushed_at); })
           .slice(0, 5)
-          .forEach(function (r) {
-            const a = document.createElement('a');
-            a.className = 'gh-repo';
-            a.href = r.html_url;
-            a.target = '_blank';
-            a.rel = 'noopener noreferrer';
-            const name = document.createElement('div'); name.className = 'gh-repo-name'; name.textContent = r.name;
-            const desc = document.createElement('div'); desc.className = 'gh-repo-desc'; desc.textContent = r.description || T('gh.noDesc');
-            const meta = document.createElement('div'); meta.className = 'gh-repo-meta';
-            if (r.language) {
-              const dot = document.createElement('span'); dot.className = 'lang-dot';
-              dot.style.background = LANG_COLORS[r.language] || LANG_COLORS['default'];
-              const lang = document.createElement('span'); lang.textContent = r.language;
-              meta.append(dot, lang);
-            }
-            const time = document.createElement('span'); time.className = 'gh-repo-time';
-            time.textContent = fill(T('gh.pushed'), { t: relTime(r.pushed_at) });
-            time.title = new Date(r.pushed_at).toLocaleString(locale());
-            meta.appendChild(time);
-            a.append(name, desc, meta);
-            list.appendChild(a);
-          });
+          .forEach(function (r) { list.appendChild(repoCard(r, false)); });
         el.innerHTML = '';
         el.appendChild(list);
+      }
+
+      function renderCollab() {
+        const el = $('gh-collab');
+        if (!el) return;
+        if (S.collabErr) {
+          el.innerHTML = '<div class="lang-loading" style="flex-direction:column;gap:12px;"><span style="font-size:22px">⚠️</span><span style="color:var(--muted2);font-size:12px;text-align:center;"></span></div>';
+          el.querySelector('span:last-child').textContent = T('gh.errShort');
+          return;
+        }
+        if (!S.collab) {
+          el.innerHTML = '<div class="lang-loading"><div class="lang-spinner"></div><span></span></div>';
+          el.querySelector('span').textContent = T('gh.loading');
+          return;
+        }
+        if (!S.collab.length) {
+          el.innerHTML = '<div class="lang-loading"><span></span></div>';
+          el.querySelector('span').textContent = T('gh.collabEmpty');
+          return;
+        }
+        const list = document.createElement('div');
+        list.className = 'gh-repo-list is-grid';
+        S.collab.slice()
+          .sort(function (a, b) { return new Date(b.pushed_at) - new Date(a.pushed_at); })
+          .forEach(function (r) { list.appendChild(repoCard(r, true)); });
+        el.innerHTML = '';
+        el.appendChild(list);
+      }
+
+      // ---------- repo kolaborasi ----------
+      // Diambil dari dua sumber: link "Source Code" milik akun lain di bagian Projects,
+      // dan event publik GitHub (push, PR, dsb.) 90 hari terakhir ke repo milik akun lain.
+      function collabSlugs() {
+        return cachedJSON('https://api.github.com/users/' + USERNAME + '/events/public?per_page=100')
+          .catch(function () { return []; })
+          .then(function (events) {
+            const seen = {}, out = [];
+            function add(slug) {
+              const parts = slug.split('/');
+              if (parts.length !== 2 || !parts[1]) return;
+              if (parts[0].toLowerCase() === USERNAME.toLowerCase()) return;
+              const k = slug.toLowerCase();
+              if (seen[k]) return;
+              seen[k] = true;
+              out.push(slug);
+            }
+            document.querySelectorAll('a[href^="https://github.com/"]').forEach(function (l) {
+              const m = l.getAttribute('href').match(/^https:\/\/github\.com\/([^\/?#]+)\/([^\/?#]+)/);
+              if (m) add(m[1] + '/' + m[2].replace(/\.git$/, ''));
+            });
+            const KINDS = ['PushEvent', 'PullRequestEvent', 'CreateEvent', 'IssuesEvent', 'PullRequestReviewEvent', 'MemberEvent'];
+            (Array.isArray(events) ? events : []).forEach(function (e) {
+              if (e && e.repo && KINDS.indexOf(e.type) !== -1) add(e.repo.name);
+            });
+            return out;
+          });
+      }
+
+      function ownDiff(list) {
+        const own = { a: 0, d: 0, c: 0 };
+        (Array.isArray(list) ? list : []).forEach(function (au) {
+          if (!au.author || String(au.author.login).toLowerCase() !== USERNAME.toLowerCase()) return;
+          (au.weeks || []).forEach(function (w) { own.a += w.a; own.d += w.d; own.c += w.c; });
+        });
+        return own;
+      }
+
+      function loadCollab() {
+        return collabSlugs().then(function (slugs) {
+          return Promise.all(slugs.map(function (slug) {
+            return cachedJSON('https://api.github.com/repos/' + slug).catch(function () { return null; });
+          }));
+        }).then(function (repos) {
+          S.collab = repos.filter(function (r) { return r && r.full_name && !r.private; });
+          renderCollab();
+          return Promise.all(S.collab.map(function (r) {
+            return Promise.all([
+              cachedJSON(r.languages_url, LONG_TTL)
+                .then(function (l) { S.repoLangs[r.full_name] = l || {}; })
+                .catch(function () { }),
+              statsJSON(r.url + '/stats/contributors')
+                .then(function (list) { S.repoDiff[r.full_name] = ownDiff(list); })
+                .catch(function () { })
+            ]).then(renderCollab);
+          }));
+        }).catch(function (err) {
+          if (!S.collab) S.collabErr = true;
+          console.error(err);
+          renderCollab();
+        });
       }
 
       // ---------- baris kode ditambah / dihapus ----------
@@ -8538,7 +8743,7 @@
         const key = 'cj:' + url, now = Date.now();
         let cached = null;
         try { cached = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { }
-        if (cached && now - cached.t < 1500000) return Promise.resolve(cached.d);
+        if (cached && now - cached.t < LONG_TTL) return Promise.resolve(cached.d);
         if (tries === undefined) tries = 4;
         return fetch(url).then(function (r) {
           if (r.status === 202) {
@@ -8560,18 +8765,24 @@
       function loadDiff(repos) {
         const since = Date.now() / 1000 - 365 * 86400;
         return Promise.all(repos.filter(function (r) { return !r.fork; }).map(function (r) {
-          return statsJSON(r.url + '/stats/contributors').catch(function () { return null; });
+          return statsJSON(r.url + '/stats/contributors')
+            .then(function (list) { return { repo: r, list: list }; })
+            .catch(function () { return null; });
         })).then(function (results) {
           let a = 0, d = 0, c = 0, ok = 0;
-          results.forEach(function (list) {
-            if (!Array.isArray(list)) return;
+          results.forEach(function (res) {
+            if (!res || !Array.isArray(res.list)) return;
             ok++;
-            list.forEach(function (au) {
+            // Per repo: semua baris & commit milik akun ini sejak repo dibuat.
+            const own = { a: 0, d: 0, c: 0 };
+            res.list.forEach(function (au) {
               if (!au.author || String(au.author.login).toLowerCase() !== USERNAME.toLowerCase()) return;
               (au.weeks || []).forEach(function (w) {
+                own.a += w.a; own.d += w.d; own.c += w.c;
                 if (w.w >= since) { a += w.a; d += w.d; c += w.c; }
               });
             });
+            S.repoDiff[res.repo.full_name] = own;
           });
           if (!ok) throw new Error('no line stats');
           S.diff = { a: a, d: d, c: c };
@@ -8585,11 +8796,18 @@
         if (S.diffErr || (!S.diff && S.reposErr)) { el.textContent = T('gh.diffErr'); return; }
         if (!S.diff) { el.textContent = T('gh.diffLoading'); return; }
 
-        const a = S.diff.a, d = S.diff.d, sum = a + d;
+        const lbl = document.createElement('span'); lbl.className = 'gh-diff-lbl'; lbl.textContent = T('gh.diffLbl');
+        const meta = document.createElement('span');
+        meta.textContent = '• ' + fill(T(S.diff.c === 1 ? 'gh.commit1' : 'gh.commitN'), { n: fmtNum(S.diff.c) }) +
+          ' • ' + T('gh.diffPeriod');
+        el.append.apply(el, diffNodes(S.diff.a, S.diff.d).concat([lbl, meta]));
+      }
+
+      // "+X −Y ■■■■■" seperti diffstat GitHub: hijau = porsi baris ditambah, merah = porsi baris dihapus.
+      function diffNodes(a, d) {
+        const sum = a + d;
         const add = document.createElement('span'); add.className = 'gh-diff-add'; add.textContent = '+' + fmtNum(a);
         const del = document.createElement('span'); del.className = 'gh-diff-del'; del.textContent = '−' + fmtNum(d);
-
-        // 5 kotak seperti diffstat GitHub: hijau = porsi baris ditambah, merah = porsi baris dihapus.
         const bar = document.createElement('span'); bar.className = 'gh-diff-bar';
         const tip = fill(T('gh.diffTip'), { a: fmtNum(a), d: fmtNum(d) });
         bar.title = tip;
@@ -8605,12 +8823,7 @@
           else if (i < green + red) b.className = 'del';
           bar.appendChild(b);
         }
-
-        const lbl = document.createElement('span'); lbl.className = 'gh-diff-lbl'; lbl.textContent = T('gh.diffLbl');
-        const meta = document.createElement('span');
-        meta.textContent = '• ' + fill(T(S.diff.c === 1 ? 'gh.commit1' : 'gh.commitN'), { n: fmtNum(S.diff.c) }) +
-          ' • ' + T('gh.diffPeriod');
-        el.append(add, del, bar, lbl, meta);
+        return [add, del, bar];
       }
 
       // ---------- render semua (dipanggil juga saat bahasa / tema berubah) ----------
@@ -8621,12 +8834,15 @@
         renderLangs();
         renderRecent();
         renderDiff();
+        renderCollab();
       }
       window.__ghRedraw = renderAll;
 
       renderLangs();
       renderRecent();
       renderDiff();
+      renderCollab();
+      loadCollab();
       renderPill();
       drawGraph(true);
 
@@ -8653,10 +8869,12 @@
           renderRecent();
           loadDiff(repos)
             .catch(function (err) { S.diffErr = true; console.error(err); })
-            .then(renderDiff);
+            .then(function () { renderDiff(); renderRecent(); });
           return Promise.all(repos.filter(function (r) { return !r.fork; }).map(function (r) {
-            return cachedJSON(r.languages_url).catch(function () { return {}; });
-          }));
+            return cachedJSON(r.languages_url, LONG_TTL)
+              .then(function (langs) { S.repoLangs[r.full_name] = langs || {}; return langs || {}; })
+              .catch(function () { return {}; });
+          })).then(function (results) { renderRecent(); return results; });
         })
         .then(function (results) {
           const totals = {};
