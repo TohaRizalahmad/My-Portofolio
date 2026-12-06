@@ -3633,6 +3633,160 @@
       filter: invert(1);
     }
 
+    /* ======= Tools: bidang pengalaman, ikon rata atas, angka jumlah proyek ======= */
+    .xp-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .xp-list li {
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--text);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      transition: border-color .22s, transform .22s;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .xp-list li:hover {
+        border-color: var(--border-glow);
+        transform: translateY(-2px);
+      }
+    }
+
+    .xp-ico {
+      width: 32px;
+      height: 32px;
+      flex: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      color: var(--blue-bright);
+      background: var(--blue-dim);
+      border: 1px solid var(--blue-ring);
+    }
+
+    .xp-ico svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .card.fit-m .tool-pill {
+      justify-content: flex-start;
+    }
+
+    .tool-pill[data-used] {
+      cursor: pointer;
+    }
+
+    .tool-pill:focus-visible {
+      outline: 2px solid var(--blue-bright);
+      outline-offset: 2px;
+    }
+
+    .t-used {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 9px;
+      font-family: var(--font-m);
+      font-size: 10px;
+      font-weight: 600;
+      line-height: 18px;
+      text-align: center;
+      color: var(--blue-bright);
+      background: var(--blue-dim);
+      border: 1px solid var(--blue-ring);
+    }
+
+    .card.fit-m .t-used {
+      top: 7px;
+      right: 7px;
+      min-width: 22px;
+      height: 22px;
+      line-height: 22px;
+      border-radius: 11px;
+      font-size: 12px;
+    }
+
+    /* Bidang Pengalaman ikut diperkecil di HP seperti kartu lain (3 kolom), sudut sama dengan kartu Tools */
+    .card.fit-m .xp-list {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .card.fit-m .xp-list li {
+      font-size: .9rem;
+      border-radius: 16px;
+      padding: 14px 14px;
+      gap: 12px;
+    }
+
+    .card.fit-m .xp-ico {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+    }
+
+    .card.fit-m .xp-ico svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .tool-tip {
+      position: fixed;
+      z-index: 9999;
+      max-width: 240px;
+      padding: 8px 11px;
+      border-radius: 9px;
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--text);
+      background: var(--bg-card);
+      border: 1px solid var(--border-glow);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, .35);
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity .15s, transform .15s;
+    }
+
+    .tool-tip.show {
+      opacity: 1;
+      transform: none;
+    }
+
+    .tool-tip b {
+      display: block;
+      font-family: var(--font-m);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+      color: var(--muted2);
+      margin-bottom: 2px;
+    }
+
+    [data-theme="light"] .tool-tip {
+      background: #fff;
+      box-shadow: 0 10px 28px rgba(31, 35, 40, .16);
+    }
+
     [data-theme="light"] .divider {
       background: rgba(31, 35, 40, 0.12);
     }
@@ -4790,6 +4944,104 @@
 
     .proj-card[data-readme="ok"] .proj-links {
       margin-top: 0;
+    }
+
+    /* ======= Logo bahasa: dashboard (kecil seperti titik) & kartu proyek ======= */
+    .lang-ico {
+      width: 12px;
+      height: 12px;
+      object-fit: contain;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .gh-repo-lang .lang-ico {
+      width: 11px;
+      height: 11px;
+    }
+
+    /* Tombol & logo bahasa sama tinggi, rata tengah */
+    .proj-grid.collab .proj-links {
+      align-items: center;
+    }
+
+    .proj-grid.collab .proj-link,
+    .proj-grid.collab .proj-logo {
+      height: 24px;
+      box-sizing: border-box;
+      padding-top: 0;
+      padding-bottom: 0;
+    }
+
+    .proj-grid.collab .proj-logo {
+      min-width: 24px;
+      padding: 0 5px;
+    }
+
+    .proj-logos {
+      gap: 5px;
+    }
+
+    /* Baris teknologi: bahasa | framework, database & hosting. Selalu di atas tombol Preview / Source Code */
+    .proj-tech {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 12px;
+    }
+
+    .proj-tech-sep {
+      width: 1px;
+      height: 16px;
+      margin: 0 3px;
+      background: var(--border);
+    }
+
+    .proj-logo-text {
+      font-family: var(--font-m);
+      font-size: 10px;
+      font-weight: 500;
+      color: var(--blue-bright);
+      padding: 0 7px;
+      white-space: nowrap;
+    }
+
+    .proj-logo img.icon-invert {
+      filter: invert(1) brightness(1.8);
+    }
+
+    [data-theme="light"] .proj-logo img.icon-invert {
+      filter: none;
+    }
+
+    .proj-grid.fit-m .proj-tech {
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .proj-grid.fit-m .proj-logo {
+      height: 26px;
+      min-width: 26px;
+      padding: 0 6px;
+    }
+
+    .proj-grid.fit-m .proj-logo img {
+      width: 14px;
+      height: 14px;
+    }
+
+    .proj-grid.fit-m .proj-logo-text {
+      font-size: .66rem;
+      padding: 0 8px;
+    }
+
+    .proj-grid.fit-m .proj-tech-sep {
+      height: 18px;
+    }
+
+    .proj-grid.collab.fit-m:not(.collab-wide) .proj-link {
+      height: 26px;
     }
 
     .proj-card[data-readme="ok"] .proj-body {
@@ -7347,164 +7599,209 @@
           </div>
 
           <div class="card">
-            <div class="c-label">Office Applications Skills</div>
+            <div class="c-label" data-i18n="tools.xp">Areas of Experience</div>
+            <ul class="xp-list">
+              <li><span class="xp-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg></span><span data-i18n="tools.xp1">Web Development</span></li>
+              <li><span class="xp-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg></span><span data-i18n="tools.xp2">Data Administration</span></li>
+              <li><span class="xp-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/><path d="M8 13h8"/><path d="M8 17h5"/></svg></span><span data-i18n="tools.xp3">Document Management</span></li>
+              <li><span class="xp-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19 7-7 3 3-7 7-3-3z"/><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="m2 2 7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg></span><span data-i18n="tools.xp4">Graphic Design</span></li>
+              <li><span class="xp-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg></span><span data-i18n="tools.xp5">Technical Support</span></li>
+              <li><span class="xp-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/><path d="m10 7 5 3-5 3z"/></svg></span><span data-i18n="tools.xp6">Digital Media Management</span></li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <div class="c-label" data-i18n="tools.office">Office Applications</div>
             <div class="tools-grid">
               <div class="tool-pill">
-                <span class="t-ico"><img src="img/MicrosoftWord.svg" alt="Microsoft Word"></span>
+                <span class="t-ico" aria-hidden="true"><img src="img/microsoft-word.svg" alt="" loading="lazy"></span>
                 <span class="t-name">Microsoft Word</span>
               </div>
               <div class="tool-pill">
-                <span class="t-ico"><img src="img/MicrosoftExcell.svg" alt="Microsoft Excel"></span>
+                <span class="t-ico" aria-hidden="true"><img src="img/microsoft-excel.svg" alt="" loading="lazy"></span>
                 <span class="t-name">Microsoft Excel</span>
               </div>
               <div class="tool-pill">
-                <span class="t-ico"><img src="img/MicrosoftPowerPoint.svg" alt="Microsoft PowerPoint"></span>
+                <span class="t-ico" aria-hidden="true"><img src="img/microsoft-powerpoint.svg" alt="" loading="lazy"></span>
                 <span class="t-name">Microsoft PowerPoint</span>
               </div>
               <div class="tool-pill">
-                <span class="t-ico"><img src="img/GoogleDocs.svg" alt="Google Docs"></span>
+                <span class="t-ico" aria-hidden="true"><img src="img/google-docs.svg" alt="" loading="lazy"></span>
                 <span class="t-name">Google Docs</span>
               </div>
               <div class="tool-pill">
-                <span class="t-ico"><img src="img/GoogleSheets.svg" alt="Google Sheets"></span>
+                <span class="t-ico" aria-hidden="true"><img src="img/google-sheets.svg" alt="" loading="lazy"></span>
                 <span class="t-name">Google Sheets</span>
               </div>
               <div class="tool-pill">
-                <span class="t-ico"><img src="img/GoogleForms.svg" alt="Google Forms"></span>
+                <span class="t-ico" aria-hidden="true"><img src="img/google-forms.svg" alt="" loading="lazy"></span>
                 <span class="t-name">Google Forms</span>
               </div>
             </div>
           </div>
 
           <div class="card">
-            <div class="c-label">Programming Skills</div>
+            <div class="c-label" data-i18n="tools.lang">Languages I&#39;ve Used</div>
             <div class="tools-grid">
               <div class="tool-pill">
-                <span class="t-ico"><img src="img/Html.svg" alt="HTML"></span>
+                <span class="t-ico" aria-hidden="true"><img src="img/html.svg" alt="" loading="lazy"></span>
                 <span class="t-name">HTML</span>
               </div>
               <div class="tool-pill">
-                <span class="t-ico"><img src="img/Css.svg" alt="CSS"></span>
+                <span class="t-ico" aria-hidden="true"><img src="img/css.svg" alt="" loading="lazy"></span>
                 <span class="t-name">CSS</span>
               </div>
               <div class="tool-pill">
-                <span class="t-ico"><img src="img/JvaScript.svg" alt="JavaScript"></span>
+                <span class="t-ico" aria-hidden="true"><img src="img/javascript.svg" alt="" loading="lazy"></span>
                 <span class="t-name">JavaScript</span>
               </div>
               <div class="tool-pill">
-                <span class="t-ico"><img src="img/python.svg" alt="Python"></span>
+                <span class="t-ico" aria-hidden="true"><img src="img/python.svg" alt="" loading="lazy"></span>
                 <span class="t-name">Python</span>
               </div>
             </div>
-
-            <div class="c-label" style="margin-top:28px;">Tools, Frameworks &amp; Platforms</div>
+            <div class="c-label" style="margin-top:28px;" data-i18n="tools.fw">Frameworks &amp; Libraries</div>
             <div class="tools-grid">
               <div class="tool-pill">
-                <span class="t-ico"><img src="img/VisualStudioCode.svg" alt="VS Code"></span>
+                <span class="t-ico" aria-hidden="true"><img src="img/react.svg" alt="" loading="lazy"></span>
+                <span class="t-name">React</span>
+              </div>
+              <div class="tool-pill">
+                <span class="t-ico" aria-hidden="true"><img src="img/vite.svg" alt="" loading="lazy"></span>
+                <span class="t-name">Vite</span>
+              </div>
+              <div class="tool-pill">
+                <span class="t-ico" aria-hidden="true"><img src="img/tailwindcss.svg" alt="" loading="lazy"></span>
+                <span class="t-name">Tailwind CSS</span>
+              </div>
+              <div class="tool-pill">
+                <span class="t-ico" aria-hidden="true"><img src="img/express.svg" alt="" class="icon-invert" loading="lazy"></span>
+                <span class="t-name">Express</span>
+              </div>
+              <div class="tool-pill">
+                <span class="t-ico" aria-hidden="true"><img src="img/laravel.svg" alt="" loading="lazy"></span>
+                <span class="t-name">Laravel</span>
+              </div>
+            </div>
+            <div class="c-label" style="margin-top:28px;" data-i18n="tools.backend">Backend &amp; Databases</div>
+            <div class="tools-grid">
+              <div class="tool-pill">
+                <span class="t-ico" aria-hidden="true"><img src="img/nodejs.svg" alt="" loading="lazy"></span>
+                <span class="t-name">Node.js</span>
+              </div>
+              <div class="tool-pill">
+                <span class="t-ico" aria-hidden="true"><img src="img/mysql.svg" alt="" loading="lazy"></span>
+                <span class="t-name">MySQL</span>
+              </div>
+              <div class="tool-pill">
+                <span class="t-ico" aria-hidden="true"><img src="img/postgresql.svg" alt="" loading="lazy"></span>
+                <span class="t-name">PostgreSQL</span>
+              </div>
+              <div class="tool-pill">
+                <span class="t-ico" aria-hidden="true"><img src="img/supabase.svg" alt="" loading="lazy"></span>
+                <span class="t-name">Supabase</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="c-label" data-i18n="tools.dev">Development Tools</div>
+            <div class="tools-grid">
+              <div class="tool-pill">
+                <span class="t-ico" aria-hidden="true"><img src="img/vscode.svg" alt="" loading="lazy"></span>
                 <span class="t-name">Visual Studio Code</span>
               </div>
               <div class="tool-pill">
-                <span class="t-ico"><img class="ico-lg" src="img/Antigravity%20IDE.svg" alt="Antigravity IDE"></span>
+                <span class="t-ico" aria-hidden="true"><img src="img/antigravity.svg" alt="" class="ico-lg" loading="lazy"></span>
                 <span class="t-name">Antigravity IDE</span>
               </div>
               <div class="tool-pill">
-                <span class="t-ico"><img src="img/GoogleAppsScript.svg" alt="Google Apps Script"></span>
-                <span class="t-name">Google Apps Script</span>
-              </div>
-              <div class="tool-pill">
-                <span class="t-ico"><img src="img/git.svg" alt="Git"></span>
+                <span class="t-ico" aria-hidden="true"><img src="img/git.svg" alt="" loading="lazy"></span>
                 <span class="t-name">Git</span>
               </div>
               <div class="tool-pill">
-                <span class="t-ico"><img
-                    src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48cGF0aCBmaWxsPSIjZjA1MTNmIiBkPSJNMjcuMjcxLjExYy0uMi4wNzgtNS44MiAzLjI4LTEyLjQ4NyA3LjExMi04LjA3OCA0LjY0NC0xMi4yMjcgNy4wOS0xMi40NDkgNy4zMi0uMTkuMjI1LS4zNC40ODItLjQzOC43Ni0uMTY3LjU2NC0uMTc5IDgyLjk4NS0uMDEgODMuNTc4LjA2MS4yMy4yNi41NjguNDQuNzU0LjQzNi40NiA0OC42NjQgMjguMTkgNDkuMjUgMjguMzI0LjI3Mi4wNjUuNTc3LjA1NC44OC0uMDMuNjU4LS4xNjUgNDguNzYtMjcuODM0IDQ5LjE4OC0yOC4yODYuMTc1LS4xOTUuMzc1LS41MzIuNDQtLjc2MS4wODQtLjI3My4xMTUtNC41OC4xMTUtMTMuNjU1di0xMy4yNmwxMS43MjYtNi43MzVjMTEuMDU2LTYuMzU3IDExLjczMy02Ljc1NSAxMi4wMTctNy4xOTFsLjI5LS40N1Y0My4yODdjMC0xNS41NDguMDMtMTQuNjczLS41ODUtMTUuMjM1LS4xNjUtLjE0Ni01Ljc5OC0zLjQzMy0xMi41My03LjMxTDEwMC44OSAxMy43MWgtMS4zNTlsLTExLjk2MyA2Ljg3Yy02LjU4NiAzLjc4OC0xMi4xODQgNy4wMjctMTIuNDU3IDcuMjAzLS4yNzIuMTgtLjU5Ny41MTItLjczLjc1M2wtLjI0Mi40MTctLjA1NCAxMy40NTUtLjA0OCAxMy40Ni05Ljg3OSA1LjY5Yy01LjQzNCAzLjEyNC05Ljk1NyA1LjcxLTEwLjA1MyA1LjczNC0uMTc1LjA0OS0uMTg3LTEuMjMyLS4xODctMjUuOTY2VjE1LjI5M2wtLjI2LS40NDdjLS4zMjYtLjU0NSAxLjEzNi4zMjQtMTMuNTQ0LTguMTE0QzI3LjgwMy0uMzQ4IDI4LjA5OC0uMiAyNy4yNy4xMXptMTEuMzE3IDEwLjMwN2M1LjE1IDIuOTU1IDkuMzY0IDUuNCA5LjM2NCA1LjQzIDAgLjAzMS00LjUxNiAyLjY0MS0xMC4wMzUgNS44MTNsLTEwLjA0MSA1Ljc2NS0xMC4wMjMtNS43NjRjLTUuNTA3LTMuMTczLTEwLjAyLTUuNzgzLTEwLjAyLTUuODE0IDAtLjAzIDQuNTA1LTIuNjQgMTAuMDEzLTUuODA1bDkuOTk5LTUuNzUyLjY5LjM3NmMzLjM1NyAxLjkwNyA2LjcwOCAzLjgyNCAxMC4wNTMgNS43NTF6bTcxLjY2OCAxMy4yNjFjNS40MjIgMy4xMjIgOS45MDggNS43MDIgOS45NSA1Ljc0NC4xMTQuMTAzLTE5Ljc3NCAxMS41MzUtMjAuMDQ2IDExLjUyMy0uMjcyLS4wMDgtMTkuOTE1LTExLjMzNS0xOS45MDctMTEuNDczLjAxLS4xNTcgMTkuNzczLTExLjUyNyAxOS45NzMtMTEuNDk2LjA5MS4wMjIgNC42MDcgMi41OSAxMC4wMyA1LjcwMnpNMTYuMyAyNS4zMjhsOS41NTggNS41MDMuMDU1IDI3LjI0Ny4wNSAyNy4yNTIuMjMzLjM2OGMuMTIyLjE5NC4zNTIuNDU5LjUyLjU4MS4xNTguMTE1IDUuNDc3IDMuMTQ2IDExLjgxOCA2LjcyNGwxMS41MiA2LjUwNnYxMS41MjdjMCA2LjMyNi0uMDQzIDExLjUxNi0uMDk3IDExLjUxNi0uMDQxIDAtMTAtNS42OTktMjIuMTI0LTEyLjY3Nkw1Ljc5MyA5Ny4yMDFsLS4wMy0zOC45NjYtLjAxOS0zOC45NTQuNDkuMjcxYy4yODMuMTUgNC44MDcgMi43NDggMTAuMDY1IDUuNzc1em0zMy43NTQgMTkuMTh2MjUuMTA5bC0uMzg3LjI1M2MtLjUyNS4zMzItMTkuNjY3IDExLjMzNS0xOS43MzIgMTEuMzM1LS4wMyAwLS4wNTQtMTEuMzM2LS4wNTQtMjUuMTkzbC4wMTItMjUuMTgyIDEwLTUuNzUyYzUuNDk5LTMuMTY1IDEwLjAzNC01LjczMyAxMC4wODgtNS43MTQuMDM5LjAyNC4wNzMgMTEuMzQuMDczIDI1LjE0NHptMzguMTUtNS43NzUgMTAuMDIzIDUuNzYzVjU1LjkyYzAgMTAuODM4LS4wMTEgMTEuNDItLjE3NiAxMS4zNTctLjEwNy0uMDQxLTQuNjQyLTIuNjQtMTAuMDgzLTUuNzc0bC05LjkxLTUuNjl2LTExLjQyYzAtNi4yODcuMDMyLTExLjQyNC4wNjItMTEuNDI0LjA0MyAwIDQuNTc3IDIuNTkyIDEwLjA4NCA1Ljc2NHptMzQuMTY0IDUuNTg3YzAgNi4yNTQtLjA0MiAxMS40MTItLjA4NCAxMS40NjItLjA3Mi4xMTUtMTkuODk2IDExLjUzOC0yMC4wMjIgMTEuNTM4LS4wMzEgMC0uMDYyLTUuMTM1LS4wNjItMTEuNDIzdi0xMS40MmwxMC01Ljc1NmM1LjUwNy0zLjE2IDEwLjA0Mi01Ljc1MiAxMC4wODQtNS43NTIuMDUzIDAgLjA4NCA1LjEwNS4wODQgMTEuMzUxek05NS45OTMgNzAuOTMzIDUyLjAwNSA5Ni4wNCAzMi4wNTYgODQuNjkzUzc2IDU5LjI3NyA3Ni4xNzYgNTkuMzQzem0yLjIxNSAxNC44MjctLjAzNCAxMS40NDItMjIuMDI4IDEyLjY3NmMtMTIuMTIgNi45NzYtMjIuMDgyIDEyLjY3NS0yMi4xMzIgMTIuNjc1LS4wNTMgMC0uMDk1LTQuNjU4LS4wOTUtMTEuNTE2Vjk5LjUxbDIyLjA4LTEyLjU5MmMxMi4xMzItNi45MjMgMjIuMTAxLTEyLjU5IDIyLjE1NC0xMi42MDIuMDQzIDAgLjA2MiA1LjE0OC4wNTQgMTEuNDQzeiIvPjwvc3ZnPgo="
-                    alt="Laravel"></span>
-                <span class="t-name">Laravel</span>
-              </div>
-              <div class="tool-pill">
-                <span class="t-ico"><img src="img/github.svg" alt="GitHub" class="icon-invert"></span>
+                <span class="t-ico" aria-hidden="true"><img src="img/github.svg" alt="" class="icon-invert" loading="lazy"></span>
                 <span class="t-name">GitHub</span>
               </div>
               <div class="tool-pill">
-                <span class="t-ico"><img src="img/netlify.svg" alt="Netlify"></span>
+                <span class="t-ico" aria-hidden="true"><img src="img/google-apps-script.svg" alt="" loading="lazy"></span>
+                <span class="t-name">Google Apps Script</span>
+              </div>
+            </div>
+            <div class="c-label" style="margin-top:28px;" data-i18n="tools.host">Hosting &amp; Deployment</div>
+            <div class="tools-grid">
+              <div class="tool-pill">
+                <span class="t-ico" aria-hidden="true"><img src="img/github.svg" alt="" class="icon-invert" loading="lazy"></span>
+                <span class="t-name">GitHub Pages</span>
+              </div>
+              <div class="tool-pill">
+                <span class="t-ico" aria-hidden="true"><img src="img/netlify.svg" alt="" loading="lazy"></span>
                 <span class="t-name">Netlify</span>
               </div>
               <div class="tool-pill">
-                <span class="t-ico"><img src="img/CloudeFlare.svg" alt="Cloudflare"></span>
+                <span class="t-ico" aria-hidden="true"><img src="img/cloudflare.svg" alt="" loading="lazy"></span>
                 <span class="t-name">Cloudflare</span>
               </div>
               <div class="tool-pill">
-                <span class="t-ico"><img src="img/hostinger.svg" alt="Hostinger"></span>
+                <span class="t-ico" aria-hidden="true"><img src="img/hostinger.svg" alt="" loading="lazy"></span>
                 <span class="t-name">Hostinger</span>
               </div>
             </div>
           </div>
 
           <div class="card">
-            <div class="c-label">Design Tools</div>
+            <div class="c-label" data-i18n="tools.design">Graphic Design</div>
             <div class="tools-grid">
               <div class="tool-pill">
-                <span class="t-ico"><img src="img/canva.svg" alt="Canva"></span>
+                <span class="t-ico" aria-hidden="true"><img src="img/canva.svg" alt="" loading="lazy"></span>
                 <span class="t-name">Canva</span>
               </div>
               <div class="tool-pill">
-                <span class="t-ico"><img
-                    src="data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjMDBBNjUxIiByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+Q29yZWxEUkFXPC90aXRsZT48cGF0aCBkPSJNMTAuNjUxIDBDMTAuMjY1LjAxOSA5LjQuMjcyIDguNTg0LjY1N2MtLjgxNi4zOS0zLjY5NiAyLjE2MS0zLjc1MiA2LjUzNi4wNzIgNC4xNDUgMy44NDcgMTEuMTkxIDYuMzk3IDEzLjQ1NSAwIDAtNC4xNDEtNi45NTItNC40MzktMTMuMDEzQzYuNDg4IDEuNTc1IDEwLjY1MSAwIDEwLjY1MSAwWm0yLjY3OSAwczQuMTU5IDEuNTc1IDMuODYxIDcuNjM1Yy0uMjk5IDYuMDYxLTQuNDM5IDEzLjAxMy00LjQzOSAxMy4wMTMgMi41NDctMi4yNjQgNi4zMjQtOS4zMSA2LjM5Ni0xMy40NTUtLjA1Ny00LjM3NS0yLjkzNi02LjE0Ni0zLjc1Mi02LjUzNkMxNC41OC4yNzIgMTMuNzE1LjAxOSAxMy4zMyAwWm0tMS4zOC4wMTlhMS4wODggMS4wODggMCAwIDAtLjU1NS4xNDRDOS44NjQuOTkgOC45MDkgMy45ODIgOS4xNzcgOC42NmMuMTg1IDMuMjQyIDEuMDA5IDcuMjkxIDIuNDIyIDExLjk4OGguN2MxLjQxMy00LjY5NyAyLjI0LTguNzQyIDIuNDI1LTExLjk4NC4yNjgtNC42NzctLjY4OC03LjY3NC0yLjIxOS04LjUwMWExLjA4OCAxLjA4OCAwIDAgMC0uNTU1LS4xNDRaTTcuMDE3IDEuMDY2UzIuNTQzIDIuOTA5IDMuNDMxIDguMjI1Yy44ODQgNS4zMiA1LjU4OCAxMC45OTUgNi45ODYgMTIuMi41MDMuNDU3LTUuNzc3LTYuNTQ4LTYuMzg2LTEyLjY5OS0uMjkxLTIuMzIzLjM5LTQuOSAyLjk4Ni02LjY2Wm05Ljk2NiAwYzIuNTk1IDEuNzYgMy4yNzYgNC4zMzcgMi45ODUgNi42Ni0uNjA4IDYuMTUxLTYuODg4IDEzLjE1Ni02LjM4NiAxMi42OTkgMS4zOTgtMS4yMDUgNi4xMDMtNi44OCA2Ljk4Ny0xMi4yLjg4OC01LjMxNi0zLjU4Ni03LjE1OS0zLjU4Ni03LjE1OVptLTYuODE1IDIwLjc4TDEwLjY0NyAyNGgyLjU5OWwuNDg4LTIuMTU0aC0zLjU2NloiLz48L3N2Zz4="
-                    alt="CorelDRAW"></span>
+                <span class="t-ico" aria-hidden="true"><img src="img/coreldraw.svg" alt="" loading="lazy"></span>
                 <span class="t-name">CorelDRAW</span>
               </div>
             </div>
-
-            <div class="c-label" style="margin-top:28px;">3D Design</div>
+            <div class="c-label" style="margin-top:28px;" data-i18n="tools.3d">3D Design</div>
             <div class="tools-grid">
               <div class="tool-pill">
-                <span class="t-ico"><img src="img/blender.svg" alt="Blender"></span>
+                <span class="t-ico" aria-hidden="true"><img src="img/blender.svg" alt="" loading="lazy"></span>
                 <span class="t-name">Blender</span>
               </div>
             </div>
-
-            <div class="c-label" style="margin-top:28px;">Video Editing</div>
+            <div class="c-label" style="margin-top:28px;" data-i18n="tools.video">Video Editing</div>
             <div class="tools-grid">
               <div class="tool-pill">
-                <span class="t-ico"><img class="ico-lg light-invert"
-                    src="data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjZmZmZmZmIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGhlaWdodD0iMjQiIHZpZXdCb3g9Ii0wLjI0IC0wLjI0IDI0LjQ4IDI0LjQ4IiB3aWR0aD0iMWVtIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0aXRsZT5DYXBDdXQ8L3RpdGxlPjxwYXRoIGQ9Ik0yNC4xODkgNi40NDJWMi42NzFsLTQuNTM1IDIuMzgzVjQuOTFjLjAwMi0xLjUwNS0xLjA3OC0yLjQxMS0yLjYzOC0yLjQxMUgyLjY0Qy45OTMgMi41IDAgMy40MDcgMCA0LjkxVjguNzJMNi4zNTQgMTIgMCAxNS4zMTZ2My44QzAgMjAuNTk1IDEgMjEuNSAyLjY0IDIxLjVoMTQuMzczYzEuNTYgMCAyLjYzOS0uOTA3IDIuNjM5LTIuMzgydi0uMTk3bDQuNTM2IDIuNDA5di0zLjgyOEwxMy42NCAxMiAyNC4xOSA2LjQ0M3pNOS45ODIgMTMuODczbDcuNzk3IDQuMDgzSDIuMTU3bDcuODI1LTQuMDgzem03Ljc0MS03LjgyOGwtNy43NDIgNC4wNTctNy44MjUtNC4wNTdoMTUuNTY3eiI+PC9wYXRoPjwvc3ZnPg=="
-                    alt="CapCut"></span>
+                <span class="t-ico" aria-hidden="true"><img src="img/capcut.svg" alt="" class="ico-lg light-invert" loading="lazy"></span>
                 <span class="t-name">CapCut</span>
               </div>
             </div>
           </div>
 
           <div class="card">
-            <div class="c-label">AI Assistant</div>
+            <div class="c-label" data-i18n="tools.ai">AI Assistants</div>
             <div class="tools-grid">
               <div class="tool-pill">
-                <span class="t-ico"><img class="ico-lg" src="img/ClaudeAI.svg" alt="Claude"></span>
+                <span class="t-ico" aria-hidden="true"><img src="img/claude.svg" alt="" class="ico-lg" loading="lazy"></span>
                 <span class="t-name">Claude</span>
               </div>
               <div class="tool-pill">
-                <span class="t-ico"><img class="ico-lg" src="img/claudecode.svg" alt="Claude Code"></span>
+                <span class="t-ico" aria-hidden="true"><img src="img/claude-code.svg" alt="" class="ico-lg" loading="lazy"></span>
                 <span class="t-name">Claude Code</span>
               </div>
               <div class="tool-pill">
-                <span class="t-ico"><img class="ico-lg light-invert"
-                    src="data:image/svg+xml;base64,PHN2ZyBmaWxsPSIjZmZmZmZmIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGhlaWdodD0iMjQiIHZpZXdCb3g9Ii0wLjI0IC0wLjI5IDI0LjQ4IDI0LjQ4IiB3aWR0aD0iMWVtIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0aXRsZT5PcGVuQUk8L3RpdGxlPjxwYXRoIGQ9Ik05LjIwNSA4LjY1OHYtMi4yNmMwLS4xOS4wNzItLjMzMy4yMzgtLjQyOGw0LjU0My0yLjYxNmMuNjE5LS4zNTcgMS4zNTYtLjUyMyAyLjExNy0uNTIzIDIuODU0IDAgNC42NjIgMi4yMTIgNC42NjIgNC41NjYgMCAuMTY3IDAgLjM1Ny0uMDI0LjU0N2wtNC43MS0yLjc1OWEuNzk3Ljc5NyAwIDAwLS44NTYgMGwtNS45NyAzLjQ3M3ptMTAuNjA5IDguOFYxMi4wNmMwLS4zMzMtLjE0My0uNTctLjQyOS0uNzM3bC01Ljk3LTMuNDczIDEuOTUtMS4xMThhLjQzMy40MzMgMCAwMS40NzYgMGw0LjU0MyAyLjYxN2MxLjMwOS43NiAyLjE4OSAyLjM3OCAyLjE4OSAzLjk0OCAwIDEuODA4LTEuMDcgMy40NzMtMi43NiA0LjE2M3pNNy44MDIgMTIuNzAzbC0xLjk1LTEuMTQyYy0uMTY3LS4wOTUtLjIzOS0uMjM4LS4yMzktLjQyOFY1Ljg5OWMwLTIuNTQ1IDEuOTUtNC40NzIgNC41OTEtNC40NzIgMSAwIDEuOTI3LjMzMyAyLjcxMi45MjhMOC4yMyA1LjA2N2MtLjI4NS4xNjYtLjQyOC40MDQtLjQyOC43Mzd2Ni44OTh6TTEyIDE1LjEyOGwtMi43OTUtMS41N3YtMy4zM0wxMiA4LjY1OGwyLjc5NSAxLjU3djMuMzNMMTIgMTUuMTI4em0xLjc5NiA3LjIzYy0xIDAtMS45MjctLjMzMi0yLjcxMi0uOTI3bDQuNjg2LTIuNzEyYy4yODUtLjE2Ni40MjgtLjQwNC40MjgtLjczN3YtNi44OThsMS45NzQgMS4xNDJjLjE2Ny4wOTUuMjM4LjIzOC4yMzguNDI4djUuMjMzYzAgMi41NDUtMS45NzQgNC40NzItNC42MTQgNC40NzJ6bS01LjYzNy01LjMwM2wtNC41NDQtMi42MTdjLTEuMzA4LS43NjEtMi4xODgtMi4zNzgtMi4xODgtMy45NDhBNC40ODIgNC40ODIgMCAwMTQuMjEgNi4zMjd2NS40MjNjMCAuMzMzLjE0My41NzEuNDI4LjczOGw1Ljk0NyAzLjQ0OS0xLjk1IDEuMTE4YS40MzIuNDMyIDAgMDEtLjQ3NiAwem0tLjI2MiAzLjljLTIuNjg4IDAtNC42NjItMi4wMjEtNC42NjItNC41MTkgMC0uMTkuMDI0LS4zOC4wNDctLjU3bDQuNjg2IDIuNzFjLjI4Ni4xNjcuNTcxLjE2Ny44NTYgMGw1Ljk3LTMuNDQ4djIuMjZjMCAuMTktLjA3LjMzMy0uMjM3LjQyOGwtNC41NDMgMi42MTZjLS42MTkuMzU3LTEuMzU2LjUyMy0yLjExNy41MjN6bTUuODk5IDIuODNhNS45NDcgNS45NDcgMCAwMDUuODI3LTQuNzU2QzIyLjI4NyAxOC4zMzkgMjQgMTUuODQgMjQgMTMuMjk2YzAtMS42NjUtLjcxMy0zLjI4Mi0xLjk5OC00LjQ0OC4xMTktLjUuMTktLjk5OS4xOS0xLjQ5OCAwLTMuNDAxLTIuNzU5LTUuOTQ3LTUuOTQ2LTUuOTQ3LS42NDIgMC0xLjI2LjA5NS0xLjg4LjMxQTUuOTYyIDUuOTYyIDAgMDAxMC4yMDUgMGE1Ljk0NyA1Ljk0NyAwIDAwLTUuODI3IDQuNzU3QzEuNzEzIDUuNDQ3IDAgNy45NDUgMCAxMC40OWMwIDEuNjY2LjcxMyAzLjI4MyAxLjk5OCA0LjQ0OC0uMTE5LjUtLjE5IDEtLjE5IDEuNDk5IDAgMy40MDEgMi43NTkgNS45NDYgNS45NDYgNS45NDYuNjQyIDAgMS4yNi0uMDk1IDEuODgtLjMwOWE1Ljk2IDUuOTYgMCAwMDQuMTYyIDEuNzEzeiI+PC9wYXRoPjwvc3ZnPg=="
-                    alt="ChatGPT"></span>
+                <span class="t-ico" aria-hidden="true"><img src="img/chatgpt.svg" alt="" class="ico-lg light-invert" loading="lazy"></span>
                 <span class="t-name">ChatGPT</span>
               </div>
               <div class="tool-pill">
-                <span class="t-ico"><img class="ico-lg"
-                    src="data:image/svg+xml;base64,PHN2ZyBoZWlnaHQ9IjI0IiB2aWV3Qm94PSItMC4yNCAtMC4yNCAyNC40OCAyNC40OCIgd2lkdGg9IjFlbSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48dGl0bGU+Q29kZXg8L3RpdGxlPjxwYXRoIGQ9Ik0xOS41MDMgMEg0LjQ5NkE0LjQ5NiA0LjQ5NiAwIDAwMCA0LjQ5NnYxNS4wMDdBNC40OTYgNC40OTYgMCAwMDQuNDk2IDI0aDE1LjAwN0E0LjQ5NiA0LjQ5NiAwIDAwMjQgMTkuNTAzVjQuNDk2QTQuNDk2IDQuNDk2IDAgMDAxOS41MDMgMHoiIGZpbGw9IiNmZmYiPjwvcGF0aD48cGF0aCBkPSJNOS4wNjQgMy4zNDRhNC41NzggNC41NzggMCAwMTIuMjg1LS4zMTJjMSAuMTE1IDEuODkxLjU0IDIuNjczIDEuMjc1LjAxLjAxLjAyNC4wMTcuMDM3LjAyMWEuMDkuMDkgMCAwMC4wNDMgMCA0LjU1IDQuNTUgMCAwMTMuMDQ2LjI3NWwuMDQ3LjAyMi4xMTYuMDU3YTQuNTgxIDQuNTgxIDAgMDEyLjE4OCAyLjM5OWMuMjA5LjUxLjMxMyAxLjA0MS4zMTUgMS41OTVhNC4yNCA0LjI0IDAgMDEtLjEzNCAxLjIyMy4xMjMuMTIzIDAgMDAuMDMuMTE1Yy41OTQuNjA3Ljk4OCAxLjMzIDEuMTgzIDIuMTcuMjg5IDEuNDI1LS4wMDcgMi43MS0uODg3IDMuODU0bC0uMTM2LjE2NmE0LjU0OCA0LjU0OCAwIDAxLTIuMjAxIDEuMzg4LjEyMy4xMjMgMCAwMC0uMDgxLjA3NmMtLjE5MS41NTEtLjM4MyAxLjAyMy0uNzQgMS40OTQtLjkgMS4xODctMi4yMjIgMS44NDYtMy43MTEgMS44MzgtMS4xODctLjAwNi0yLjIzOS0uNDQtMy4xNTctMS4zMDJhLjEwNy4xMDcgMCAwMC0uMTA1LS4wMjRjLS4zODguMTI1LS43OC4xNDMtMS4yMDQuMTM4YTQuNDQxIDQuNDQxIDAgMDEtMS45NDUtLjQ2NiA0LjU0NCA0LjU0NCAwIDAxLTEuNjEtMS4zMzVjLS4xNTItLjIwMi0uMzAzLS4zOTItLjQxNC0uNjE3YTUuODEgNS44MSAwIDAxLS4zNy0uOTYxIDQuNTgyIDQuNTgyIDAgMDEtLjAxNC0yLjI5OC4xMjQuMTI0IDAgMDAuMDA2LS4wNTYuMDg1LjA4NSAwIDAwLS4wMjctLjA0OCA0LjQ2NyA0LjQ2NyAwIDAxLTEuMDM0LTEuNjUxIDMuODk2IDMuODk2IDAgMDEtLjI1MS0xLjE5MiA1LjE4OSA1LjE4OSAwIDAxLjE0MS0xLjZjLjMzNy0xLjExMi45ODItMS45ODUgMS45MzMtMi42MTguMjEyLS4xNDEuNDEzLS4yNTEuNjAxLS4zMy4yMTUtLjA4OS40My0uMTY0LjY0Ni0uMjI3YS4wOTguMDk4IDAgMDAuMDY1LS4wNjYgNC41MSA0LjUxIDAgMDEuODI5LTEuNjE1IDQuNTM1IDQuNTM1IDAgMDExLjgzNy0xLjM4OHptMy40ODIgMTAuNTY1YS42MzcuNjM3IDAgMDAwIDEuMjcyaDMuNjM2YS42MzcuNjM3IDAgMTAwLTEuMjcyaC0zLjYzNnpNOC40NjIgOS4yM2EuNjM3LjYzNyAwIDAwLTEuMTA2LjYzMWwxLjI3MiAyLjIyNC0xLjI2NiAyLjEzNmEuNjM2LjYzNiAwIDEwMS4wOTUuNjQ5bDEuNDU0LTIuNDU1YS42MzYuNjM2IDAgMDAuMDA1LS42NEw4LjQ2MiA5LjIzeiIgZmlsbD0idXJsKCNsb2JlLWljb25zLWNvZGV4LV9SXzBfKSI+PC9wYXRoPjxkZWZzPjxsaW5lYXJHcmFkaWVudCBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgaWQ9ImxvYmUtaWNvbnMtY29kZXgtX1JfMF8iIHgxPSIxMiIgeDI9IjEyIiB5MT0iMyIgeTI9IjIxIj48c3RvcCBzdG9wLWNvbG9yPSIjQjFBN0ZGIj48L3N0b3A+PHN0b3Agb2Zmc2V0PSIuNSIgc3RvcC1jb2xvcj0iIzdBOURGRiI+PC9zdG9wPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzM5NDFGRiI+PC9zdG9wPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjwvc3ZnPg=="
-                    alt="Codex"></span>
+                <span class="t-ico" aria-hidden="true"><img src="img/codex.svg" alt="" class="ico-lg" loading="lazy"></span>
                 <span class="t-name">Codex</span>
               </div>
               <div class="tool-pill">
-                <span class="t-ico"><img
-                    src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjI0IiB4Mj0iMjQiIHkyPSIwIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMUM3REZGIi8+PHN0b3Agb2Zmc2V0PSIuNTIiIHN0b3AtY29sb3I9IiMxQzY5RkYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNGMERDRDYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cGF0aCBmaWxsPSJ1cmwoI2cpIiBkPSJNMTIgMjRBMTQuMyAxNC4zIDAgMCAwIDAgMTIgMTQuMyAxNC4zIDAgMCAwIDEyIDBhMTQuMyAxNC4zIDAgMCAwIDEyIDEyIDE0LjMgMTQuMyAwIDAgMC0xMiAxMloiLz48L3N2Zz4="
-                    alt="Gemini"></span>
+                <span class="t-ico" aria-hidden="true"><img src="img/gemini.svg" alt="" loading="lazy"></span>
                 <span class="t-name">Gemini</span>
               </div>
               <div class="tool-pill">
-                <span class="t-ico"><img src="img/githubcopilot.svg" alt="GitHub Copilot"></span>
+                <span class="t-ico" aria-hidden="true"><img src="img/github-copilot.svg" alt="" loading="lazy"></span>
                 <span class="t-name">GitHub Copilot</span>
               </div>
             </div>
@@ -7628,7 +7925,8 @@
             <div class="proj-card">
               <div class="proj-body">
                 <div class="proj-title">My-Portofolio</div>
-                <p class="proj-desc" data-i18n="proj.d.my">Personal portfolio website with my profile, certificates, a live GitHub dashboard, and projects, in English and Indonesian with dark and light themes.</p>
+                <p class="proj-desc proj-desc-repo">Website portofolio pribadi</p>
+                <div class="proj-tech"><span class="proj-logo" title="HTML" data-tech="HTML"><img src="img/html.svg" alt="HTML"></span><span class="proj-logo" title="CSS" data-tech="CSS"><img src="img/css.svg" alt="CSS"></span><span class="proj-logo" title="JavaScript" data-tech="JavaScript"><img src="img/javascript.svg" alt="JavaScript"></span><span class="proj-tech-sep" aria-hidden="true"></span><span class="proj-logo" title="GitHub Pages" data-tech="GitHub Pages"><img src="img/github.svg" alt="GitHub Pages" class="icon-invert"></span></div>
                 <div class="proj-links">
                   <a href="https://toharizalahmad.github.io/My-Portofolio/" class="proj-link" target="_blank" rel="noopener noreferrer">
                     <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none"
@@ -7647,14 +7945,14 @@
                     </svg>
                     <span data-i18n="proj.source">Source Code</span>
                   </a>
-                  <span class="proj-logos"><span class="proj-logo" title="HTML"><img src="img/Html.svg" alt="HTML"></span><span class="proj-logo" title="CSS"><img src="img/Css.svg" alt="CSS"></span><span class="proj-logo" title="JavaScript"><img src="img/JvaScript.svg" alt="JavaScript"></span></span>
                 </div>
               </div>
             </div>
             <div class="proj-card">
               <div class="proj-body">
                 <div class="proj-title">Linktree</div>
-                <p class="proj-desc" data-i18n="proj.d.linktree">A personal link page (a Linktree alternative) gathering my social media, contacts, shop, and game IDs, with one-click copy buttons.</p>
+                <p class="proj-desc proj-desc-repo">Halaman tautan pribadi (alternatif Linktree)</p>
+                <div class="proj-tech"><span class="proj-logo" title="HTML" data-tech="HTML"><img src="img/html.svg" alt="HTML"></span><span class="proj-logo" title="CSS" data-tech="CSS"><img src="img/css.svg" alt="CSS"></span><span class="proj-logo" title="JavaScript" data-tech="JavaScript"><img src="img/javascript.svg" alt="JavaScript"></span><span class="proj-tech-sep" aria-hidden="true"></span><span class="proj-logo" title="GitHub Pages" data-tech="GitHub Pages"><img src="img/github.svg" alt="GitHub Pages" class="icon-invert"></span></div>
                 <div class="proj-links">
                   <a href="https://toharizalahmad.github.io/Linktree/" class="proj-link" target="_blank" rel="noopener noreferrer">
                     <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none"
@@ -7673,15 +7971,14 @@
                     </svg>
                     <span data-i18n="proj.source">Source Code</span>
                   </a>
-                  <span class="proj-logos"><span class="proj-logo" title="HTML"><img src="img/Html.svg" alt="HTML"></span><span class="proj-logo" title="CSS"><img src="img/Css.svg" alt="CSS"></span><span class="proj-logo" title="JavaScript"><img src="img/JvaScript.svg" alt="JavaScript"></span></span>
                 </div>
               </div>
             </div>
             <div class="proj-card">
               <div class="proj-body">
                 <div class="proj-title">FinansSmart</div>
-                <p class="proj-desc" data-i18n="proj.d.finans">Personal finance app: track income and expenses across accounts, set monthly budgets, savings goals, and recurring bills, with charts and CSV export.</p>
-                <div class="proj-stack"><span>React</span><span>Vite</span><span>Recharts</span></div>
+                <p class="proj-desc proj-desc-repo">Aplikasi web pengelola keuangan pribadi, Mencatat pemasukan dan pengeluaran, atur anggaran, pantau tagihan rutin, dan capai target tabungan dalam satu dashboard.</p>
+                <div class="proj-tech"><span class="proj-logo" title="JavaScript" data-tech="JavaScript"><img src="img/javascript.svg" alt="JavaScript"></span><span class="proj-logo" title="CSS" data-tech="CSS"><img src="img/css.svg" alt="CSS"></span><span class="proj-logo" title="HTML" data-tech="HTML"><img src="img/html.svg" alt="HTML"></span><span class="proj-tech-sep" aria-hidden="true"></span><span class="proj-logo" title="React" data-tech="React"><img src="img/react.svg" alt="React"></span><span class="proj-logo" title="Vite" data-tech="Vite"><img src="img/vite.svg" alt="Vite"></span><span class="proj-logo proj-logo-text" data-tech="Recharts">Recharts</span><span class="proj-logo" title="GitHub Pages" data-tech="GitHub Pages"><img src="img/github.svg" alt="GitHub Pages" class="icon-invert"></span></div>
                 <div class="proj-links">
                   <a href="https://toharizalahmad.github.io/FinansSmart/" class="proj-link" target="_blank" rel="noopener noreferrer">
                     <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none"
@@ -7700,15 +7997,14 @@
                     </svg>
                     <span data-i18n="proj.source">Source Code</span>
                   </a>
-                  <span class="proj-logos"><span class="proj-logo" title="JavaScript"><img src="img/JvaScript.svg" alt="JavaScript"></span><span class="proj-logo" title="CSS"><img src="img/Css.svg" alt="CSS"></span><span class="proj-logo" title="HTML"><img src="img/Html.svg" alt="HTML"></span></span>
                 </div>
               </div>
             </div>
             <div class="proj-card">
               <div class="proj-body">
                 <div class="proj-title">Arsip Digital</div>
-                <p class="proj-desc" data-i18n="proj.d.arsip">School document archive: store, search, and manage letters, decrees, and staff and student records with role-based access. Each school runs its own separate installation.</p>
-                <div class="proj-stack"><span>Supabase</span><span>PostgreSQL</span></div>
+                <p class="proj-desc proj-desc-repo">Aplikasi web untuk menyimpan, mencari, dan menjaga dokumen sekolah di satu tempat: surat masuk dan keluar, SK, data kepegawaian dan kesiswaan, dokumen kurikulum, keuangan, dan lainnya.</p>
+                <div class="proj-tech"><span class="proj-logo" title="JavaScript" data-tech="JavaScript"><img src="img/javascript.svg" alt="JavaScript"></span><span class="proj-logo" title="PostgreSQL (PL/pgSQL)" data-tech="PostgreSQL"><img src="img/postgresql.svg" alt="PostgreSQL (PL/pgSQL)"></span><span class="proj-logo" title="HTML" data-tech="HTML"><img src="img/html.svg" alt="HTML"></span><span class="proj-logo" title="CSS" data-tech="CSS"><img src="img/css.svg" alt="CSS"></span><span class="proj-logo" title="TypeScript" data-tech="TypeScript"><img src="img/typescript.svg" alt="TypeScript"></span><span class="proj-logo" title="Python" data-tech="Python"><img src="img/python.svg" alt="Python"></span><span class="proj-tech-sep" aria-hidden="true"></span><span class="proj-logo" title="Supabase" data-tech="Supabase"><img src="img/supabase.svg" alt="Supabase"></span><span class="proj-logo" title="GitHub Pages" data-tech="GitHub Pages"><img src="img/github.svg" alt="GitHub Pages" class="icon-invert"></span></div>
                 <div class="proj-links">
                   <a href="https://toharizalahmad.github.io/arsip-digital/" class="proj-link" target="_blank" rel="noopener noreferrer">
                     <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none"
@@ -7727,15 +8023,14 @@
                     </svg>
                     <span data-i18n="proj.source">Source Code</span>
                   </a>
-                  <span class="proj-logos"><span class="proj-logo" title="JavaScript"><img src="img/JvaScript.svg" alt="JavaScript"></span><span class="proj-logo" title="HTML"><img src="img/Html.svg" alt="HTML"></span><span class="proj-logo" title="CSS"><img src="img/Css.svg" alt="CSS"></span></span>
                 </div>
               </div>
             </div>
             <div class="proj-card">
               <div class="proj-body">
                 <div class="proj-title">Absensi Digital</div>
-                <p class="proj-desc" data-i18n="proj.d.absensi">QR-code attendance system: teachers scan students&#x27; QR codes on their phones, while admins manage classes and schedules and export recaps to PDF or Excel.</p>
-                <div class="proj-stack"><span>React</span><span>Vite</span><span>Tailwind CSS</span><span>Node.js</span><span>Express</span><span>MySQL</span></div>
+                <p class="proj-desc proj-desc-repo">Sistem absensi digital berbasis web untuk mobile (guru) dan desktop (admin/dashboard).</p>
+                <div class="proj-tech"><span class="proj-logo" title="JavaScript" data-tech="JavaScript"><img src="img/javascript.svg" alt="JavaScript"></span><span class="proj-logo" title="HTML" data-tech="HTML"><img src="img/html.svg" alt="HTML"></span><span class="proj-logo" title="CSS" data-tech="CSS"><img src="img/css.svg" alt="CSS"></span><span class="proj-tech-sep" aria-hidden="true"></span><span class="proj-logo" title="React" data-tech="React"><img src="img/react.svg" alt="React"></span><span class="proj-logo" title="Vite" data-tech="Vite"><img src="img/vite.svg" alt="Vite"></span><span class="proj-logo" title="Tailwind CSS" data-tech="Tailwind CSS"><img src="img/tailwindcss.svg" alt="Tailwind CSS"></span><span class="proj-logo" title="Node.js" data-tech="Node.js"><img src="img/nodejs.svg" alt="Node.js"></span><span class="proj-logo" title="Express" data-tech="Express"><img src="img/express.svg" alt="Express" class="icon-invert"></span><span class="proj-logo" title="MySQL" data-tech="MySQL"><img src="img/mysql.svg" alt="MySQL"></span></div>
                 <div class="proj-links">
                   <a href="https://github.com/TohaRizalahmad/absensi.digital" class="proj-link" target="_blank" rel="noopener noreferrer">
                     <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24"
@@ -7745,7 +8040,6 @@
                     </svg>
                     <span data-i18n="proj.source">Source Code</span>
                   </a>
-                  <span class="proj-logos"><span class="proj-logo" title="JavaScript"><img src="img/JvaScript.svg" alt="JavaScript"></span></span>
                 </div>
               </div>
             </div>
@@ -7759,6 +8053,7 @@
                 <div class="proj-title">Bingkisan Kita</div>
                 <div class="proj-owner-row"><img class="proj-avatar" src="https://github.com/Bingkisan-Kita.png?size=48" alt="" width="22" height="22" loading="lazy"><span>Bingkisan-Kita</span><span aria-hidden="true">·</span><span data-i18n="proj.collaborator">Collaborator</span></div>
                 <p class="proj-desc" data-i18n="proj.d.bingkisan">Parcel and hamper catalog with a shopping cart, WhatsApp ordering with order numbers, pickup scheduling, and an admin page for products and orders.</p>
+                <div class="proj-tech"><span class="proj-logo" title="HTML" data-tech="HTML"><img src="img/html.svg" alt="HTML"></span><span class="proj-logo" title="CSS" data-tech="CSS"><img src="img/css.svg" alt="CSS"></span><span class="proj-logo" title="JavaScript" data-tech="JavaScript"><img src="img/javascript.svg" alt="JavaScript"></span><span class="proj-tech-sep" aria-hidden="true"></span><span class="proj-logo" title="Cloudflare" data-tech="Cloudflare"><img src="img/cloudflare.svg" alt="Cloudflare"></span><span class="proj-logo" title="GitHub Pages" data-tech="GitHub Pages"><img src="img/github.svg" alt="GitHub Pages" class="icon-invert"></span></div>
                 <div class="proj-links">
                   <a href="https://bingkisankita.store/" class="proj-link" target="_blank" rel="noopener noreferrer">
                     <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none"
@@ -7777,7 +8072,6 @@
                     </svg>
                     <span data-i18n="proj.source">Source Code</span>
                   </a>
-                  <span class="proj-logos"><span class="proj-logo" title="HTML"><img src="img/Html.svg" alt="HTML"></span><span class="proj-logo" title="CSS"><img src="img/Css.svg" alt="CSS"></span><span class="proj-logo" title="JavaScript"><img src="img/JvaScript.svg" alt="JavaScript"></span><span class="proj-logo" title="Cloudflare"><img src="img/CloudeFlare.svg" alt="Cloudflare"></span></span>
                 </div>
               </div>
             </div>
@@ -7787,6 +8081,7 @@
                 <div class="proj-title">SMP Al Falah Rumbia</div>
                 <div class="proj-owner-row"><img class="proj-avatar" src="https://github.com/SMP-AlfalahRumbia.png?size=48" alt="" width="22" height="22" loading="lazy"><span>SMP-AlfalahRumbia</span><span aria-hidden="true">·</span><span data-i18n="proj.collaborator">Collaborator</span></div>
                 <p class="proj-desc" data-i18n="proj.d.smp">Official website of SMP Al Falah Rumbia: vision and mission, flagship programs, extracurriculars, facilities, gallery, and new student admission info.</p>
+                <div class="proj-tech"><span class="proj-logo" title="HTML" data-tech="HTML"><img src="img/html.svg" alt="HTML"></span><span class="proj-logo" title="CSS" data-tech="CSS"><img src="img/css.svg" alt="CSS"></span><span class="proj-logo" title="JavaScript" data-tech="JavaScript"><img src="img/javascript.svg" alt="JavaScript"></span><span class="proj-tech-sep" aria-hidden="true"></span><span class="proj-logo" title="GitHub Pages" data-tech="GitHub Pages"><img src="img/github.svg" alt="GitHub Pages" class="icon-invert"></span></div>
                 <div class="proj-links">
                   <a href="https://smp-alfalahrumbia.github.io/smp.alfalah/" class="proj-link" target="_blank" rel="noopener noreferrer">
                     <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none"
@@ -7805,7 +8100,6 @@
                     </svg>
                     <span data-i18n="proj.source">Source Code</span>
                   </a>
-                  <span class="proj-logos"><span class="proj-logo" title="HTML"><img src="img/Html.svg" alt="HTML"></span><span class="proj-logo" title="CSS"><img src="img/Css.svg" alt="CSS"></span><span class="proj-logo" title="JavaScript"><img src="img/JvaScript.svg" alt="JavaScript"></span><span class="proj-logo" title="Cloudflare"><img src="img/CloudeFlare.svg" alt="Cloudflare"></span></span>
                 </div>
               </div>
             </div>
@@ -7815,6 +8109,7 @@
                 <div class="proj-title">SMK Al Falah Rumbia</div>
                 <div class="proj-owner-row"><img class="proj-avatar" src="https://github.com/AlfalahRumbia.png?size=48" alt="" width="22" height="22" loading="lazy"><span>AlfalahRumbia</span><span aria-hidden="true">·</span><span data-i18n="proj.collaborator">Collaborator</span></div>
                 <p class="proj-desc" data-i18n="proj.d.smk">Official website of SMK Al Falah Rumbia: vocational programs, extracurriculars, facilities, gallery, and 2026/2027 admission info.</p>
+                <div class="proj-tech"><span class="proj-logo" title="HTML" data-tech="HTML"><img src="img/html.svg" alt="HTML"></span><span class="proj-logo" title="CSS" data-tech="CSS"><img src="img/css.svg" alt="CSS"></span><span class="proj-logo" title="JavaScript" data-tech="JavaScript"><img src="img/javascript.svg" alt="JavaScript"></span><span class="proj-tech-sep" aria-hidden="true"></span><span class="proj-logo" title="GitHub Pages" data-tech="GitHub Pages"><img src="img/github.svg" alt="GitHub Pages" class="icon-invert"></span></div>
                 <div class="proj-links">
                   <a href="https://alfalahrumbia.github.io/smk.alfalah/" class="proj-link" target="_blank" rel="noopener noreferrer">
                     <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none"
@@ -7833,7 +8128,6 @@
                     </svg>
                     <span data-i18n="proj.source">Source Code</span>
                   </a>
-                  <span class="proj-logos"><span class="proj-logo" title="HTML"><img src="img/Html.svg" alt="HTML"></span><span class="proj-logo" title="CSS"><img src="img/Css.svg" alt="CSS"></span><span class="proj-logo" title="JavaScript"><img src="img/JvaScript.svg" alt="JavaScript"></span><span class="proj-logo" title="Cloudflare"><img src="img/CloudeFlare.svg" alt="Cloudflare"></span></span>
                 </div>
               </div>
             </div>
@@ -7843,6 +8137,7 @@
                 <div class="proj-title">Pondok Pesantren Al Falah Rumbia</div>
                 <div class="proj-owner-row"><img class="proj-avatar" src="https://github.com/AlfalahRumbia.png?size=48" alt="" width="22" height="22" loading="lazy"><span>AlfalahRumbia</span><span aria-hidden="true">·</span><span data-i18n="proj.collaborator">Collaborator</span></div>
                 <p class="proj-desc" data-i18n="proj.d.alfalah">Official website of Pondok Pesantren Al Falah Rumbia: education programs, daily activities, facilities, and online registration and fee pages connected to Google Forms and Sheets.</p>
+                <div class="proj-tech"><span class="proj-logo" title="HTML" data-tech="HTML"><img src="img/html.svg" alt="HTML"></span><span class="proj-logo" title="CSS" data-tech="CSS"><img src="img/css.svg" alt="CSS"></span><span class="proj-logo" title="JavaScript" data-tech="JavaScript"><img src="img/javascript.svg" alt="JavaScript"></span><span class="proj-tech-sep" aria-hidden="true"></span><span class="proj-logo" title="Cloudflare" data-tech="Cloudflare"><img src="img/cloudflare.svg" alt="Cloudflare"></span></div>
                 <div class="proj-links">
                   <a href="https://www.alfalahrumbia.com/" class="proj-link" target="_blank" rel="noopener noreferrer">
                     <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none"
@@ -7861,7 +8156,6 @@
                     </svg>
                     <span data-i18n="proj.source">Source Code</span>
                   </a>
-                  <span class="proj-logos"><span class="proj-logo" title="HTML"><img src="img/Html.svg" alt="HTML"></span><span class="proj-logo" title="CSS"><img src="img/Css.svg" alt="CSS"></span><span class="proj-logo" title="JavaScript"><img src="img/JvaScript.svg" alt="JavaScript"></span><span class="proj-logo" title="Cloudflare"><img src="img/CloudeFlare.svg" alt="Cloudflare"></span><span class="proj-logo" title="Google Sheets"><img src="img/GoogleSheets.svg" alt="Google Sheets"></span><span class="proj-logo" title="Google Forms"><img src="img/GoogleForms.svg" alt="Google Forms"></span></span>
                 </div>
               </div>
             </div>
@@ -8112,15 +8406,27 @@
         'proj.collaborator': 'Kolaborator',
         'proj.design': 'Karya Desain Grafis',
         'proj.banner': 'Karya Banner',
-        'proj.d.my': 'Website portofolio pribadi berisi profil, sertifikat, dashboard GitHub yang diperbarui otomatis, dan proyek, dalam bahasa Inggris dan Indonesia dengan tema gelap dan terang.',
-        'proj.d.linktree': 'Halaman tautan pribadi (alternatif Linktree) yang mengumpulkan media sosial, kontak, toko, dan ID game, lengkap dengan tombol salin sekali klik.',
-        'proj.d.finans': 'Aplikasi pengelola keuangan pribadi: catat pemasukan dan pengeluaran di banyak akun, atur anggaran bulanan, target tabungan, dan tagihan rutin, lengkap dengan grafik dan ekspor CSV.',
-        'proj.d.arsip': 'Arsip dokumen sekolah: simpan, cari, dan kelola surat, SK, serta data kepegawaian dan kesiswaan dengan hak akses per peran. Setiap sekolah memakai instalasinya sendiri.',
-        'proj.d.absensi': 'Sistem absensi berbasis QR code: guru memindai QR murid lewat HP, admin mengelola kelas dan jadwal serta mengekspor rekap ke PDF atau Excel.',
         'proj.d.bingkisan': 'Katalog parcel dan hampers dengan keranjang belanja, pemesanan via WhatsApp bernomor pesanan, jadwal ambil di tempat, dan halaman admin untuk produk dan pesanan.',
         'proj.d.smp': 'Website resmi SMP Al Falah Rumbia: visi dan misi, program unggulan, ekstrakurikuler, fasilitas, galeri, dan informasi PPDB.',
         'proj.d.smk': 'Website resmi SMK Al Falah Rumbia: program keahlian, ekstrakurikuler, fasilitas, galeri, dan informasi PPDB 2026/2027.',
-        'proj.d.alfalah': 'Website resmi Pondok Pesantren Al Falah Rumbia: program pendidikan, kegiatan harian, fasilitas, serta pendaftaran online dan halaman administrasi yang terhubung ke Google Forms dan Sheets.'
+        'proj.d.alfalah': 'Website resmi Pondok Pesantren Al Falah Rumbia: program pendidikan, kegiatan harian, fasilitas, serta pendaftaran online dan halaman administrasi yang terhubung ke Google Forms dan Sheets.',
+        'tools.xp': 'Bidang Pengalaman',
+        'tools.xp1': 'Pengembangan Web',
+        'tools.xp2': 'Administrasi Data',
+        'tools.xp3': 'Manajemen Dokumen',
+        'tools.xp4': 'Desain Grafis',
+        'tools.xp5': 'Dukungan Teknis',
+        'tools.xp6': 'Pengelolaan Media Digital',
+        'tools.office': 'Aplikasi Perkantoran',
+        'tools.lang': 'Bahasa yang Pernah Digunakan',
+        'tools.fw': 'Framework &amp; Library',
+        'tools.backend': 'Backend &amp; Database',
+        'tools.dev': 'Alat Pengembangan',
+        'tools.host': 'Hosting &amp; Deploy',
+        'tools.design': 'Desain Grafis',
+        'tools.3d': 'Desain 3D',
+        'tools.video': 'Edit Video',
+        'tools.ai': 'Asisten AI'
       }
     };
     var UI = {
@@ -8138,6 +8444,7 @@
         'gh.collabEmpty': 'No public collaboration repositories yet.',
         'proj.more': 'Read More', 'proj.less': 'Show Less', 'proj.readmeLoading': 'Loading README...',
         'proj.readmeOpen': 'Open on GitHub',
+        'tools.usedIn': 'Used in', 'tools.usedAria': 'used in {n} projects', 'tools.usedAria1': 'used in 1 project',
         },
       id: { careerShow: 'Lihat Detail Pekerjaan', careerHide: 'Sembunyikan Detail Pekerjaan', eduShow: 'Lihat Pendidikan Sebelumnya', eduHide: 'Sembunyikan', certShow: 'Tampilkan Sertifikat', certHide: 'Sembunyikan Sertifikat',
         'gh.perday': '/hari', 'gh.day': 'hari', 'gh.days': 'hari',
@@ -8153,6 +8460,7 @@
         'gh.collabEmpty': 'Belum ada repositori kolaborasi publik.',
         'proj.more': 'Lihat Selengkapnya', 'proj.less': 'Sembunyikan', 'proj.readmeLoading': 'Memuat README...',
         'proj.readmeOpen': 'Buka di GitHub',
+        'tools.usedIn': 'Dipakai di', 'tools.usedAria': 'dipakai di {n} proyek', 'tools.usedAria1': 'dipakai di 1 proyek',
         }
     };
     var LANG = 'en';
@@ -8182,6 +8490,7 @@
       });
       try { localStorage.setItem('lang', lang); } catch (e) { }
       if (window.__ghRedraw) window.__ghRedraw();
+      if (window.__toolsRedraw) window.__toolsRedraw();
     }
     document.querySelectorAll('.seg-btn[data-lang]').forEach(function (b) {
       b.addEventListener('click', function () { setLang(b.dataset.lang); });
@@ -8204,6 +8513,131 @@
     var savedLang = 'en';
     try { savedLang = localStorage.getItem('lang') || 'en'; } catch (e) { }
     setLang(savedLang);
+  </script>
+
+  <script>
+    // Tools: angka kecil di pojok kartu alat = jumlah proyek yang memakainya.
+    // Data diambil dari kartu di bagian Projects (logo bahasa & label teknologi), jadi otomatis
+    // ikut bertambah saat proyek baru muncul. Arahkan kursor / ketuk kartu untuk melihat daftarnya.
+    (function () {
+      const tip = document.createElement('div');
+      tip.className = 'tool-tip';
+      tip.id = 'tool-tip';
+      tip.setAttribute('role', 'tooltip');
+      document.body.appendChild(tip);
+      let current = null;
+
+      function norm(s) { return String(s || '').trim().toLowerCase(); }
+
+      function usage() {
+        const map = {};
+        document.querySelectorAll('#projects .proj-card').forEach(function (card) {
+          const t = card.querySelector('.proj-title');
+          if (!t) return;
+          const title = (t.querySelector('.proj-name') || t).textContent.trim();
+          const names = [];
+          card.querySelectorAll('.proj-logo').forEach(function (l) { names.push(l.dataset.tech || l.getAttribute('title')); });
+          card.querySelectorAll('.proj-stack > *').forEach(function (c) { names.push(c.textContent); });
+          names.forEach(function (n) {
+            const k = norm(n);
+            if (!k) return;
+            (map[k] = map[k] || []);
+            if (map[k].indexOf(title) === -1) map[k].push(title);
+          });
+        });
+        return map;
+      }
+
+      function hide() {
+        tip.classList.remove('show');
+        if (current) current.removeAttribute('aria-describedby');
+        current = null;
+      }
+
+      function show(pill) {
+        const list = JSON.parse(pill.dataset.used || '[]');
+        if (!list.length) return;
+        tip.innerHTML = '<b></b><span></span>';
+        tip.querySelector('b').textContent = T('tools.usedIn');
+        tip.querySelector('span').textContent = list.join(', ');
+        tip.classList.add('show');
+        const r = pill.getBoundingClientRect();
+        const w = tip.offsetWidth, h = tip.offsetHeight;
+        let x = r.left + r.width / 2 - w / 2;
+        x = Math.max(8, Math.min(x, window.innerWidth - w - 8));
+        let y = r.top - h - 8;
+        if (y < 8) y = r.bottom + 8;
+        tip.style.left = x + 'px';
+        tip.style.top = y + 'px';
+        current = pill;
+        pill.setAttribute('aria-describedby', 'tool-tip');
+      }
+
+      function render() {
+        const map = usage();
+        document.querySelectorAll('#toolslist .tool-pill').forEach(function (pill) {
+          const nameEl = pill.querySelector('.t-name');
+          const list = map[norm(nameEl.textContent)] || [];
+          let badge = pill.querySelector('.t-used');
+          if (!list.length) {
+            if (badge) badge.remove();
+            delete pill.dataset.used;
+            pill.removeAttribute('tabindex');
+            pill.removeAttribute('aria-label');
+            return;
+          }
+          if (!badge) {
+            badge = document.createElement('span');
+            badge.className = 't-used';
+            badge.setAttribute('aria-hidden', 'true');
+            pill.appendChild(badge);
+          }
+          badge.textContent = list.length;
+          pill.dataset.used = JSON.stringify(list);
+          pill.tabIndex = 0;
+          pill.setAttribute('aria-label', nameEl.textContent + ', ' +
+            (list.length === 1 ? T('tools.usedAria1') : T('tools.usedAria').replace('{n}', list.length)) +
+            ': ' + list.join(', '));
+        });
+        if (current) show(current);
+      }
+
+      const root = document.getElementById('toolslist');
+      if (!root) return;
+      const hoverable = window.matchMedia('(hover: hover) and (pointer: fine)');
+      root.addEventListener('mouseover', function (e) {
+        if (!hoverable.matches) return;
+        const p = e.target.closest('.tool-pill[data-used]');
+        if (p && p !== current) show(p);
+      });
+      root.addEventListener('mouseout', function (e) {
+        if (!hoverable.matches || !current) return;
+        if (!e.relatedTarget || !current.contains(e.relatedTarget)) hide();
+      });
+      root.addEventListener('focusin', function (e) {
+        const p = e.target.closest('.tool-pill[data-used]');
+        if (p) show(p);
+      });
+      root.addEventListener('focusout', hide);
+      document.addEventListener('click', function (e) {
+        const p = e.target.closest('#toolslist .tool-pill[data-used]');
+        if (p && p !== current) show(p); else hide();
+      });
+      window.addEventListener('scroll', hide, { passive: true });
+      window.addEventListener('resize', hide);
+
+      window.__toolsRedraw = render;
+      render();
+      // kartu proyek otomatis (topik "portfolio") muncul belakangan, jadi hitung ulang saat isinya berubah
+      const projects = document.getElementById('projects');
+      if (projects) {
+        let timer = 0;
+        new MutationObserver(function () {
+          clearTimeout(timer);
+          timer = setTimeout(render, 300);
+        }).observe(projects, { childList: true, subtree: true });
+      }
+    })();
   </script>
 
   <script>
@@ -8240,7 +8674,7 @@
       document.documentElement.style.setProperty('--prof-zoom', pz);
       var blocks = [];
       document.querySelectorAll('#projects .card').forEach(function (c) { blocks.push(c); });
-      document.querySelectorAll('#tools .card').forEach(function (c) { if (c.querySelector('.tools-grid')) blocks.push(c); });
+      document.querySelectorAll('#tools .card').forEach(function (c) { if (c.querySelector('.tools-grid, .xp-list')) blocks.push(c); });
       document.querySelectorAll('#dashboard .card').forEach(function (c) { blocks.push(c); });
       document.querySelectorAll('#profile .about-2 .card').forEach(function (c) { blocks.push(c); });
       blocks.forEach(function (el) {
@@ -8605,9 +9039,30 @@
         'PHP': '#4F5D95', 'Vue': '#41b883', 'C': '#555555',
         'C++': '#f34b7d', 'C#': '#178600', 'Go': '#00ADD8',
         'Rust': '#dea584', 'Kotlin': '#A97BFF', 'Swift': '#F05138',
-        'Shell': '#89e051', 'Dockerfile': '#384d54', 'SCSS': '#c6538c',
+        'Shell': '#89e051', 'Dockerfile': '#384d54', 'SCSS': '#c6538c', 'PL/pgSQL': '#336790', 'PLpgSQL': '#336790',
         'default': '#8b949e'
       };
+      // Logo kecil bahasa pemrograman (dashboard & kartu proyek). Bahasa tanpa logo tetap memakai titik warna.
+      const LANG_LOGOS = {
+        'HTML': 'img/html.svg', 'CSS': 'img/css.svg', 'JavaScript': 'img/javascript.svg',
+        'TypeScript': 'img/typescript.svg', 'Python': 'img/python.svg',
+        'PL/pgSQL': 'img/postgresql.svg', 'PLpgSQL': 'img/postgresql.svg'
+      };
+      function langMark(name, color) {
+        const src = LANG_LOGOS[name];
+        if (src) {
+          const img = document.createElement('img');
+          img.className = 'lang-ico';
+          img.src = src;
+          img.alt = '';
+          img.setAttribute('aria-hidden', 'true');
+          return img;
+        }
+        const dot = document.createElement('span');
+        dot.className = 'lang-dot';
+        dot.style.background = color;
+        return dot;
+      }
       const WEEKS = 53, ROWS = 7;
       const LONG_TTL = 6 * 3600000;
       const $ = function (id) { return document.getElementById(id); };
@@ -8929,7 +9384,7 @@
           track.appendChild(seg);
 
           const item = document.createElement('div'); item.className = 'lang-item';
-          const dot = document.createElement('span'); dot.className = 'lang-dot'; dot.style.background = l.color;
+          const dot = langMark(l.name, l.color);
           const name = document.createElement('span'); name.className = 'lang-name'; name.textContent = l.name;
           const pct = document.createElement('span'); pct.className = 'lang-pct';
           pct.textContent = l.pct.toLocaleString(locale(), { maximumFractionDigits: 1 }) + '%';
@@ -8989,8 +9444,7 @@
           const lw = document.createElement('div'); lw.className = 'gh-repo-langs';
           langs.forEach(function (l) {
             const item = document.createElement('span'); item.className = 'gh-repo-lang';
-            const dot = document.createElement('span'); dot.className = 'lang-dot';
-            dot.style.background = LANG_COLORS[l.name] || LANG_COLORS['default'];
+            const dot = langMark(l.name, LANG_COLORS[l.name] || LANG_COLORS['default']);
             const nm = document.createElement('span'); nm.textContent = l.name;
             item.append(dot, nm);
             if (l.pct !== null) {
@@ -9235,13 +9689,35 @@
         vue: 'Vue', vuejs: 'Vue', firebase: 'Firebase', php: 'PHP', laravel: 'Laravel', python: 'Python',
         typescript: 'TypeScript', javascript: 'JavaScript', html: 'HTML', css: 'CSS', recharts: 'Recharts',
         bootstrap: 'Bootstrap', cloudflare: 'Cloudflare', 'google-apps-script': 'Google Apps Script',
-        'google-sheets': 'Google Sheets', 'google-forms': 'Google Forms', pwa: 'PWA'
+        'google-sheets': 'Google Sheets', 'google-forms': 'Google Forms', 'github-pages': 'GitHub Pages', pwa: 'PWA'
       };
-      const TECH_LOGOS = {
-        'HTML': 'img/Html.svg', 'CSS': 'img/Css.svg', 'JavaScript': 'img/JvaScript.svg', 'Python': 'img/Python.svg',
-        'Cloudflare': 'img/CloudeFlare.svg', 'Google Apps Script': 'img/GoogleAppsScript.svg',
-        'Google Sheets': 'img/GoogleSheets.svg', 'Google Forms': 'img/GoogleForms.svg'
-      };
+      // Logo teknologi di kartu proyek (bahasa + framework / database / hosting).
+      const TECH_LOGOS = Object.assign({}, LANG_LOGOS, {
+        'React': 'img/react.svg', 'Vite': 'img/vite.svg', 'Tailwind CSS': 'img/tailwindcss.svg',
+        'Node.js': 'img/nodejs.svg', 'Express': 'img/express.svg', 'MySQL': 'img/mysql.svg',
+        'PostgreSQL': 'img/postgresql.svg', 'Supabase': 'img/supabase.svg', 'Laravel': 'img/laravel.svg',
+        'Cloudflare': 'img/cloudflare.svg', 'GitHub Pages': 'img/github.svg',
+        'Google Apps Script': 'img/google-apps-script.svg', 'Google Sheets': 'img/google-sheets.svg',
+        'Google Forms': 'img/google-forms.svg'
+      });
+      const DARK_LOGOS = { 'Express': 1, 'GitHub Pages': 1 };
+      function techItem(name) {
+        const s = document.createElement('span');
+        s.className = 'proj-logo';
+        s.dataset.tech = name;
+        if (TECH_LOGOS[name]) {
+          s.title = name;
+          const img = document.createElement('img');
+          img.src = TECH_LOGOS[name];
+          img.alt = name;
+          if (DARK_LOGOS[name]) img.className = 'icon-invert';
+          s.appendChild(img);
+        } else {
+          s.classList.add('proj-logo-text');
+          s.textContent = name;
+        }
+        return s;
+      }
       function prettyName(name) {
         if (!/[-_.]/.test(name)) return name;
         return name.split(/[-_.]+/).filter(Boolean).map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1); }).join(' ');
@@ -9295,7 +9771,7 @@
             body.append(title, desc);
 
             // Teknologi: bahasa repo (urut terbanyak) lalu topics lain.
-            const techs = [];
+            const techs = [], tools = [];
             const langMap = S.repoLangs[r.full_name];
             if (langMap) {
               const total = Object.keys(langMap).reduce(function (s, k) { return s + langMap[k]; }, 0);
@@ -9308,14 +9784,18 @@
             (r.topics || []).forEach(function (t) {
               if (t === 'portfolio') return;
               const n = topicName(t);
-              if (techs.indexOf(n) === -1) techs.push(n);
+              if (techs.indexOf(n) === -1 && tools.indexOf(n) === -1) tools.push(n);
             });
-            const chips = techs.filter(function (t) { return !TECH_LOGOS[t]; });
-            const logos = techs.filter(function (t) { return TECH_LOGOS[t]; });
-            if (chips.length) {
-              const st = document.createElement('div'); st.className = 'proj-stack';
-              chips.forEach(function (c) { const s = document.createElement('span'); s.textContent = c; st.appendChild(s); });
-              body.appendChild(st);
+            if (r.has_pages && tools.indexOf('GitHub Pages') === -1) tools.push('GitHub Pages');
+            if (techs.length || tools.length) {
+              const row = document.createElement('div'); row.className = 'proj-tech';
+              techs.forEach(function (t) { row.appendChild(techItem(t)); });
+              if (techs.length && tools.length) {
+                const sep = document.createElement('span'); sep.className = 'proj-tech-sep'; sep.setAttribute('aria-hidden', 'true');
+                row.appendChild(sep);
+              }
+              tools.forEach(function (t) { row.appendChild(techItem(t)); });
+              body.appendChild(row);
             }
 
             const links = document.createElement('div'); links.className = 'proj-links';
@@ -9323,16 +9803,6 @@
             if (!preview && r.has_pages) preview = 'https://' + r.owner.login.toLowerCase() + '.github.io/' + r.name + '/';
             if (preview) links.appendChild(projLink(preview, previewSvg, 'proj.preview'));
             links.appendChild(projLink(r.html_url, ghSvg, 'proj.source'));
-            if (logos.length) {
-              const lg = document.createElement('span'); lg.className = 'proj-logos';
-              logos.forEach(function (l) {
-                const s = document.createElement('span'); s.className = 'proj-logo'; s.title = l;
-                const img = document.createElement('img'); img.src = TECH_LOGOS[l]; img.alt = l;
-                s.appendChild(img);
-                lg.appendChild(s);
-              });
-              links.appendChild(lg);
-            }
             body.appendChild(links);
             card.appendChild(body);
             grid.appendChild(card);
@@ -9393,7 +9863,23 @@
         return m ? m[1] : null;
       }
 
+      function syncRepoDescriptions() {
+        if (!S.repos) return;
+        const byName = {};
+        S.repos.forEach(function (r) { byName[r.full_name.toLowerCase()] = r; });
+        document.querySelectorAll('#projects .proj-coding .proj-card').forEach(function (card) {
+          const full = cardRepo(card);
+          const r = full && byName[full.toLowerCase()];
+          const desc = card.querySelector('.proj-desc');
+          if (!r || !r.description || !desc) return;
+          desc.classList.add('proj-desc-repo');
+          desc.removeAttribute('data-i18n');
+          if (desc.textContent !== r.description) desc.textContent = r.description;
+        });
+      }
+
       function enhanceReadmes() {
+        syncRepoDescriptions();
         document.querySelectorAll('#projects .proj-card').forEach(function (card) {
           if (card.dataset.readme) return;
           const full = cardRepo(card);
@@ -9405,7 +9891,7 @@
             if (!md || (!excerpt && md.replace(/^\s*#.*$/gm, '').trim().length < 40)) { card.dataset.readme = 'none'; return; }
             card.dataset.readme = 'ok';
             const desc = card.querySelector('.proj-desc');
-            if (excerpt && desc) {
+            if (excerpt && desc && !desc.classList.contains('proj-desc-repo')) {
               desc.removeAttribute('data-i18n'); // README hanya satu bahasa, jadi tidak ikut diganti saat ganti bahasa
               desc.textContent = excerpt;
               desc.classList.add('from-readme');
