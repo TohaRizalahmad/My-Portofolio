@@ -4726,6 +4726,282 @@
       padding: 1px 6px;
     }
 
+    /* Deskripsi dari README: dibatasi 4 baris, versi lengkap lewat tombol README */
+    .proj-grid.collab .proj-desc.from-readme {
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .proj-links {
+      flex-wrap: wrap;
+      row-gap: 6px;
+    }
+
+    /* Tombol buka-tutup README di bawah kartu (sama seperti "View Job Details") */
+    .proj-toggle {
+      width: 100%;
+      margin-top: auto;
+      background: none;
+      border: none;
+      border-top: 1px solid var(--border);
+      color: var(--muted2);
+      font-size: 10px;
+      font-family: var(--font-m);
+      font-weight: 500;
+      cursor: pointer;
+      padding: 9px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: color .2s, background .2s;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .proj-toggle:hover {
+        color: var(--blue-bright);
+        background: var(--blue-glow);
+      }
+    }
+
+    .proj-card.readme-open .proj-toggle {
+      color: var(--blue-bright);
+    }
+
+    .proj-toggle svg {
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+      transition: transform .25s;
+    }
+
+    .proj-card.readme-open .proj-toggle svg {
+      transform: rotate(180deg);
+    }
+
+    /* Kartu yang punya tombol: isi kartu tidak mendorong tombol, tombol selalu di dasar kartu */
+    .proj-card[data-readme="ok"] .proj-body {
+      flex: 0 1 auto;
+    }
+
+    .proj-card[data-readme="ok"] .proj-links {
+      margin-top: 0;
+    }
+
+    .proj-card[data-readme="ok"] .proj-body {
+      padding-bottom: 16px;
+    }
+
+    .proj-readme {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows .35s ease;
+    }
+
+    .proj-card.readme-open .proj-readme {
+      grid-template-rows: 1fr;
+      border-top: 1px solid var(--border);
+    }
+
+    .proj-readme-clip {
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .proj-readme-inner {
+      max-height: 520px;
+      overflow-y: auto;
+      padding: 4px 20px 16px;
+      overscroll-behavior: contain;
+    }
+
+    .proj-readme .readme-body {
+      padding: 12px 0 4px;
+      font-size: 13px;
+    }
+
+    .proj-readme .readme-gh {
+      display: inline-block;
+      margin-top: 6px;
+    }
+
+    /* Saat salah satu kartu dibuka, kartu di sebelahnya tidak ikut memanjang */
+    .proj-grid.collab.has-open {
+      align-items: flex-start;
+    }
+
+    /* Saat terbuka, paragraf ringkasan disembunyikan karena sudah ada di README */
+    .proj-card.readme-open .proj-desc.from-readme {
+      display: none;
+    }
+
+    .readme-gh {
+      font-family: var(--font-m);
+      font-size: 11px;
+      color: var(--muted);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .readme-gh:hover {
+      color: var(--text);
+    }
+
+    .readme-body {
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+
+    .readme-body h1,
+    .readme-body h2,
+    .readme-body h3,
+    .readme-body h4 {
+      color: var(--text);
+      line-height: 1.3;
+      margin: 1.4em 0 .6em;
+    }
+
+    .readme-body h1 {
+      font-size: 1.6em;
+      margin-top: 0;
+    }
+
+    .readme-body h2 {
+      font-size: 1.3em;
+      padding-bottom: .3em;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .readme-body h3 {
+      font-size: 1.1em;
+    }
+
+    .readme-body p,
+    .readme-body ul,
+    .readme-body ol,
+    .readme-body table,
+    .readme-body pre,
+    .readme-body blockquote {
+      margin: 0 0 1em;
+    }
+
+    .readme-body ul,
+    .readme-body ol {
+      padding-left: 1.4em;
+    }
+
+    .readme-body a {
+      color: var(--blue-bright);
+    }
+
+    .readme-body strong {
+      color: var(--text);
+    }
+
+    .readme-body img {
+      max-width: 100%;
+      height: auto;
+      vertical-align: middle;
+    }
+
+    .readme-body code {
+      font-family: var(--font-m);
+      font-size: .88em;
+      background: var(--blue-dim);
+      padding: .15em .4em;
+      border-radius: 5px;
+    }
+
+    .readme-body pre {
+      background: var(--blue-glow);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      overflow-x: auto;
+    }
+
+    .readme-body pre code {
+      background: none;
+      padding: 0;
+    }
+
+    .readme-body table {
+      display: block;
+      overflow-x: auto;
+      border-collapse: collapse;
+    }
+
+    .readme-body th,
+    .readme-body td {
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      text-align: left;
+    }
+
+    .readme-body blockquote {
+      border-left: 3px solid var(--border-lit);
+      padding-left: 12px;
+    }
+
+    .readme-body hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 1.5em 0;
+    }
+
+    .readme-body .anchor,
+    .readme-body .octicon {
+      display: none;
+    }
+
+    .readme-note {
+      font-size: 12px;
+      color: var(--muted2);
+    }
+
+    .readme-raw {
+      white-space: pre-wrap;
+      font-family: var(--font-m);
+      font-size: 12px;
+    }
+
+    /* ======= Coding Projects & Collaborations di HP (kartu diperkecil, 2 kartu per baris):
+       tombol buka-tutup & isi README dibuat lebih besar agar tetap terbaca setelah diperkecil ======= */
+    .proj-grid.fit-m .proj-toggle {
+      font-size: .9rem;
+      padding: 14px 18px;
+    }
+
+    .proj-grid.fit-m .proj-toggle svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .proj-grid.fit-m .proj-readme-inner {
+      max-height: 1000px;
+      padding: 6px 18px 18px;
+    }
+
+    .proj-grid.fit-m .proj-readme .readme-body {
+      font-size: 1.35rem;
+      line-height: 1.6;
+    }
+
+    .proj-grid.fit-m .proj-readme .readme-gh {
+      font-size: 1rem;
+    }
+
+    /* Kartu yang dibuka memakai lebar penuh agar README lebih mudah dibaca */
+    .proj-grid.collab.fit-m:not(.collab-wide) .proj-card.readme-open {
+      flex-basis: 100%;
+    }
+
     .proj-grid.fit-m .proj-owner-row {
       margin-bottom: 2px;
     }
@@ -7851,7 +8127,10 @@
         'gh.diffLbl': 'lines changed', 'gh.commit1': '1 commit', 'gh.commitN': '{n} commits', 'gh.diffPeriod': 'last 12 months',
         'gh.diffLoading': 'Counting lines of code...', 'gh.diffErr': 'Line statistics aren’t available yet. Please try again later.',
         'gh.diffTip': '{a} lines added, {d} lines deleted',
-        'gh.collabEmpty': 'No public collaboration repositories yet.' },
+        'gh.collabEmpty': 'No public collaboration repositories yet.',
+        'proj.more': 'Read More', 'proj.less': 'Show Less', 'proj.readmeLoading': 'Loading README...',
+        'proj.readmeOpen': 'Open on GitHub', 'proj.readmeRaw': 'Couldn’t load the formatted README right now, so the plain text is shown instead.',
+        },
       id: { careerShow: 'Lihat Detail Pekerjaan', careerHide: 'Sembunyikan Detail Pekerjaan', eduShow: 'Lihat Pendidikan Sebelumnya', eduHide: 'Sembunyikan', certShow: 'Tampilkan Sertifikat', certHide: 'Sembunyikan Sertifikat',
         'gh.perday': '/hari', 'gh.day': 'hari', 'gh.days': 'hari',
         'gh.tip0': 'Tidak ada kontribusi pada {d}', 'gh.tip1': '1 kontribusi pada {d}', 'gh.tipN': '{n} kontribusi pada {d}',
@@ -7863,7 +8142,10 @@
         'gh.diffLbl': 'baris diubah', 'gh.commit1': '1 commit', 'gh.commitN': '{n} commit', 'gh.diffPeriod': '12 bulan terakhir',
         'gh.diffLoading': 'Menghitung baris kode...', 'gh.diffErr': 'Statistik baris kode belum tersedia. Coba lagi nanti.',
         'gh.diffTip': '{a} baris ditambahkan, {d} baris dihapus',
-        'gh.collabEmpty': 'Belum ada repositori kolaborasi publik.' }
+        'gh.collabEmpty': 'Belum ada repositori kolaborasi publik.',
+        'proj.more': 'Lihat Selengkapnya', 'proj.less': 'Sembunyikan', 'proj.readmeLoading': 'Memuat README...',
+        'proj.readmeOpen': 'Buka di GitHub', 'proj.readmeRaw': 'README berformat belum bisa dimuat, jadi ditampilkan dalam bentuk teks biasa.',
+        }
     };
     var LANG = 'en';
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
@@ -8750,6 +9032,7 @@
           .forEach(function (r) { list.appendChild(repoCard(r, false)); });
         el.innerHTML = '';
         el.appendChild(list);
+        renderAutoProjects(); // data repo yang sama dipakai untuk kartu Coding Projects otomatis
       }
 
       function renderCollab() {
@@ -8932,6 +9215,306 @@
         return [add, del, bar];
       }
 
+      // ---------- Coding Projects otomatis ----------
+      // Repo publik milik sendiri yang diberi topic "portfolio" di GitHub dan belum punya
+      // kartu manual akan ditambahkan otomatis ke Coding Projects.
+      // Deskripsi = "About > Description", Pratinjau = "About > Website" (atau GitHub Pages),
+      // teknologi = bahasa repo + topics lain (mis. react, supabase, mysql).
+      const TOPIC_NAMES = {
+        react: 'React', vite: 'Vite', supabase: 'Supabase', postgresql: 'PostgreSQL', postgres: 'PostgreSQL',
+        mysql: 'MySQL', nodejs: 'Node.js', 'node-js': 'Node.js', node: 'Node.js', express: 'Express',
+        expressjs: 'Express', tailwindcss: 'Tailwind CSS', tailwind: 'Tailwind CSS', nextjs: 'Next.js',
+        vue: 'Vue', vuejs: 'Vue', firebase: 'Firebase', php: 'PHP', laravel: 'Laravel', python: 'Python',
+        typescript: 'TypeScript', javascript: 'JavaScript', html: 'HTML', css: 'CSS', recharts: 'Recharts',
+        bootstrap: 'Bootstrap', cloudflare: 'Cloudflare', 'google-apps-script': 'Google Apps Script',
+        'google-sheets': 'Google Sheets', 'google-forms': 'Google Forms', pwa: 'PWA'
+      };
+      const TECH_LOGOS = {
+        'HTML': 'img/Html.svg', 'CSS': 'img/Css.svg', 'JavaScript': 'img/JvaScript.svg', 'Python': 'img/Python.svg',
+        'Cloudflare': 'img/CloudeFlare.svg', 'Google Apps Script': 'img/GoogleAppsScript.svg',
+        'Google Sheets': 'img/GoogleSheets.svg', 'Google Forms': 'img/GoogleForms.svg'
+      };
+      function prettyName(name) {
+        if (!/[-_.]/.test(name)) return name;
+        return name.split(/[-_.]+/).filter(Boolean).map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1); }).join(' ');
+      }
+      function topicName(t) {
+        return TOPIC_NAMES[t] || t.split('-').map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1); }).join(' ');
+      }
+      function projLink(href, svg, key) {
+        const a = document.createElement('a');
+        a.className = 'proj-link';
+        a.href = href;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        if (svg) a.appendChild(svg.cloneNode(true));
+        const t = document.createElement('span');
+        t.setAttribute('data-i18n', key);
+        t.textContent = T(key);
+        a.appendChild(t);
+        return a;
+      }
+
+      function renderAutoProjects() {
+        const grid = document.querySelector('#projects .proj-coding');
+        if (!grid || !S.repos) return;
+        grid.querySelectorAll('.proj-auto').forEach(function (c) { c.remove(); });
+
+        // Repo yang sudah punya kartu manual tidak ditambahkan lagi.
+        const manual = {};
+        grid.querySelectorAll('.proj-card a[href^="https://github.com/"]').forEach(function (l) {
+          const m = l.getAttribute('href').match(/^https:\/\/github\.com\/([^\/?#]+\/[^\/?#]+)/);
+          if (m) manual[m[1].toLowerCase()] = true;
+        });
+        const sample = grid.querySelector('.proj-card');
+        const previewSvg = sample && sample.querySelector('.proj-link:not([href^="https://github.com/"]) svg');
+        const ghSvg = sample && sample.querySelector('.proj-link[href^="https://github.com/"] svg');
+
+        S.repos
+          .filter(function (r) {
+            return !r.fork && !r.archived && !r.private && (r.topics || []).indexOf('portfolio') !== -1 &&
+              !manual[r.full_name.toLowerCase()];
+          })
+          .sort(function (a, b) { return new Date(b.pushed_at) - new Date(a.pushed_at); })
+          .forEach(function (r) {
+            const card = document.createElement('div');
+            card.className = 'proj-card proj-auto';
+            card.dataset.repo = r.full_name;
+            const body = document.createElement('div'); body.className = 'proj-body';
+            const title = document.createElement('div'); title.className = 'proj-title'; title.textContent = prettyName(r.name);
+            const desc = document.createElement('p'); desc.className = 'proj-desc';
+            desc.textContent = r.description || T('gh.noDesc');
+            body.append(title, desc);
+
+            // Teknologi: bahasa repo (urut terbanyak) lalu topics lain.
+            const techs = [];
+            const langMap = S.repoLangs[r.full_name];
+            if (langMap) {
+              const total = Object.keys(langMap).reduce(function (s, k) { return s + langMap[k]; }, 0);
+              Object.keys(langMap).sort(function (x, y) { return langMap[y] - langMap[x]; }).forEach(function (k) {
+                if (total && langMap[k] / total >= 0.01) techs.push(k);
+              });
+            } else if (r.language) {
+              techs.push(r.language);
+            }
+            (r.topics || []).forEach(function (t) {
+              if (t === 'portfolio') return;
+              const n = topicName(t);
+              if (techs.indexOf(n) === -1) techs.push(n);
+            });
+            const chips = techs.filter(function (t) { return !TECH_LOGOS[t]; });
+            const logos = techs.filter(function (t) { return TECH_LOGOS[t]; });
+            if (chips.length) {
+              const st = document.createElement('div'); st.className = 'proj-stack';
+              chips.forEach(function (c) { const s = document.createElement('span'); s.textContent = c; st.appendChild(s); });
+              body.appendChild(st);
+            }
+
+            const links = document.createElement('div'); links.className = 'proj-links';
+            let preview = /^https?:\/\//i.test(r.homepage || '') ? r.homepage : null;
+            if (!preview && r.has_pages) preview = 'https://' + r.owner.login.toLowerCase() + '.github.io/' + r.name + '/';
+            if (preview) links.appendChild(projLink(preview, previewSvg, 'proj.preview'));
+            links.appendChild(projLink(r.html_url, ghSvg, 'proj.source'));
+            if (logos.length) {
+              const lg = document.createElement('span'); lg.className = 'proj-logos';
+              logos.forEach(function (l) {
+                const s = document.createElement('span'); s.className = 'proj-logo'; s.title = l;
+                const img = document.createElement('img'); img.src = TECH_LOGOS[l]; img.alt = l;
+                s.appendChild(img);
+                lg.appendChild(s);
+              });
+              links.appendChild(lg);
+            }
+            body.appendChild(links);
+            card.appendChild(body);
+            grid.appendChild(card);
+          });
+        enhanceReadmes();
+      }
+
+      // ---------- README di kartu proyek ----------
+      // Deskripsi kartu = paragraf pembuka README (diambil dari raw.githubusercontent.com,
+      // tidak memakai kuota API). Kalau README kosong / hanya judul, deskripsi bawaan dipakai.
+      // Tombol "README" membuka pop-up berisi README lengkap yang dirender oleh GitHub.
+      function cachedText(url, ttl, headers) {
+        const key = 'ct:' + url, now = Date.now();
+        let cached = null;
+        try { cached = JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { }
+        if (cached && now - cached.t < ttl) return Promise.resolve(cached.d);
+        return fetch(url, headers ? { headers: headers } : undefined).then(function (r) {
+          if (r.status === 404) return '';
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.text();
+        }).then(function (d) {
+          try { localStorage.setItem(key, JSON.stringify({ t: now, d: d })); } catch (e) { }
+          return d;
+        }).catch(function (err) {
+          if (cached) return cached.d;
+          throw err;
+        });
+      }
+
+      function rawReadme(full) {
+        return cachedText('https://raw.githubusercontent.com/' + full + '/HEAD/README.md', LONG_TTL);
+      }
+
+      // Paragraf pertama yang berupa kalimat biasa (bukan judul, badge, gambar, daftar, tabel, atau kode).
+      function readmeExcerpt(md) {
+        if (!md) return '';
+        md = md.replace(/<!--[\s\S]*?-->/g, '').replace(/```[\s\S]*?```/g, '').replace(/\r/g, '');
+        const blocks = md.split(/\n\s*\n/);
+        for (let i = 0; i < blocks.length; i++) {
+          let b = blocks[i].trim();
+          if (!b || /^(#|!\[|\[!\[|<|\||-{3,}|={3,}|[-*+]\s|\d+\.\s|>|🔗)/.test(b)) continue;
+          b = b.replace(/<[^>]+>/g, '')
+            .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+            .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+            .replace(/(\*\*|__)(.+?)\1/g, '$2')
+            .replace(/(\*|_)(\S.*?\S|\S)\1/g, '$2')
+            .replace(/`([^`]+)`/g, '$1')
+            .replace(/\s*\n\s*/g, ' ')
+            .trim();
+          if (b.length >= 25) return b;
+        }
+        return '';
+      }
+
+      function cardRepo(card) {
+        const l = card.querySelector('a[href^="https://github.com/"]');
+        const m = l && l.getAttribute('href').match(/^https:\/\/github\.com\/([^\/?#]+\/[^\/?#]+)/);
+        return m ? m[1] : null;
+      }
+
+      function enhanceReadmes() {
+        document.querySelectorAll('#projects .proj-card').forEach(function (card) {
+          if (card.dataset.readme) return;
+          const full = cardRepo(card);
+          if (!full) return;
+          card.dataset.readme = 'pending';
+          rawReadme(full).then(function (md) {
+            const excerpt = readmeExcerpt(md || '');
+            // README kosong atau hanya berisi judul: pakai deskripsi bawaan, tanpa tombol.
+            if (!md || (!excerpt && md.replace(/^\s*#.*$/gm, '').trim().length < 40)) { card.dataset.readme = 'none'; return; }
+            card.dataset.readme = 'ok';
+            const desc = card.querySelector('.proj-desc');
+            if (excerpt && desc) {
+              desc.removeAttribute('data-i18n'); // README hanya satu bahasa, jadi tidak ikut diganti saat ganti bahasa
+              desc.textContent = excerpt;
+              desc.classList.add('from-readme');
+            }
+            addReadmeToggle(card, full, md);
+          }).catch(function () { delete card.dataset.readme; });
+        });
+      }
+
+      // Tombol di bagian bawah kartu (gaya sama dengan "View Job Details").
+      // Tertutup: kartu menampilkan beberapa baris pembuka README.
+      // Terbuka: README lengkap tampil di dalam kartu.
+      function addReadmeToggle(card, full, md) {
+        if (card.querySelector('.proj-toggle')) return;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'proj-toggle';
+        btn.setAttribute('aria-expanded', 'false');
+        btn.innerHTML = '<span data-i18n="proj.more"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>';
+        btn.querySelector('span').textContent = T('proj.more');
+
+        const panel = document.createElement('div');
+        panel.className = 'proj-readme';
+        panel.innerHTML = '<div class="proj-readme-clip"><div class="proj-readme-inner"><div class="readme-body"></div>' +
+          '<a class="readme-gh" target="_blank" rel="noopener noreferrer"><span data-i18n="proj.readmeOpen"></span> ↗</a></div></div>';
+        panel.querySelector('.readme-gh').href = 'https://github.com/' + full + '#readme';
+        panel.querySelector('.readme-gh span').textContent = T('proj.readmeOpen');
+        const body = panel.querySelector('.readme-body');
+        const id = 'readme-' + full.replace(/[^a-z0-9]+/gi, '-').toLowerCase();
+        panel.id = id;
+        btn.setAttribute('aria-controls', id);
+
+        let loaded = false;
+        btn.addEventListener('click', function () {
+          const open = !card.classList.contains('readme-open');
+          card.classList.toggle('readme-open', open);
+          btn.setAttribute('aria-expanded', String(open));
+          const label = btn.querySelector('span');
+          label.setAttribute('data-i18n', open ? 'proj.less' : 'proj.more');
+          label.textContent = T(open ? 'proj.less' : 'proj.more');
+          const grid = card.closest('.proj-grid');
+          if (grid) grid.classList.toggle('has-open', !!grid.querySelector('.proj-card.readme-open'));
+          if (!open) {
+            // Saat ditutup, pastikan judul kartu tetap terlihat.
+            const r = card.getBoundingClientRect();
+            if (r.top < 0) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            return;
+          }
+          if (loaded) return;
+          loaded = true;
+          body.textContent = T('proj.readmeLoading');
+          cachedText('https://api.github.com/repos/' + full + '/readme', LONG_TTL, { Accept: 'application/vnd.github.html' })
+            .then(function (htmlStr) {
+              if (!htmlStr) throw new Error('empty');
+              body.innerHTML = cleanReadmeHtml(htmlStr, full);
+              // Judul README sama dengan judul kartu, jadi tidak ditampilkan dua kali.
+              const h1 = body.querySelector('h1');
+              if (h1) (h1.closest('.markdown-heading') || h1).remove();
+            })
+            .catch(function () {
+              // Kuota API habis / gagal: tampilkan teks README apa adanya.
+              body.innerHTML = '';
+              const note = document.createElement('p');
+              note.className = 'readme-note';
+              note.setAttribute('data-i18n', 'proj.readmeRaw');
+              note.textContent = T('proj.readmeRaw');
+              const pre = document.createElement('pre');
+              pre.className = 'readme-raw';
+              pre.textContent = md;
+              body.append(note, pre);
+            });
+        });
+
+        card.append(panel, btn);
+      }
+
+      // HTML dari GitHub sudah disanitasi, tapi tetap dibersihkan lagi dan link relatif diarahkan ke repo.
+      function cleanReadmeHtml(htmlStr, full) {
+        const doc = new DOMParser().parseFromString(htmlStr, 'text/html');
+        doc.querySelectorAll('script, style, iframe, object, embed, form, link, meta').forEach(function (n) { n.remove(); });
+        doc.querySelectorAll('*').forEach(function (n) {
+          [].slice.call(n.attributes).forEach(function (a) {
+            if (/^on/i.test(a.name) || /^\s*javascript:/i.test(a.value)) n.removeAttribute(a.name);
+          });
+        });
+        const rawBase = 'https://raw.githubusercontent.com/' + full + '/HEAD/';
+        const blobBase = 'https://github.com/' + full + '/blob/HEAD/';
+        doc.querySelectorAll('img[src]').forEach(function (img) {
+          const s = img.getAttribute('src');
+          if (!/^(https?:|data:)/i.test(s)) img.setAttribute('src', rawBase + s.replace(/^\.?\//, ''));
+          img.loading = 'lazy';
+        });
+        doc.querySelectorAll('a[href]').forEach(function (a) {
+          const h = a.getAttribute('href');
+          if (h.charAt(0) === '#') return;
+          if (!/^(https?:|mailto:)/i.test(h)) a.setAttribute('href', blobBase + h.replace(/^\.?\//, ''));
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+        });
+        return doc.body.innerHTML;
+      }
+
+      // Link "#bagian" di dalam README: GitHub memberi id berawalan "user-content-".
+      document.addEventListener('click', function (e) {
+        const a = e.target.closest && e.target.closest('.readme-body a[href^="#"]');
+        if (!a) return;
+        const box = a.closest('.readme-body');
+        const id = decodeURIComponent(a.getAttribute('href').slice(1));
+        const t = box.querySelector('[id="user-content-' + id + '"]') || box.querySelector('[id="' + id + '"]');
+        if (t) {
+          e.preventDefault();
+          const scroller = a.closest('.proj-readme-inner');
+          if (scroller) scroller.scrollTo({ top: t.offsetTop - scroller.offsetTop - 8, behavior: 'smooth' });
+          else t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+
       // ---------- render semua (dipanggil juga saat bahasa / tema berubah) ----------
       function renderAll() {
         renderStats();
@@ -8949,6 +9532,7 @@
       renderDiff();
       renderCollab();
       loadCollab();
+      enhanceReadmes();
       renderPill();
       drawGraph(true);
 
