@@ -4821,7 +4821,7 @@
 
     .proj-readme .readme-body {
       padding: 12px 0 4px;
-      font-size: 13px;
+      font-size: 12px;
     }
 
     .proj-readme .readme-gh {
@@ -4942,6 +4942,12 @@
       border: 1px solid var(--border);
       padding: 6px 10px;
       text-align: left;
+      overflow-wrap: normal;
+      word-break: normal;
+    }
+
+    .readme-body th {
+      white-space: nowrap;
     }
 
     .readme-body blockquote {
@@ -4973,14 +4979,15 @@
 
     /* ======= Coding Projects & Collaborations di HP (kartu diperkecil, 2 kartu per baris):
        tombol buka-tutup & isi README dibuat lebih besar agar tetap terbaca setelah diperkecil ======= */
+    /* Di HP ukuran tulisan & panah disamakan dengan tombol "View Job Details" (kartu proyek di-zoom lebih kecil) */
     .proj-grid.fit-m .proj-toggle {
-      font-size: .9rem;
-      padding: 14px 18px;
+      font-size: .79rem;
+      padding: 10px 18px;
     }
 
     .proj-grid.fit-m .proj-toggle svg {
-      width: 18px;
-      height: 18px;
+      width: 16.5px;
+      height: 16.5px;
     }
 
     .proj-grid.fit-m .proj-readme-inner {
@@ -4989,12 +4996,12 @@
     }
 
     .proj-grid.fit-m .proj-readme .readme-body {
-      font-size: 1.35rem;
+      font-size: 1.05rem;
       line-height: 1.6;
     }
 
     .proj-grid.fit-m .proj-readme .readme-gh {
-      font-size: 1rem;
+      font-size: .85rem;
     }
 
     /* Kartu yang dibuka memakai lebar penuh agar README lebih mudah dibaca */
@@ -8129,7 +8136,7 @@
         'gh.diffTip': '{a} lines added, {d} lines deleted',
         'gh.collabEmpty': 'No public collaboration repositories yet.',
         'proj.more': 'Read More', 'proj.less': 'Show Less', 'proj.readmeLoading': 'Loading README...',
-        'proj.readmeOpen': 'Open on GitHub', 'proj.readmeRaw': 'Couldn’t load the formatted README right now, so the plain text is shown instead.',
+        'proj.readmeOpen': 'Open on GitHub',
         },
       id: { careerShow: 'Lihat Detail Pekerjaan', careerHide: 'Sembunyikan Detail Pekerjaan', eduShow: 'Lihat Pendidikan Sebelumnya', eduHide: 'Sembunyikan', certShow: 'Tampilkan Sertifikat', certHide: 'Sembunyikan Sertifikat',
         'gh.perday': '/hari', 'gh.day': 'hari', 'gh.days': 'hari',
@@ -8144,7 +8151,7 @@
         'gh.diffTip': '{a} baris ditambahkan, {d} baris dihapus',
         'gh.collabEmpty': 'Belum ada repositori kolaborasi publik.',
         'proj.more': 'Lihat Selengkapnya', 'proj.less': 'Sembunyikan', 'proj.readmeLoading': 'Memuat README...',
-        'proj.readmeOpen': 'Buka di GitHub', 'proj.readmeRaw': 'README berformat belum bisa dimuat, jadi ditampilkan dalam bentuk teks biasa.',
+        'proj.readmeOpen': 'Buka di GitHub',
         }
     };
     var LANG = 'en';
@@ -9448,56 +9455,176 @@
           }
           if (loaded) return;
           loaded = true;
-          body.textContent = T('proj.readmeLoading');
-          cachedText('https://api.github.com/repos/' + full + '/readme', LONG_TTL, { Accept: 'application/vnd.github.html' })
-            .then(function (htmlStr) {
-              if (!htmlStr) throw new Error('empty');
-              body.innerHTML = cleanReadmeHtml(htmlStr, full);
-              // Judul README sama dengan judul kartu, jadi tidak ditampilkan dua kali.
-              const h1 = body.querySelector('h1');
-              if (h1) (h1.closest('.markdown-heading') || h1).remove();
-            })
-            .catch(function () {
-              // Kuota API habis / gagal: tampilkan teks README apa adanya.
-              body.innerHTML = '';
-              const note = document.createElement('p');
-              note.className = 'readme-note';
-              note.setAttribute('data-i18n', 'proj.readmeRaw');
-              note.textContent = T('proj.readmeRaw');
-              const pre = document.createElement('pre');
-              pre.className = 'readme-raw';
-              pre.textContent = md;
-              body.append(note, pre);
-            });
+          // README diubah dari Markdown ke HTML langsung di browser (tanpa API GitHub, jadi tidak kena batas kuota).
+          body.innerHTML = mdToHtml(md, full);
+          // Judul README sama dengan judul kartu, jadi tidak ditampilkan dua kali.
+          const h1 = body.querySelector('h1');
+          if (h1 && h1 === body.firstElementChild) h1.remove();
         });
 
         card.append(panel, btn);
       }
 
-      // HTML dari GitHub sudah disanitasi, tapi tetap dibersihkan lagi dan link relatif diarahkan ke repo.
-      function cleanReadmeHtml(htmlStr, full) {
-        const doc = new DOMParser().parseFromString(htmlStr, 'text/html');
-        doc.querySelectorAll('script, style, iframe, object, embed, form, link, meta').forEach(function (n) { n.remove(); });
-        doc.querySelectorAll('*').forEach(function (n) {
-          [].slice.call(n.attributes).forEach(function (a) {
-            if (/^on/i.test(a.name) || /^\s*javascript:/i.test(a.value)) n.removeAttribute(a.name);
-          });
-        });
+      // ---------- Markdown -> HTML (README) ----------
+      // Pengubah Markdown sederhana: judul, paragraf, tebal/miring/coret, kode, link, gambar/badge,
+      // daftar (bertingkat & checklist), tabel, kutipan, dan garis. Semua teks di-escape dan
+      // alamat "javascript:" dibuang, jadi aman dimasukkan ke halaman. Tag HTML di README dibuang,
+      // kecuali <img> (diubah jadi gambar) dan <br>.
+      function mdToHtml(md, full) {
         const rawBase = 'https://raw.githubusercontent.com/' + full + '/HEAD/';
         const blobBase = 'https://github.com/' + full + '/blob/HEAD/';
-        doc.querySelectorAll('img[src]').forEach(function (img) {
-          const s = img.getAttribute('src');
-          if (!/^(https?:|data:)/i.test(s)) img.setAttribute('src', rawBase + s.replace(/^\.?\//, ''));
-          img.loading = 'lazy';
-        });
-        doc.querySelectorAll('a[href]').forEach(function (a) {
-          const h = a.getAttribute('href');
-          if (h.charAt(0) === '#') return;
-          if (!/^(https?:|mailto:)/i.test(h)) a.setAttribute('href', blobBase + h.replace(/^\.?\//, ''));
-          a.target = '_blank';
-          a.rel = 'noopener noreferrer';
-        });
-        return doc.body.innerHTML;
+        function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+        function url(u, isImg) {
+          u = u.trim().replace(/^<|>$/g, '');
+          if (/^\s*(javascript|vbscript|data):/i.test(u)) return '#';
+          if (u.charAt(0) === '#' || /^(https?:|mailto:)/i.test(u)) return u;
+          return (isImg ? rawBase : blobBase) + u.replace(/^\.?\//, '');
+        }
+        function slug(t) {
+          return t.toLowerCase().replace(/<[^>]+>/g, '').replace(/[^\p{L}\p{N}\s-]/gu, '').trim().replace(/\s/g, '-');
+        }
+        function inline(t) {
+          const keep = [];
+          function stash(html) { keep.push(html); return '\u0000' + (keep.length - 1) + '\u0000'; }
+          // kode inline dulu, supaya isinya tidak diproses
+          t = t.replace(/`([^`]+)`/g, function (m, c) { return stash('<code>' + esc(c) + '</code>'); });
+          // HTML di dalam README: <img> jadi gambar, <br> jadi baris baru, tag lain dibuang
+          t = t.replace(/<img\b[^>]*?\bsrc=["']([^"']+)["'][^>]*>/gi, function (m, s) {
+            const alt = (m.match(/\balt=["']([^"']*)["']/i) || [])[1] || '';
+            return stash('<img src="' + esc(url(s, true)) + '" alt="' + esc(alt) + '" loading="lazy">');
+          });
+          t = t.replace(/<br\s*\/?>/gi, function () { return stash('<br>'); });
+          t = t.replace(/<\/?[a-z][^>]*>/gi, '');
+          // gambar & badge, termasuk badge yang dibungkus link: [![alt](img)](link)
+          t = t.replace(/\[!\[([^\]]*)\]\(([^)\s]+)[^)]*\)\]\(([^)\s]+)[^)]*\)/g, function (m, alt, src, href) {
+            return stash('<a href="' + esc(url(href)) + '" target="_blank" rel="noopener noreferrer"><img src="' + esc(url(src, true)) + '" alt="' + esc(alt) + '" loading="lazy"></a>');
+          });
+          t = t.replace(/!\[([^\]]*)\]\(([^)\s]+)[^)]*\)/g, function (m, alt, src) {
+            return stash('<img src="' + esc(url(src, true)) + '" alt="' + esc(alt) + '" loading="lazy">');
+          });
+          t = t.replace(/\[([^\]]+)\]\(([^)\s]+)[^)]*\)/g, function (m, txt, href) {
+            const h = url(href);
+            const ext = h.charAt(0) === '#' ? '' : ' target="_blank" rel="noopener noreferrer"';
+            return stash('<a href="' + esc(h) + '"' + ext + '>') + txt + stash('</a>');
+          });
+          t = t.replace(/(^|[\s(])(https?:\/\/[^\s<>()]+[^\s<>().,;:!?])/g, function (m, pre, u) {
+            return pre + stash('<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(u) + '</a>');
+          });
+          t = esc(t)
+            .replace(/\*\*(?=\S)([\s\S]*?\S)\*\*/g, '<strong>$1</strong>')
+            .replace(/__(?=\S)([\s\S]*?\S)__/g, '<strong>$1</strong>')
+            .replace(/(^|[^\w*])\*(?=\S)([^*]*?\S)\*(?!\w)/g, '$1<em>$2</em>')
+            .replace(/~~(?=\S)([\s\S]*?\S)~~/g, '<del>$1</del>');
+          return t.replace(/\u0000(\d+)\u0000/g, function (m, n) { return keep[+n]; });
+        }
+
+        const LIST = /^(\s*)([-*+]|\d+[.)])\s+(.*)$/;
+        function indentOf(l) { return l.match(/^\s*/)[0].replace(/\t/g, '    ').length; }
+
+        function renderList(lines) {
+          const base = indentOf(lines[0]);
+          const ordered = /^\s*\d/.test(lines[0]);
+          const items = [];
+          lines.forEach(function (l) {
+            const m = l.match(LIST);
+            if (m && indentOf(l) <= base) items.push({ text: m[3], sub: [] });
+            else if (items.length) items[items.length - 1].sub.push(l);
+          });
+          let h = ordered ? '<ol>' : '<ul>';
+          items.forEach(function (it) {
+            let text = it.text;
+            const task = text.match(/^\[([ xX])\]\s+(.*)$/);
+            if (task) text = (task[1] === ' ' ? '☐ ' : '☑ ') + task[2];
+            const nested = [], extra = [];
+            it.sub.forEach(function (l) { (nested.length || LIST.test(l) ? nested : extra).push(l); });
+            if (extra.length) text += ' ' + extra.map(function (l) { return l.trim(); }).join(' ');
+            h += '<li>' + inline(text) + (nested.length ? renderList(nested.filter(function (l) { return l.trim(); })) : '') + '</li>';
+          });
+          return h + (ordered ? '</ol>' : '</ul>');
+        }
+
+        function cells(row) {
+          return row.trim().replace(/^\|/, '').replace(/\|$/, '').split(/(?<!\\)\|/).map(function (c) { return c.trim().replace(/\\\|/g, '|'); });
+        }
+
+        function render(src) {
+          const lines = src.replace(/\r/g, '').replace(/<!--[\s\S]*?-->/g, '').split('\n');
+          const out = [];
+          let i = 0;
+          function isBlockStart(l) {
+            return /^\s*(#{1,6}\s|```|~~~|>|\|)/.test(l) || LIST.test(l) || /^\s*(-{3,}|\*{3,}|_{3,})\s*$/.test(l);
+          }
+          while (i < lines.length) {
+            const line = lines[i];
+            if (!line.trim()) { i++; continue; }
+
+            let m = line.match(/^\s*(```|~~~)\s*([\w+-]*)/);
+            if (m) {
+              const fence = m[1], code = [];
+              i++;
+              while (i < lines.length && lines[i].trim().indexOf(fence) !== 0) code.push(lines[i++]);
+              i++;
+              out.push('<pre><code>' + esc(code.join('\n')) + '</code></pre>');
+              continue;
+            }
+
+            m = line.match(/^\s*(#{1,6})\s+(.*?)\s*#*\s*$/);
+            if (m) {
+              const n = m[1].length;
+              out.push('<h' + n + ' id="' + esc(slug(m[2])) + '">' + inline(m[2]) + '</h' + n + '>');
+              i++;
+              continue;
+            }
+
+            if (/^\s*(-{3,}|\*{3,}|_{3,})\s*$/.test(line)) { out.push('<hr>'); i++; continue; }
+
+            if (line.indexOf('|') !== -1 && i + 1 < lines.length && /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?\s*$/.test(lines[i + 1])) {
+              const head = cells(line);
+              i += 2;
+              let t = '<table><thead><tr>' + head.map(function (c) { return '<th>' + inline(c) + '</th>'; }).join('') + '</tr></thead><tbody>';
+              while (i < lines.length && lines[i].trim() && lines[i].indexOf('|') !== -1) {
+                t += '<tr>' + cells(lines[i]).map(function (c) { return '<td>' + inline(c) + '</td>'; }).join('') + '</tr>';
+                i++;
+              }
+              out.push(t + '</tbody></table>');
+              continue;
+            }
+
+            if (/^\s*>/.test(line)) {
+              const q = [];
+              while (i < lines.length && /^\s*>/.test(lines[i])) q.push(lines[i++].replace(/^\s*>\s?/, ''));
+              out.push('<blockquote>' + render(q.join('\n')) + '</blockquote>');
+              continue;
+            }
+
+            if (LIST.test(line)) {
+              const block = [];
+              while (i < lines.length) {
+                const l = lines[i];
+                if (!l.trim()) {
+                  // baris kosong: daftar berlanjut hanya bila baris berikutnya masih bagian daftar
+                  const nx = lines[i + 1] || '';
+                  if (LIST.test(nx) || (nx.trim() && indentOf(nx) > indentOf(block[0]))) { i++; continue; }
+                  break;
+                }
+                if (!LIST.test(l) && indentOf(l) <= indentOf(block[0]) && isBlockStart(l)) break;
+                block.push(l);
+                i++;
+              }
+              out.push(renderList(block));
+              continue;
+            }
+
+            const para = [];
+            while (i < lines.length && lines[i].trim() && !(para.length && isBlockStart(lines[i]))) para.push(lines[i++]);
+            const p = para.map(function (l, k) {
+              return inline(l.trim()) + (k < para.length - 1 && / {2,}$/.test(l) ? '<br>' : '');
+            }).join(' ').trim();
+            if (p) out.push('<p>' + p + '</p>');
+          }
+          return out.join('\n');
+        }
+        return render(md || '');
       }
 
       // Link "#bagian" di dalam README: GitHub memberi id berawalan "user-content-".
