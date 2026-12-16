@@ -28,7 +28,7 @@ Website portofolio pribadi **Toha Rizal Ahmad**, mahasiswa Sistem Informasi yang
 | **Achievements** | Sertifikat: Microsoft Office, Website & Apps Development, Graphic Design |
 | **Tools, Platforms & Skills** | Tools yang dikuasai (VS Code, Git, Python, Canva, Blender, Google Workspace, dll.) |
 | **Dashboard** | Statistik aktivitas GitHub secara langsung |
-| **Projects & Creative Works** | Proyek coding, kolaborasi, dan karya desain grafis |
+| **Projects & Creative Works** | Proyek coding dan karya desain grafis |
 | **Contact** | Email dan media sosial |
 
 ## 🚀 Proyek Unggulan
@@ -40,15 +40,6 @@ Website portofolio pribadi **Toha Rizal Ahmad**, mahasiswa Sistem Informasi yang
 | My-Portofolio | [Preview](https://toharizalahmad.github.io/My-Portofolio/) | [Repo](https://github.com/TohaRizalahmad/My-Portofolio) |
 | Linktree | [Preview](https://toharizalahmad.github.io/Linktree/) | [Repo](https://github.com/TohaRizalahmad/Linktree) |
 | FinansSmart | [Preview](https://toharizalahmad.github.io/FinansSmart/) | [Repo](https://github.com/TohaRizalahmad/FinansSmart) |
-
-**Kolaborasi**
-
-| Proyek | Demo | Kode |
-| --- | --- | --- |
-| Bingkisan.Kita | [Preview](https://bingkisan-kita.github.io/Bingkisan.Kita/) | [Repo](https://github.com/Bingkisan-Kita/Bingkisan.Kita) |
-| SMP Al Falah | [Preview](https://smp-alfalahrumbia.github.io/smp.alfalah/) | [Repo](https://github.com/SMP-AlfalahRumbia/smp.alfalah) |
-| SMK Al Falah | [Preview](https://alfalahrumbia.github.io/smk.alfalah/) | [Repo](https://github.com/AlfalahRumbia/smk.alfalah) |
-| Website Yayasan Al Falah | [Preview](https://alfalahrumbia.github.io/alfalah.website/) | — |
 
 ## 📁 Struktur Folder
 
